@@ -1,0 +1,1437 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light"><title>桌面学习伙伴 · 设备交互样机 V0.6</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#203c36;--green:#17644e;--sub:#647871;--line:#e5e9e2;--muted:#f4f6f2;--paper:#ffdfab;--beam:#ffae54;--rate:1;--scale:1}
+body{margin:0;background:#f4f6f1;color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei", "Noto Sans CJK SC",sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}button{border:0;cursor:pointer;background:none;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .16s,color .16s,transform .12s;display:inline-flex;justify-content:center;align-items:center;gap:8px;white-space:nowrap;font-weight:550}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #3f927c;outline-offset:3px}
+button:not(:disabled):active{transform:scale(.975)}button:disabled{opacity:.43;cursor:default}button:not(:disabled):hover{color:#137859}
+h1,h2,h3,p{margin:0}svg{display:block;flex-shrink:0}small,.small{font-size:13px;color:var(--sub)}[hidden]{display:none!important}.row,.between,.left{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.fill{flex:1;min-width:0}.wrap{max-width:1300px;width:calc(100% - 80px);margin:0 auto}.head{background:#fffefa;border-bottom:1px solid #dee5dc}.head>.wrap{height:78px}
+.word{display:flex;align-items:center;gap:12px}.word h1{font-size:21px;letter-spacing:.4px;font-weight:750}.version{padding-left:17px;border-left:1px solid #d5dcd5;font-size:14px;letter-spacing:.5px;color:#71817a;margin-left:6px}
+.round,.soft,.flat,.main,.outline,.danger,.chip,.tiny{padding:10px 14px;font-size:14px;line-height:1.4;border-radius:13px}.round{padding:9px;border:1px solid var(--line);border-radius:50%}.flat:hover,.round:hover,.tiny:hover{background:#edf2ec}.outline{border:1px solid #d9e2dc;background:white}.outline:hover{background:#f4f8f4}.soft{background:#e9f3ed;color:#1c634c}.soft:hover{background:#deefe6}
+.main{background:#17654f;color:white;font-weight:600}.main:not(:disabled):hover{color:white;background:#0d543f}.danger{background:#fbeae4;color:#a23c2a}.danger:hover{background:#f9dfd5!important;color:#a23c2a!important}.tiny{color:var(--green);font-size:13px;padding:6px 8px;border-radius:9px;gap:4px}.block{width:100%;min-height:46px}
+main.wrap{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(392px,1fr);gap:24px;align-items:start;padding:clamp(19px,3.5vh,40px) 0 16px}
+.panel{border-radius:26px;background:#fff;border:1px solid #dfe6de;box-shadow:0 4px 14px #30432f05,0 1px 3px #30432f04;overflow:hidden}
+.scene{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(160deg,#d8eae1,#e7f0df 68%,#f0e8cd);display:flex;justify-content:center;align-items:flex-end;user-select:none;-webkit-user-select:none}
+.landscape{position:absolute;inset:0;width:100%;height:100%;z-index:-3}
+.wood{position:absolute;bottom:0;left:0;right:0;height:17%;border-top:2px solid #fff3d9;background:linear-gradient(10deg,#ffefd8a8,transparent 50%,#fff2d28c),repeating-linear-gradient(178.5deg,#ebcfaa33 3px,transparent 5px,transparent 13px,#e1c19b20 14px,transparent 17px,transparent 22px),linear-gradient(#ebd3b4,#f6e1c6 60%,#f2d9b8);z-index:-1;box-shadow:0 -6px 20px #6652280c}
+.scenehead{position:absolute;inset:17px 19px auto;z-index:2;pointer-events:none}.scenehead button{pointer-events:auto}.status,.floatBtn{font-size:13px;letter-spacing:.2px;display:inline-flex;align-items:center;gap:8px;line-height:1.5;color:#285843;background:#ffffffe0;padding:8px 13px;border-radius:22px;box-shadow:0 1px 3px #23362d05}.floatBtn{padding:9px}.dot{width:8px;height:8px;border-radius:100%;background:#37a474;box-shadow:0 0 0 3px #daefe5}.dot.off{background:#a69375;box-shadow:0 0 0 3px #f9eee2}
+.chassisBox{position:relative;width:calc(542px * var(--scale));height:calc(587px * var(--scale));margin-top:calc(33px * var(--scale) + 12px);margin-bottom:calc(27px * var(--scale))}
+.device{position:absolute;top:0;left:0;width:542px;height:587px;transform:scale(var(--scale));transform-origin:0 0}
+.case{width:530px;height:505px;border-radius:68px;position:absolute;top:31px;left:6px;background:linear-gradient(116deg,#fffdf4 1%,#fbf9f0 50%,#f4f0e6 96%);border:1px solid #fdfcf3;box-shadow:inset 1px 2px 2px 1px white,inset -4px -4px 5px #a6895a28,inset 0 -9px 12px #c8bca329,inset 0 9px 12px #fffef9,0 2px 0 #cbbfaa,0 7px 0 #e4dac7,0 9px 0 #c7baa5,0 16px 22px -12px #69573878,0 6px 44px -6px #39563f26}
+.stand{position:absolute;bottom:33px;left:75px;width:392px;height:44px;background:linear-gradient(90deg,#bcae94 0,#dbd3c2 4%,#cfc4ad 95%,#b4a383);box-shadow:inset 0 17px 20px #5746316e}
+.base{position:absolute;bottom:13px;left:24px;width:494px;height:47px;border-radius:44px 44px 34px 34px / 24px 24px 18px 18px;background:linear-gradient(180deg,#cfc6af,#ece6d6 35%,#f9f6eb 67%,#ece6d7 69%,#e4ddcf 83%,#cac0ae 100%);box-shadow:inset 1px 1px 2px #fffde6,0 1px 0 #b9904e66}
+.shadow{position:absolute;bottom:-11px;left:-28px;width:600px;height:48px;border-radius:50%;background:#58432966;filter:blur(13px)}
+.light{position:absolute;bottom:1px;height:21px;left:34px;width:474px;border-radius:6px 6px 40px 40px / 10px 10px 17px 17px;background:linear-gradient(#d2c9b6,#e3dccb);box-shadow:0 3px 6px #5e52404f}
+#led{position:absolute;inset:0;background:linear-gradient(90deg,var(--paper),white 48%,var(--paper));box-shadow:0px 3px 11px 4px var(--paper),0 7px 27px 7px var(--beam);border-radius:inherit;transition:background .3s,opacity .25s;opacity:var(--rate)}
+#led::after{content:"";position:absolute;inset:11px 4px -15px;background:var(--beam);filter:blur(15px);border-radius:50%;opacity:.7}
+#led.breathe{animation:pulse 2.6s ease-in-out infinite}#led.cheer{animation:celebrate 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:calc(var(--rate) * .42)}}@keyframes celebrate{0%,100%{filter:brightness(.95)}50%{filter:brightness(1.18)}}
+.touch{position:absolute;left:176px;top:-6px;width:190px;height:43px;border-radius:32px 32px 14px 14px / 42px 42px 6px 6px;background:linear-gradient(175deg,#faf9ee,#f7f4e9 64%,#d4cbb1);box-shadow:0 -1px 0 #fffff1,inset 0 1px 3px white,inset 0 -5px 10px #473e1825;color:#645e4d;font-size:15px;touch-action:none;padding-bottom:6px;letter-spacing:.4px}
+.touch:hover,.touch.pressed{background:#fff9dd;color:#775019!important}
+.screen{position:absolute;width:418px;height:318px;top:83px;left:55px;border-radius:13px;background:linear-gradient(#b9b5a7,#e7e4d6);box-shadow:0 2px 2px #fff,0 -1px 2px #bbb6a96e,inset 1px 3px 3px #6d614760;padding:9px}
+#ink{width:400px;height:300px;display:block;background:#e1e4d9;border-radius:5px}
+.screen:after{content:"";position:absolute;inset:9px;pointer-events:none;box-shadow:inset 1px 2px 4px #3838294f;border-radius:5px;background:linear-gradient(115deg,#faffe417,transparent 55%,#5c6b5710)}
+#ink.flash{animation:inkflash .19s ease-out}#ink.full{animation:fullflash .48s ease-out}
+@keyframes inkflash{0%{opacity:.68}100%{opacity:1}}@keyframes fullflash{0%,32%{filter:invert(1)}45%,80%{opacity:.54}100%{opacity:1}}
+.mics{position:absolute;left:26px;top:216px;width:6px;display:grid;gap:8px}.mics i{width:5px;height:5px;background:#998e7b;box-shadow:inset 0 2px 1px #5b5243,0 1px 1px white;border-radius:50%}
+.optics{position:absolute;top:11px;left:151px;height:62px;width:147px;border-radius:32px}
+.lens{position:absolute;right:4px;top:3px;border-radius:50%;width:58px;height:58px;box-shadow:0 0 0 2px #c2b8a3,0 2px 2px 3px #fffbf3,inset 0 2px 3px #1d1b16;background:radial-gradient(circle,#111614 29%,#303835 30%,#0f171b 38%,#272c2c 40%,#101312 60%,#44423f 62%,#262923 68%,#8f8b7f 70%);overflow:hidden}
+.lens:before{content:"";position:absolute;inset:13px;background:radial-gradient(circle at 35% 28%,#c0eafa 0%,#487383 7%,transparent 15%),radial-gradient(circle at 71% 69%,#7c949c 2%,transparent 15%),radial-gradient(circle,#0a1017 20%,#283c48 46%,#0a161b 58%,#373f40 68%,#050b0d 75%);border-radius:100%}
+.lens:after{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#54534c,#262723);transform:translateX(-102%);transition:.23s}
+.track{position:absolute;top:21px;left:0;width:71px;height:23px;background:#544e42;box-shadow:inset 0 3px 4px #19181089,0 1px 1px #fff;border-radius:9px}
+.track:after{content:"";position:absolute;height:27px;width:25px;left:2px;top:-2px;border-radius:8px;box-shadow:1px 2px 3px #0005,inset 0 1px 1px #b5ad9c;background:repeating-linear-gradient(90deg,#938b7c 1px,#847c6d 2px,#847c6d 4px);transition:.23s}
+.closed .track:after{transform:translateX(42px)}.closed .lens:after{transform:translateX(0)}
+.indicator{position:absolute;top:38px;left:321px;width:10px;height:10px;border-radius:50%;background:#aea892;box-shadow:inset 0 2px 2px #554d3c78,0 1px 1px white}
+.indicator.on{background:#fc6647;box-shadow:0 0 8px 2px #ec5731a8}
+.keys{position:absolute;left:64px;top:425px;width:400px;display:grid;grid-template-columns:repeat(4,1fr);justify-items:center}
+.k{width:49px;height:49px;border-radius:50%;background:linear-gradient(150deg,#f7efdd 5%,#e7ddc7 75%);box-shadow:inset 1px 2px 3px #fffefa,inset -1px -2px 2px #bfb29a,0 2px 1px 1px #ae9d81,0 0 0 2px #c6b69b,0 6px 6px #826d493b,0 0 0 4px #fcf8f0}
+.k:before{content:"";position:absolute;inset:-9px;border-radius:50%}.k{position:relative}.k:not(:disabled):hover{background:linear-gradient(155deg,#fffbef,#e9ddc2);box-shadow:inset 1px 2px 3px white,0 2px 1px 1px #ad9c7e,0 0 0 2px #b6a584,0 6px 12px #826d4954}
+.k.hit,.k:not(:disabled):active{transform:translateY(3px);box-shadow:inset 0 2px 5px #80705078,0 0 0 2px #a89980;background:#e2d6bd}
+.strip{padding:15px 22px;min-height:58px;font-size:13px;background:#fffefa;color:#4e625b;gap:10px}
+kbd{display:inline-flex;align-items:center;justify-content:center;border:1px solid #d8dfd7;box-shadow:0 1px 1px #25392d15;border-radius:5px;background:#fafbf8;color:#4b6059;font:600 12px/1.2 ui-monospace,monospace;width:21px;height:22px}
+.keyinfo{gap:5px}.keyinfo svg{margin-right:4px}.lampinfo{display:flex;align-items:center;gap:8px;white-space:nowrap}.lampinfo:before{content:"";background:var(--paper);border:1px solid #0001;width:11px;height:11px;border-radius:50%;box-shadow:0 0 6px var(--paper)}
+#toast{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);font-size:14px;color:white;background:#17352fef;border-radius:14px;padding:9px 18px;z-index:5;text-align:center;max-width:92%;width:max-content;pointer-events:none;box-shadow:0 2px 8px #14292215}
+
+#side{min-height:var(--sideheight,680px);display:flex;flex-direction:column}
+.tabs{display:flex;padding:5px;background:#eff2ee;border-radius:15px;margin:19px 22px 0;gap:3px}.tabs button{padding:11px 4px;flex:1;font-size:14px;border-radius:11px;color:#617369;gap:6px}.tabs .active{box-shadow:0 1px 4px #26362814;background:white;color:var(--green);font-weight:700}
+#controls{flex:1;padding:23px 26px 24px;display:flex;flex-direction:column;gap:17px}
+h2{font-weight:700;font-size:20px;letter-spacing:.3px}h3{font-size:15px} .badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;font-size:12px;font-weight:600;color:#5d6e66;background:#f0f3ef;border-radius:24px;flex-shrink:0}.pending{color:#915c23;background:#fff1d7}.good{color:#166548;background:#dcf1e5}.bad{color:#a04d30;background:#ffede6}
+.starcard{display:flex;align-items:center;border:1px solid #f7e6bd;border-radius:18px;background:linear-gradient(115deg,#fff2d4,#fff7e6);overflow:hidden;position:relative;padding:16px 20px;color:#704815;isolation:isolate}
+.starcard small{color:#876436;display:block;font-weight:500;letter-spacing:.3px}.starcard b{font:700 30px/1.25 "Segoe UI",sans-serif;letter-spacing:-.5px;margin-right:5px}.starcard .col{flex:1}.starcard .col+.col{padding-left:24px;border-left:1px solid #ecd9ac}.starcard .starsvg{position:absolute;width:78px;right:-8px;bottom:-4px;transform:rotate(11deg);z-index:-1}
+#controls .item{min-height:61px;gap:12px}.item+.item,.setting+.setting{border-top:1px solid #edf0eb}.ic{width:39px;height:39px;display:inline-flex;align-items:center;justify-content:center;color:#3b7860;background:#e7f3e9;border-radius:13px;flex-shrink:0}
+.ic.warm{background:#fff0df;color:#b66a29}.ic.lilac{background:#f0ecf9;color:#756397}.ic.blue{background:#eaf2fa;color:#3e759f}.ic.white{background:#f2f5f1;color:#527267}
+.title{font-size:15px;font-weight:600;overflow-wrap:anywhere}.item .title{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.score{font-weight:600;display:flex;align-items:center;gap:4px;font-size:13px;color:#866932}.subtext{font-size:13px;color:var(--sub);line-height:1.65;overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.action{display:flex;flex-direction:column;gap:10px}.taskblock{margin-top:0}.tasklist{max-height:246px;overflow:auto;scrollbar-width:thin}
+.sectionline{height:28px;margin-bottom:3px}.comms{display:flex;gap:6px;border-top:1px solid var(--line);padding-top:14px;align-items:center;margin-top:auto}.comms button{flex:1;padding:9px 3px;font-size:14px}.comms:before{content:"";height:20px;width:1px;background:var(--line);order:1}.comms button:last-child{order:2}.link{color:var(--green)}.callend{color:#b25031}
+.note{font-size:13px;line-height:1.65;background:#f4f7f2;padding:11px 14px;border-radius:12px;color:#546c5e;overflow-wrap:anywhere}.note.warn{background:#fff4e3;color:#825526}.setting{padding:12px 0;gap:8px;min-height:58px}.setting small{display:block;font-size:12px;margin-top:3px}.switch{width:43px;height:25px;padding:3px;justify-content:flex-start;border-radius:18px;flex-shrink:0;background:#d9dfd9}.switch i{background:white;border-radius:50%;width:19px;height:19px;box-shadow:0 1px 3px #0002;transition:transform .2s}.switch[aria-checked=true]{background:#218365}.switch[aria-checked=true] i{transform:translateX(18px)}
+.scenes button{border:1px solid var(--line);padding:14px;text-align:left;align-items:flex-start;flex-direction:column;border-radius:16px;gap:6px;white-space:normal}.scenes button:hover{background:#f5f9f6;border-color:#b7d4bd}.scenes small{font-weight:400;font-size:12px}.scenes .ic{margin-bottom:4px;width:34px;height:34px;border-radius:10px}
+input[type=range]{accent-color:var(--green);width:120px}input:not([type=range]),textarea,select{width:100%;min-width:0;border:1px solid #d6dfd7;background:#fcfdfa;border-radius:10px;padding:11px 12px;font-size:15px}textarea{resize:vertical;min-height:80px}label{display:block;font-size:14px;font-weight:600;min-width:0}label>*{margin-top:6px;font-weight:400}.range{font-size:13px;display:flex;gap:12px;align-items:center}
+dialog{border:1px solid #dedfd6;background:#fffefb;border-radius:24px;color:var(--ink);padding:25px 26px;max-height:88dvh;max-width:calc(100% - 28px);width:460px;box-shadow:0 16px 80px #16261f35}dialog::backdrop{background:#172d2761;backdrop-filter:blur(3px)}dialog .between{margin-bottom:14px}dialog .item{padding:10px 0}#sheet,.stack{display:grid;gap:14px;min-width:0;grid-template-columns:100%}dialog .title{white-space:normal!important}.error{color:#ab4124;font-size:14px}.error:empty{display:none}dialog small{display:block}.help{line-height:1.65}.help b{display:block;margin-bottom:2px}#sheet .ic{align-self:flex-start}
+.foot{font-size:12px;color:#728079;padding:0 4px 26px}.foot .row{gap:6px}
+body.zoom main{display:block;max-width:1120px;padding-top:10px}body.zoom #side,body.zoom .head,body.zoom .foot{display:none}body.zoom .scenehead{inset:12px}
+@media(min-width:1000px) and (max-height:860px){.head>.wrap{height:65px}main.wrap{padding-top:18px;gap:20px}#controls{gap:13px;padding:16px 22px 13px}.tabs{margin:15px 18px 0}.tabs button{padding:9px 4px}.starcard{padding:12px 17px}.comms{padding-top:10px}#controls .item{min-height:56px}.strip{padding:12px 20px;min-height:51px}.scenehead{inset:14px 16px auto}}
+@media(max-width:1160px){.wrap{width:calc(100% - 40px)}main.wrap{gap:16px;grid-template-columns:minmax(0,1.45fr) minmax(362px,1fr)}.starcard .starsvg{width:62px}#controls{padding:17px;gap:13px}.tabs{margin:15px 15px 0}.tabs button{font-size:13px}.strip{padding:12px}.version{font-size:13px}.round{padding:8px}.starcard .col+.col{padding-left:16px}}
+@media(max-width:935px){main.wrap{grid-template-columns:1fr;max-width:735px;padding-top:16px}.head>.wrap{height:66px}.wrap{max-width:735px;width:calc(100% - 30px)}.version{display:none}#side{min-height:0}.scenehead{inset:12px 14px auto}.tabs button{font-size:15px}.starcard .starsvg{right:5px;width:78px}.foot{flex-wrap:wrap;justify-content:center}.chassisBox{margin-top:calc(27px * var(--scale) + 18px)}}
+@media(max-width:590px){.wrap{width:calc(100% - 20px)}.head>.wrap{height:58px}.word{gap:7px}.word h1{font-size:17px}.word svg{width:33px;height:33px}.head .row{gap:1px}.head button{font-size:13px;padding:8px;gap:4px}.head button svg{width:17px}.head .flat span{display:none}.panel{border-radius:20px}main.wrap{padding-top:10px;gap:12px}.strip{font-size:12px;padding:9px 12px;min-height:45px}.keyinfo{gap:3px}.keyinfo svg{display:none}kbd{width:16px;height:18px;font-size:10px}.scenehead{inset:10px 10px auto}.status{font-size:11px;padding:6px 9px}.floatBtn{padding:7px}.chassisBox{margin-bottom:21px;margin-top:45px}.tabs button{font-size:13px}.starcard .starsvg{width:58px;right:-3px}.starcard{padding:13px 14px}.starcard b{font-size:26px}#controls{padding:14px 16px 17px}.tabs{margin:12px 12px 0}.foot{gap:1px}.foot span:last-child{display:none}.outline,.main,.soft{font-size:13px;padding:10px 8px}.lampinfo{gap:4px}#toast{font-size:12px;bottom:4px;padding:6px 12px}dialog{padding:18px}}
+@media(max-width:380px){.lampinfo{display:none}.strip{justify-content:center}.tabs button{gap:3px;font-size:12px}.starcard .starsvg{width:45px}.item>.badge{font-size:11px;padding:4px 6px}.two{gap:7px}}
+@media(min-width:590px){.scenes button{display:grid;grid-template-columns:36px 1fr;grid-template-rows:auto auto;column-gap:10px;row-gap:2px;align-items:center;padding:15px 10px}.scenes .ic{grid-row:1/3;align-self:center;margin-bottom:0}.scenes small{line-height:1.55;font-size:12px}.scenes b{font-size:14px}.scenes button{justify-content:stretch}}
+@media(min-width:936px) and (max-height:860px){.setting{padding:8px 0;min-height:51px}.setting small{margin-top:1px}.two.scenes{gap:8px}.scenes button{padding:12px 9px}}
+@media(max-width:590px){.scenes button{display:grid;grid-template-columns:30px 1fr;justify-content:stretch;gap:3px 8px;align-items:center;padding:10px}.scenes .ic{grid-row:1;align-self:center;width:30px;height:30px;margin:0}.scenes small{grid-column:span 2}.scenes b{font-size:14px}.scenehead .row{gap:4px}.scenehead .floatBtn svg{width:16px;height:16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+.tabs{margin:17px 18px 0;gap:2px}.tabs button{padding:10px 4px;font-size:14px;gap:5px;min-width:0}.tabs svg{width:17px}
+.samples{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}.samples button,.keymap button{font-size:13px;padding:9px 2px;border:1px solid #e2e7df;border-radius:11px;font-weight:500;min-width:0}.samples button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+.hintKeys{border-top:1px solid var(--line);padding-top:13px}.keymap{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:9px}.keymap button{gap:5px;border:0;background:#f3f6f1;font-size:13px}.keymap button:last-child:not(:disabled){background:#eaf4eb;color:#175a47;font-weight:600}.keymap kbd{font-size:11px;width:18px;height:19px}
+#samplebar{background:#fff4dc;color:#835420;font-size:13px;padding:7px 13px;border-radius:12px;display:flex;align-items:center;gap:7px;justify-content:space-between;margin:13px 18px -7px}#samplebar button{font-size:13px;color:#74501e;text-decoration:underline}
+#paper{display:none}
+
+.pick:hover,.samples button:hover,.keymap button:hover{background:#f6faf5;border-color:#94b4a1}
+#controls:has(.studyJobs){padding:14px 23px 16px;gap:12px}
+.studyJobs,.remote,.demoSet{min-width:0}
+.jobRows{display:grid;gap:6px;overflow:auto;max-height:196px;margin:10px 0;scrollbar-width:thin;scrollbar-color:#bbd4c5 transparent}
+.jobRows:empty{margin:0}
+.pick{width:100%;min-width:0;display:flex;gap:12px;border:1px solid #e1e8e1;border-radius:14px;padding:9px 11px;align-items:center;text-align:left;min-height:61px}
+.pick.on{background:#eef7f0;border-color:#6ba28c}
+.pick.on .ic{background:#d6ecdd;color:#1e684f}
+.pick .fill{min-width:0;flex:1;line-height:1.4}
+.pick strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;font-weight:600}
+.pick small{display:block;font-size:12px;margin-top:2px}
+.pick>svg{color:#729681;flex-shrink:0}
+.actionTip{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff6e4;min-height:45px;padding:8px 13px;color:#764f26;border-radius:12px;font-size:13px;line-height:1.55}
+.actionTip button{flex-shrink:0;white-space:nowrap;color:#67481f;font-weight:600;background:#fffdf5;padding:6px 9px;border-radius:9px}
+.remote,.demoSet{border-top:1px solid var(--line);padding-top:8px}
+.remote .keymap button:not(:disabled){font-weight:500;color:#21513d;background:#f0f5ef}
+.remote .keymap button:hover:not(:disabled){background:#dfefe2}
+.remote .keymap button.hot:not(:disabled){background:#1b674e;color:white}
+.remote kbd{color:#21513d;background:white}
+.demoSet .samples{margin-bottom:0}.printStudy{margin-top:auto;min-height:40px}
+@media(min-width:936px) and (max-height:880px){#controls:has(.studyJobs){gap:11px;padding:12px 18px 15px}.tabs{margin:13px 15px 0}.remote,.demoSet{padding-top:10px}.pick{padding:6px 10px;min-height:55px}.samples button,.keymap button{padding:7px 1px}.jobRows{max-height:181px;margin:7px 0}}
+@media(max-width:1160px){.tabs{margin:13px 13px 0}.tabs button{font-size:13px;gap:4px}.tabs button svg{width:15px}#controls:has(.studyJobs){padding:15px 16px}.samples button,.keymap button{font-size:12px;gap:3px}.keymap kbd{width:16px}.pick{gap:8px}}
+@media(max-width:590px){.tabs button{font-size:13px;gap:3px}.tabs svg{display:none}.samples{gap:5px}.tabs{margin:10px 11px 0}#controls:has(.studyJobs){padding:13px;gap:12px}.pick{padding:7px 8px}.pick .ic{width:33px;height:33px}.remote .keymap button{flex-direction:column;gap:5px}.actionTip{font-size:12px}.remote,.demoSet{padding-top:10px}.pick>svg{display:none}}
+@media(max-width:365px){.samples{grid-template-columns:repeat(3,1fr)}.tabs button{font-size:12px}.status{font-size:10px}.pick strong{font-size:13px}.pick .ic{display:none}.actionTip button svg{display:none}}
+#controls:has(.vtitle){gap:14px;padding:16px 22px 18px}
+.vstate{padding:14px 17px;background:linear-gradient(118deg,#e7f3ea,#eff7e9);border:1px solid #daebdc;border-radius:17px;color:#195d48}
+.vstate strong{font-size:19px;letter-spacing:.4px}.vstate span{font-size:12px}.vstate span b{font-variant-numeric:tabular-nums;font-size:16px}.vstate p{font-size:13px;color:#416d5e;margin:5px 0 0}
+.ventries{display:grid;gap:8px}
+.entryV{min-width:0;width:100%;border-radius:15px;gap:12px;padding:12px 13px;border:1px solid var(--line);text-align:left;white-space:normal}
+.entryV:hover{border-color:#98bca6;background:#f6faf4}
+.entryV b{display:block;font-size:15px;font-weight:650}.entryV small{display:block;font-weight:400;margin-top:1px;font-size:12px;line-height:1.55}
+.vflag{display:flex;align-items:center;gap:4px;color:#297259;font-size:13px;white-space:nowrap}
+.venv,.vremote{border-top:1px solid #e5e9e3;padding-top:10px}
+.vbuttons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:8px}
+.vbuttons button{font-size:13px;gap:5px;padding:9px 0;background:#f4f5f2;color:#54645c;border-radius:10px}
+.vbuttons button[aria-pressed=true]{color:#1c694f;background:#e9f5ec}
+.vbuttons button[data-do=mute][aria-pressed=false],.vbuttons button[data-do=net][aria-pressed=false]{background:#fff1df;color:#915828}
+.vbuttons button:hover{box-shadow:inset 0 0 0 1px #9ec3b0}
+.vnote{display:flex;align-items:flex-start;gap:7px;color:#60776c;font-size:12px;line-height:1.7;margin-top:auto}.vnote svg{margin-top:2px}
+.vqs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px}
+.vqs button{border:1px solid var(--line);font-size:14px;white-space:normal;text-align:center;border-radius:11px;padding:8px 3px}
+.vqs button[aria-pressed=true]{background:#eaf6ed;border-color:#82b39c;color:#0c6047}.vqs button:hover{border-color:#6d9f8c}
+.vresponse{border-radius:14px;background:#fff6e6;color:#734824;padding:12px 16px;font-size:14px;overflow-wrap:anywhere}.vresponse p{margin-top:4px}.vresponse small{display:block;margin-top:10px}.vresponse .tiny{padding:2px 4px;color:#77471c}
+.vcheck{display:flex;gap:11px;align-items:center;font-weight:500}.vcheck input[type=checkbox]{width:18px;height:18px;accent-color:var(--green);margin:0}
+@media(max-width:1160px),(max-height:860px){#controls:has(.vtitle){gap:10px;padding:13px 17px 15px}.entryV{padding:9px 11px;gap:9px}.vstate{padding:12px 14px}.vbuttons button{gap:4px}.vbuttons button,.vflag,.vqs button{font-size:12px}.venv,.vremote{padding-top:8px}.vqs button{padding:7px 2px}}
+@media(max-width:1160px){.tabs button{font-size:13px;gap:4px}.tabs button svg{width:14px}}
+@media(max-width:590px){#controls:has(.vtitle){gap:13px;padding:13px}.vflag svg{display:none}.entryV small{font-size:12px}.vstate strong{font-size:17px}.vbuttons button{font-size:12px}.vstate span b{font-size:14px}.entryV .ic{height:34px;width:34px}.tabs button{padding:10px 0}}
+@media(max-width:365px){.vbuttons button{flex-direction:column}.entryV .ic{display:none}.vstate span{font-size:11px}.vstate{padding:10px}.tabs button{font-size:12px}.vnote{font-size:11px}}
+
+.tabs button{font-size:13px;gap:4px}.tabs button svg{width:15px}
+#controls:has(.buddy6){gap:14px;padding:16px 22px 17px}
+.routeCard6{border:1px solid #eee5c4;background:linear-gradient(120deg,#fff6d9,#fcf9e9);border-radius:18px;overflow:hidden;position:relative;isolation:isolate;padding:17px 17px 14px;color:#294e3b}
+.routeCard6 small{color:#746233;font-weight:550}.routeCard6 h3{font-size:21px;line-height:1.4;min-height:42px;padding:5px 30% 5px 0;overflow-wrap:anywhere;letter-spacing:.2px}
+.hill6{position:absolute;right:0;top:0;width:36%;height:auto;z-index:-1}.hill6 .starsvg{width:88px;height:90px}
+.marks6{margin-top:13px;padding:11px 13px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:4px;background:#fffdf5f5;border:1px solid #f4ebce}
+.marks6 div{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;color:#787760;font-size:14px}
+.marks6 div+div{border-left:1px solid #ebe6d0}
+.marks6 i{display:grid;place-items:center;background:#f1efdf;border-radius:50%;width:22px;height:22px;font-weight:700;font-size:12px;font-style:normal}
+.marks6 .there,.marks6 .passed{font-weight:650;color:#186046}.marks6 .there i{background:#1b674e;color:white}.marks6 .passed i{background:#daeed5}
+.quote6{background:#edf6f0;border-radius:16px;padding:13px 17px}.quote6 .between span{display:flex;align-items:center;gap:7px;font-weight:650;color:#2e634d;font-size:14px}.quote6 p{font-size:17px;line-height:1.65;margin-top:5px;overflow-wrap:anywhere}.quote6 .tiny{padding:4px 0 4px 8px}
+.start6{flex-direction:row-reverse;font-size:15px}.replies6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:9px}.replies6 button{font-size:14px;gap:6px;padding:11px 1px}.try6 .tiny{padding-right:0}
+.info6{display:flex;gap:9px;font-size:12px;line-height:1.8;color:#597268;margin-top:auto}.info6 svg{margin-top:3px}.broKeys{padding-top:12px}
+.examples6{background:#edf5ee;padding:14px 16px;border-radius:14px}.examples6 small{margin-top:7px;color:#618172}.examples6 p{font-size:15px;line-height:1.5}
+@media(max-width:1220px){.tabs button svg{display:none}.tabs button{font-size:14px}.marks6 div{font-size:13px}.replies6 button{font-size:13px}.replies6 button svg{width:15px}.routeCard6 h3{font-size:19px}}
+@media(max-height:850px),(max-width:1160px){#controls:has(.buddy6){gap:11px;padding:14px 17px 15px}.marks6{margin-top:10px;padding:9px 5px}.quote6 p{font-size:16px}.routeCard6{padding:14px}.quote6{padding:10px 14px}.broKeys{padding-top:10px}.tabs button{font-size:13px}}
+@media(max-width:590px){.tabs button{font-size:13px}.tabs{margin:9px 8px 0}#controls:has(.buddy6){padding:12px 13px}.broKeys .keymap button{font-size:13px}}
+@media(max-width:370px){.replies6 button svg{display:none}.tabs button{font-size:12px}.marks6 i{width:18px;height:18px}.marks6 div{font-size:12px;gap:4px}.routeCard6 h3{font-size:18px}.info6{font-size:11px}}
+
+
+@page{size:A4 landscape;margin:0}
+@media print{
+ html,body{display:block!important;width:297mm;padding:0;margin:0;background:white;color:#173e33;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body>:not(#paper){display:none!important}#paper{display:block!important}
+ .sheetPage{height:209.7mm;width:297mm;break-after:page;padding:8mm 15.5mm 6mm;position:relative}.sheetPage:last-child{break-after:auto}
+ .paperTop,.paperFoot,.printRow,.printHeader{display:flex;justify-content:space-between;align-items:center}
+ .paperTop{border-bottom:.3mm solid #b6cac1;padding-bottom:3mm}.over{font-size:8pt;letter-spacing:.18mm;color:#35755d}.paperTop h1{font-size:16pt;line-height:1.28;margin-top:1mm}
+ .ruler{font-size:8.3pt;text-align:right}.rulerLine{margin-left:auto;width:50mm;margin-top:2mm;height:2mm;border-left:.25mm solid #264b3d;border-right:.25mm solid #264b3d;border-bottom:.25mm solid #264b3d}
+ .printHeader{height:9.8mm;font-size:10.5pt;margin-top:1.5mm}.printHeader span{font-size:9.1pt;color:#415f51}
+ .printCell{width:84.8mm;font-size:8.4pt;color:#477761;font-weight:600}.printCell>div{height:6.6mm}.printCell img{display:block;width:84.8mm;height:63.6mm;outline:.25mm solid #739183;image-rendering:pixelated}
+ .paperFoot{font-size:8.7pt;color:#53685f;position:absolute;left:15.5mm;right:15.5mm;bottom:7.3mm;border-top:.25mm solid #c6d6ce;padding-top:1.9mm}
+}
+
+
+</style></head><body>
+<header class="head"><div class="wrap between"><div class="word">
+<svg width="43" height="43" viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="14" fill="#195f4c"/><path d="M19.9 8 Q22 4 24.5 9 L28 15 L35 16 Q40 17 36 21.5 L31.5 26 L32 33 Q32.5 37 28.5 35.5 L22 32.3 L15 35.5 Q11 37 12 32 L12.5 26 L7.5 21 Q4.5 17 9 16 L16.5 15 Z" fill="#ffdc78"/><path d="M18 20v2m8-2v2m-6 3q2 2 4 0" stroke="#184539" stroke-linecap="round" stroke-width="1.9" fill="none"/></svg>
+<h1>桌面学习伙伴</h1><div class="version">设备交互样机　V0.6</div></div>
+<div class="row"><button class="flat" data-do="guide" aria-label="操作指南"><i data-i="help"></i><span>操作指南</span></button><button class="outline" data-do="reset"><i data-i="reset"></i>重置示例</button></div></div></header>
+<main class="wrap">
+<section class="panel" id="left" aria-label="桌面设备"><div class="scene" id="scene">
+<svg class="landscape" viewBox="0 0 780 665" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+ <linearGradient id="sky" x1=".3" y1="0" x2=".7" y2="1"><stop stop-color="#cce5de"/><stop offset=".7" stop-color="#eef1d8"/><stop offset="1" stop-color="#ffedb9"/></linearGradient>
+ <linearGradient id="grass" x1="0" y1="0" x2=".1" y2="1"><stop stop-color="#91b69a"/><stop offset="1" stop-color="#749e82"/></linearGradient>
+ <g id="pine"><path d="M-2 0v-36h4V0zM0-125Q-5-124-19-82l8-2-18 35 12-3-19 36q36 8 72 0L17-52l12 3-18-35 8 2Q5-124 0-125" fill="currentColor"/></g>
+ <g id="cloud"><path fill="#fffef4" d="M0 0c-2-11 19-18 34-16 5-23 38-33 57-12 11-9 35-4 38 10 15-1 34 5 34 16Q150 5 4 2Z"/></g>
+ <path id="spark" d="M0-12Q1-1 9 0Q1 1 0 12Q-1 1-9 0Q-1-1 0-12" fill="#fffef0"/>
+</defs><path fill="url(#sky)" d="M0 0h780v665H0z"/>
+<circle cx="671" cy="146" r="90" fill="#fff0b0" opacity=".29"/><circle cx="671" cy="146" r="69" fill="#ffedaf"/>
+<g opacity=".72"><use href="#cloud" transform="translate(-62 180) scale(1.25)"/><use href="#cloud" transform="translate(635 192) scale(1.2)"/><use href="#cloud" transform="translate(76 267) scale(.63)"/><use href="#cloud" transform="translate(549 89) scale(.65)"/></g>
+<g opacity=".94"><use href="#spark" x="195" y="54"/><use href="#spark" x="77" y="243"/><use href="#spark" x="724" y="272"/><use href="#spark" transform="translate(56 268) scale(.54)"/><use href="#spark" transform="translate(747 245) scale(.52)"/></g>
+<g stroke="#598578" opacity=".8" stroke-width="2.7" fill="none" stroke-linecap="round"><path d="M60 95q8-1 12 6 3-9 12-11m-53 27q7 0 9 5 2-6 9-7"/></g>
+<path d="M0 356Q62 334 155 381T549 355T780 287V608H0" fill="#cadabe"/>
+<path d="M0 429Q94 323 205 399T537 409T780 357V604H0" fill="#aecdb3"/>
+<path d="M0 421Q62 406 151 464T621 437Q719 367 780 408V601H0" fill="url(#grass)"/>
+<g color="#67957a"><use href="#pine" transform="translate(10 482) scale(1.4)"/><use href="#pine" transform="translate(100 486) scale(.8)"/><use href="#pine" transform="translate(755 465) scale(1)"/><use href="#pine" transform="translate(691 490) scale(1.26)"/></g>
+<path fill="#54836a" d="M0 466Q27 434 56 468Q100 435 132 492Q354 490 654 530Q662 470 716 482Q743 438 780 445V588H0Z"/>
+<g color="#40705e"><use href="#pine" transform="translate(56 550) scale(1.16)"/><use href="#pine" transform="translate(725 567) scale(.94)"/><use href="#pine" transform="translate(779 548) scale(1.52)"/></g>
+<path d="M0 510q45-10 74 19 28-38 83-29h490q26-9 47 18 37-24 55 1 11-12 31-10v56H0" fill="#385e50"/>
+</svg><div class="wood"></div>
+<div class="scenehead between"><div class="status"><span class="dot" id="dot"></span><span id="net">设备在线</span></div><div class="row"><button class="floatBtn" data-do="export" title="保存 400 × 300 墨水屏画面" aria-label="保存当前屏幕"><i data-i="download"></i></button><button class="floatBtn" data-do="zoom" id="zoom" title="放大设备" aria-label="放大设备"><i data-i="zoom"></i></button></div></div>
+<div class="chassisBox" id="box"><div class="device">
+<div class="shadow"></div><div class="light"><div id="led"></div></div><div class="base"></div><div class="stand"></div>
+<button id="touch" class="touch" title="轻触问候，长按 0.6 秒发起 AI 模拟" aria-label="轻触顶部，长按进入语音"><i data-i="finger"></i>触摸顶部</button>
+<div class="case"><div class="mics"><i></i><i></i><i></i></div>
+<button class="optics" id="shutter" data-do="shutter" title="合上镜头滑盖"><span class="track"></span><span class="lens"></span></button><div class="indicator" id="indicator"></div>
+<div class="screen"><canvas id="ink" width="400" height="300" aria-label="墨水屏" role="img"></canvas></div>
+<div class="keys"><button class="k" data-k="0"></button><button class="k" data-k="1"></button><button class="k" data-k="2"></button><button class="k" data-k="3"></button></div>
+</div></div></div><div id="toast" hidden role="status"></div>
+</div>
+<div class="strip between"><div class="row keyinfo"><i data-i="keyboard"></i>键盘 <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> 或点击对应圆键</div><div class="lampinfo" id="lamp">暖光陪伴</div></div></section>
+<aside class="panel" id="side"><nav class="tabs" aria-label="模拟面板"><button data-tab="layouts"><i data-i="screen"></i>学习</button><button data-tab="buddy" class="active"><i data-i="star"></i>伙伴</button><button data-tab="voice"><i data-i="mic"></i>语音</button><button data-tab="parent"><i data-i="users"></i>家长端</button><button data-tab="device"><i data-i="sliders"></i>设备</button><button data-tab="quick"><i data-i="grid"></i>场景</button></nav><div id="samplebar" hidden></div><div id="controls"></div></aside>
+</main>
+<footer class="wrap between foot"><span class="row"><i data-i="shield"></i>本地模拟 · 不采集声音或画面</span><span>400 × 300 黑白墨水屏　 /　 四键交互　 /　 12 颗氛围灯</span></footer>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div class="between"><h2 id="dialogTitle"></h2><button class="round" aria-label="关闭弹窗" data-do="close"><i data-i="close"></i></button></div><div id="sheet"></div><p id="error" class="error" role="alert"></p></dialog>
+<div id="paper" aria-hidden="true"></div>
+<script>
+'use strict';
+
+const $=id=>document.getElementById(id), all=s=>Array.from(document.querySelectorAll(s)), esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const paths={
+flag:'M5 22V3Q9 0 13 3T21 3V14Q17 17 13 14T5 14',
+print:'M6 9V3h12v6M6 18H3q-1 0-1-1v-6q0-2 2-2h16q2 0 2 2v6q0 1-1 1h-3M6 14h12v8H6zM18 12h1',
+download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',help:'M12 22a10 10 0 1 0 0-20 10 10 0 1 0 0 20M9 9a3 3 0 1 1 4 2.8q-1 .5-1 2.2m0 3v.1',
+reset:'M3 11a9 9 0 1 1 2 7M3 4v7h7',close:'M6 6l12 12M6 18 18 6',plus:'M5 12h14M12 5v14',minus:'M5 12h14',
+zoom:'M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6',unzoom:'M9 3v6H3m12-6v6h6m0 6h-6v6M9 21v-6H3',
+finger:'M8 11a6 6 0 1 1 10-3M11 14V7a1.6 1.6 0 0 1 3.2 0v4l5 1a2 2 0 0 1 1.5 2.4L19 21H10l-6-7q0-2.5 2.5-1.8L11 16',
+keyboard:'M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15h8',
+users:'M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M8.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M16 4q6 3.5 0 7m1 3q5 0 5 6',
+sliders:'M4 6h6m5 0h5M4 12h12m4 0h0M4 18h3m5 0h8M15 6a2.5 2.5 0 1 0-5 0 2.5 2.5 0 1 0 5 0M20 12a2.5 2.5 0 1 0-5 0 2.5 2.5 0 1 0 5 0M12 18a2.5 2.5 0 1 0-5 0 2.5 2.5 0 1 0 5 0',
+grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',shield:'M12 22Q3 18 3 11V5L12 2l9 3v6q0 7-9 11M8 12l3 3 5-6',
+star:'M12 2L15 8.4 22 9.4 17 14.4 18.3 21.3 12 18 5.7 21.3 7 14.4 2 9.4 9 8.4Z',
+gift:'M3 8h18v4H3z M5 12v9h14v-9M12 8v13M12 8C1 9 4 1 8 3q2 0 4 5 2-5 4-5c4-2 7 6-4 5',
+phone:'M8 3H4Q2 3 3 8q3 10 13 13 5 1 5-1v-5l-5-2-2 2q-4-1-5-5l2-2Z',
+eye:'M2 12q10-16 20 0-10 16-20 0M15 12a3 3 0 1 0-6 0 3 3 0 1 0 6 0',
+book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1V20',
+bag:'M5 21h14q1 0 1-2V10a6 6 0 0 0-6-6h-4a6 6 0 0 0-6 6v9q0 2 1 2M9 4q0-4 6 0M8 21v-6q0-2 2-2h4q2 0 2 2v6M11 9h2',
+edit:'M4 16 17 3q1-1 2 0l2 2q1 1 0 2L8 20l-5 1zM14 6l4 4M14 20h7',
+clock:'M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M12 6v6l4 2',
+check:'M4 12l5 5L20 6',arrow:'M4 12h16m-6-6 6 6-6 6',wifi:'M2 8q10-9 20 0M6 12q6-6 12 0M9 16q3-3 6 0M12 20h.1',
+moon:'M20 15A9 9 0 0 1 9 3a9.5 9.5 0 1 0 11 12Z',
+mic:'M9 6a3 3 0 1 1 6 0v5a3 3 0 0 1-6 0ZM5 10a7 7 0 1 0 14 0m-7 7v4m-4 0h8',
+list:'M10 6h11M10 12h11M10 18h11M3 5l1 1 2-2M3 11l1 1 2-2M3 17l1 1 2-2',
+volume:'M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14',
+bolt:'M13 2 4 14h7v8l9-12h-7z',sun:'M17 12a5 5 0 1 0-10 0 5 5 0 1 0 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
+screen:'M4 3H20Q22 3 22 5V16Q22 18 20 18H4Q2 18 2 16V5Q2 3 4 3M12 18v3m-5 0h10',
+};
+const icon=(name,n=18,fill='none')=>`<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
+all('[data-i]').forEach(e=>e.outerHTML=icon(e.dataset.i,e.dataset.i==='keyboard'?21:18));
+const btn=(action,name,ic='',style='outline',disabled=false)=>`<button class="${style}" data-do="${action}" ${disabled?'disabled':''}>${ic?icon(ic,17):''}${name}</button>`;
+const badge=(s,cl='')=>`<span class="badge ${cl}">${s}</span>`,ico=(n,cl='')=>`<span class="ic ${cl}">${icon(n,21)}</span>`;
+const now=()=>performance.now(),fmt=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');
+const task=(name,desc,mins,gain,st=0,spent=0,pic='edit',plan='')=>({name,desc,mins,gain,st,spent,pic,plan,step:0});
+const fresh=()=>({tasks:[task('数学第 32 页','完成第 1 至 6 题，检查计算结果。',20,2,1,420,'edit','math'),task('阅读 15 分钟','读完后，讲一段最喜欢的故事。',15,1,2,900,'book','read'),task('整理书包','对照明天的课表，带好书本和文具。',5,1,0,0,'bag','bag')],
+stars:2,ledger:[{reason:'上次结余',n:2,total:2}],wishes:[{name:'周末亲子游戏',need:5},{name:'挑一本喜欢的书',need:20},{name:'全家一起去海洋馆',need:50}],
+phase:'edit',seq:0,back:null,help:null,net:true,shut:false,mute:false,ai:true,v:vdefault(),style:defaultStyle(),plug:true,light:80,refresh:true,volume:3,standby:5});
+let S=fresh(),tab='buddy',page='home',iTask=0,iWish=0,iLog=0,option=0,timer=-1,startMs=0,offSnapshot=null,recall=null,ai=null,call=null,watch=false,sleep=false,lightFx='',lightEnd=0,stamp=now(),refreshAt=0,toastTimeout,bootSerial=0,dialogCtx=null,saveOK=true;
+const timeLimit=t=>t.mins*60+(t.extra||0);
+const SAVE='deskP4_v06_local_trial_1';
+try{const mem=JSON.parse(localStorage.getItem(SAVE));if(mem?.data&&Array.isArray(mem.data.tasks)){S=mem.data;offSnapshot=mem.snapshot;recall=mem.timer}}catch{saveOK=false}
+const locked=()=>['queued','sent','pass'].includes(S.phase),done=(s=S)=>s.tasks.filter(t=>t.st===2).length,ready=()=>S.tasks.length>0&&done()===S.tasks.length&&!locked(),reward=(s=S)=>s.tasks.reduce((n,v)=>n+v.gain,0),curr=()=>S.tasks[iTask];
+const stat=['未完成','完成中','已完成'],phaseTitle={edit:'尚未提交',back:'退回补做',queued:'待发送',sent:'待审核',pass:'审核通过'};
+const mode=()=>sleep?'sleep':call?call.state:ai?'ai':page, elapsed=j=>S.tasks[j].spent+(timer===j?Math.max(0,(now()-startMs)/1000):0);
+function save(){if(sample)return;
+ try{const data=JSON.parse(JSON.stringify(S)),snapshot=offSnapshot?JSON.parse(JSON.stringify(offSnapshot)):null;
+ if(!S.style.keep)data.style={...defaultStyle(),keep:false};
+ if(snapshot)delete snapshot.style;
+ if(timer>=0)data.tasks[timer].spent=Math.min(elapsed(timer),timeLimit(data.tasks[timer]));localStorage.setItem(SAVE,JSON.stringify({data,snapshot,timer:timer>=0?timer:null}))}
+ catch{saveOK=false}
+}
+function toast(msg,ms=2600){clearTimeout(toastTimeout);$('toast').hidden=false;$('toast').textContent=msg;toastTimeout=setTimeout(()=>$('toast').hidden=true,ms)}
+function effect(fx,ms=1900){lightFx=fx;lightEnd=now()+ms;light()}
+function light(){
+ const state=sleep?'dark':call?'call':ai?ai.phase:now()<lightEnd?lightFx:timer!==-1?'study':'warm';
+ const lamps={invite:['#ffe4b6','#eeb445','本地提醒'],dark:['#dedfd8','#dedfd8','待机熄灯'],warm:['#ffe3ad','#ffad51','暖光陪伴'],study:['#acedd3','#46d693','专注学习'],listen:['#b2ecff','#4abbff','正在聆听'],think:['#e2ceff','#9d7fff','思考中'],answer:['#b9eaff','#54bafe','语音回答'],pet:['#ffd1b3','#ff8466','触摸回应'],sent:['#ffdc85','#ff9b26','等待审核'],finish:['#9bffcb','#38e291','事项完成'],redeem:['#ffddb0','#ff9852','愿望已兑换'],win:['#fff7a2','#ffbe14','获得星星'],call:['#b5faff','#47dbe9','亲子通话'],off:['#ffd49e','#e8764b','网络断开']};
+ const c=lamps[state]||lamps.warm,x=document.documentElement.style,on=!sleep&&S.light>0;
+ x.setProperty('--paper',on?c[0]:'#e3e2dc');x.setProperty('--beam',c[1]);x.setProperty('--rate',on?S.light/100*(state==='study'?.48:1):0);
+ $('led').className=(call?.state==='ring'||ai||state==='sent')?'breathe':state==='win'?'cheer':'';
+ $('lamp').textContent=on?c[2]:sleep?'待机熄灯':'灯光关闭'
+}
+function resize(){
+ const z=document.body.classList.contains('zoom'),w=$('scene').clientWidth,small=innerWidth<=935,h=innerHeight;
+ let sc=Math.min((w-(w<560?18:52))/542,z?Math.max(.6,(h-160)/647):small?1:Math.max(.89,Math.min(1.09,(h-229)/650)));
+ if(!z&&sc>=1&&sc<=1.07)sc=1;document.documentElement.style.setProperty('--scale',sc.toFixed(4));
+ document.documentElement.style.setProperty('--sideheight',$('left').offsetHeight+'px')
+}
+window.addEventListener('resize',resize);resize();
+
+// 墨水屏画布，原生 400 × 300。屏幕只显示，四个键接收输入。
+const canvas=$('ink');let g=canvas.getContext('2d',{willReadFrequently:true});const B='#20251f',P='#e6e8dc',C=200;
+let hotKey=-1,keys=[],speech=[],prevPaint='';
+function box(x,y,w,h,r=0,fill=P,stroke=null,sw=1){g.beginPath();g.roundRect(x,y,w,h,r);if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=sw;g.stroke()}}
+function path(a,x,y,size=20,fill=null,stroke=B,sw=2){g.save();g.translate(x,y);g.scale(size/24,size/24);g.lineJoin='round';g.lineCap='round';const p=new Path2D(paths[a]||a);if(fill){g.fillStyle=fill;g.fill(p)}if(stroke){g.strokeStyle=stroke;g.lineWidth=sw;g.stroke(p)}g.restore()}
+function rule(x,y,x2,y2,dash=false){g.beginPath();g.strokeStyle=B;g.lineWidth=1;g.setLineDash(dash?[3,4]:[]);g.moveTo(x+.5,y+.5);g.lineTo(x2+.5,y2+.5);g.stroke();g.setLineDash([])}
+function font(size,bold){g.font=(bold?'700 ':'500 ')+size+'px "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif'}
+function txt(v,x,y,size=18,bold=false,al='left',max=362,col=B){
+ v=String(v);speech.push(v);font(size,bold);if(g.measureText(v).width>max){let a=Array.from(v);while(a.length&&g.measureText(a.join('')+'…').width>max)a.pop();v=a.join('')+'…'}
+ g.textAlign=al;g.textBaseline='middle';g.fillStyle=col;g.fillText(v,x,y)
+}
+function mid(v,y,size=18,bold=false,w=364){txt(v,C,y,size,bold,'center',w)}
+function lines(v,y,n=2,size=17,width=354,align='center'){
+ let ls=[],s='';font(size,false);for(let c of String(v)){if(g.measureText(s+c).width>width||c==='\n'){ls.push(s);s=''}if(c!=='\n')s+=c}ls.push(s);
+ ls.slice(0,n).forEach((l,j)=>txt(j===n-1&&ls.length>n?l+'…':l,align==='center'?C:20,y+j*(size+6),size,false,align,width));return Math.min(n,ls.length)
+}
+function avatar(x,y,w,happy=false){g.save();g.translate(x-w/2,y-w/2);g.scale(w/50,w/50);g.lineCap='round';g.lineJoin='round';g.strokeStyle=B;g.lineWidth=2.5;
+ const outline=new Path2D('M22 6Q25 0 28 6L33 15L44 17Q50 18 46 23L38 30L39 41Q39 46 34 44L25 40L15 44Q10 46 11 40L12 30L4 22Q0 18 6 17L17 15Z');g.fillStyle=P;g.fill(outline);g.stroke(outline);g.lineWidth=3;
+ g.stroke(new Path2D(happy?'M15 23q2-5 5 0M30 23q2-5 5 0M21 28q4 7 8 0':'M18 21v3M32 21v3M22 27q3 4 6 0'));g.restore()}
+function meter(x,y,w,max,n){box(x,y,w,12,5,P,B,1.6);let len=Math.round((w-6)*Math.min(1,n/Math.max(max,1)));if(len)box(x+3,y+3,Math.max(4,len),6,2,B)}
+function tag(v,x,y,w=84,dark=true){box(x,y-15,w,30,7,dark?B:P,B,1.4);txt(v,x+w/2,y-1,15,true,'center',w-5,dark?P:B)}
+function statusBar(){if(watch){path('eye',295,19,20);txt('查看中',319,29,14,true);return}
+ if(S.net)path('wifi',306,16,23);else {path('wifi',306,16,23);path('M3 2L21 22',306,16,23)}
+ box(340,21,29,15,3,P,B,1.7);box(370,25,3,7,1,B);box(343,24,S.plug?23:17,9,1,B);if(S.plug)path('bolt',349,21,14,P,P,1.4)
+}
+function head(v,ic='',side=''){if(ic)path(ic,18,15,25);txt(v,ic?52:18,27,21,true,'left',ic?226:250);if(side)txt(side,watch?275:381,27,watch?14:16,true,'right',watch?111:129);else statusBar();rule(16,52,384,52)}
+function stateMark(t,x,y,inverse=false){
+ const c=inverse?P:B;g.beginPath();g.arc(x,y,9.4,0,Math.PI*2);g.lineWidth=1.8;g.strokeStyle=c;g.stroke();if(t.st===2){g.fillStyle=c;g.fill();path('check',x-7,y-7,14,null,inverse?B:P,3.4)}else if(t.st===1){g.fillStyle=c;g.beginPath();g.arc(x,y,5,0,Math.PI*2);g.fill()}
+}
+function info(title,ic,top,line,a,extra=''){head(title,ic);path(ic,177,70,46);mid(top,140,23,true);lines(line,178,2,17);if(extra)mid(extra,231,15);footer(a)}
+const samples=[['three','日常 3 项'],['six','长清单 6 项'],['blank','空清单'],['ready','待提交'],['offline','离线待发'],['waiting','待审核'],['returned','需补做'],['approved','已通过']];
+const layout='C';let sample='',parked=null,shortcut=false,viewOnly=false;
+function pickNext(s=S,active=timer){
+ if(active>=0&&s.tasks[active]?.st===1)return active;
+ if(s.back&&s.tasks[s.back.i]?.st!==2)return s.back.i;
+ const started=s.tasks.findIndex(t=>t.st===1);
+ return started>=0?started:s.tasks.findIndex(t=>t.st===0)
+}
+function getHome(s=S,active=timer){
+ const n=s.tasks.length,j=pickNext(s,active),remaining=n-done(s),r=reward(s),due=s.back&&s.tasks[s.back.i]?.st!==2;
+ let label='',hint='',title='',mini='',symbol='list',kind='empty';
+ if(!n){title='今天还没有事项';hint='等家长安排今天的任务';symbol='book'}
+ else if(s.phase==='queued'){label='待发送';hint='联网后会自动提交';title='已保存，等待联网';mini='离线待发';symbol='wifi';kind='queued'}
+ else if(s.phase==='sent'){label='看进度';hint='审核通过后才能得到 '+r+' 星';title='等待家长审核';mini='已提交';symbol='clock';kind='sent'}
+ else if(s.phase==='pass'){label='看结果';hint='现在有 '+s.stars+' 颗星可以用';title='家长审核通过';mini='已发 '+r+' 星';symbol='star';kind='pass'}
+ else if(!remaining){label=s.phase==='back'?'再提交':'提交';title='全部做完啦！';hint=s.net?'请交给家长审核，预计奖励 '+r+' 星':'可以先提交，联网后自动发送';mini='待提交';kind='ready';symbol='check'}
+ else{
+  kind='work';label=due&&active<0?'看留言':active>=0?'回计时':s.tasks[j].st===1?'继续做':'去做';
+  title=due?'需要补做':active>=0?'专注中':s.tasks[j].st===1?'完成中':'未完成';
+  hint=due&&active<0?'家长退回了 1 项，按「看留言」查看':active>=0?'正在计时，按「回计时」查看':s.help?.queued?'求助已保存，联网后发送':s.help?'求助已发出，可以先做其他事项':!s.net?'当前离线，进度会保存在本机':'还剩 '+remaining+' 项，按「'+label+'」看要求';
+ }
+ return {j,n,r,label,hint,title,mini,symbol,kind,due}
+}
+function homeHeader(s,more,h,activeView){
+ avatar(34,28,41,s.phase==='pass');txt('小禾的今天',62,27,21,true,'left',119);
+ let viewing=activeView;
+ box(185,11,viewing?98:110,34,17,B);
+ path('star',194,19,18,P,P,1.3);txt('可用 '+s.stars+(s.stars<100&&!viewing?' 星':''),viewing?247:251,27,16,true,'center',viewing?67:79,P);
+ if(viewing){path('eye',297,17,21);txt('家长查看',324,27,15,true)}else{
+  path('wifi',306,16,23);if(!s.net)path('M3 2L21 22',306,16,23);
+  box(340,21,29,15,3,P,B,1.7);box(370,25,3,7,1,B);box(343,24,s.plug?23:17,9,1,B);if(s.plug)path('bolt',349,21,14,P,P,1.4)
+ }
+ rule(16,53,383,53);
+ if(!h.n)return;
+ txt('已完成 '+done(s)+' / '+h.n,18,72,17,true);
+ let end=more?284:380,len=(end-134)/h.n;
+ for(let k=0;k<h.n;k++)box(134+k*len,67,len-4,11,3,k<done(s)?B:P,B,1.5);
+ if(more)txt('另有 '+more+' 项',380,72,16,false,'right',89)
+}
+// 400 x 300. A global list index remains stable as the child turns pages.
+function wrapWords(value,size,bold,width){
+ font(size,bold);const out=[];let row='';
+ const units=String(value).replace(/\s+/g,' ').trim().match(/[0-9]+(?:[.][0-9]+)?|./gu)||[];
+ function consume(part){
+  if(g.measureText(part).width>width&&Array.from(part).length>1){for(const c of part)consume(c);return}
+  if(row&&g.measureText(row+part).width>width){
+   if(/^[，。！？、：；）》]/.test(part)&&row.length>1){
+    const a=Array.from(row);const tail=a.pop();out.push(a.join(''));row=tail
+   }else {out.push(row.trimEnd());row=''}
+  }
+  if(part.trim()||row)row+=part
+ }
+ units.forEach(consume);if(row)out.push(row.trimEnd());return out
+}
+function fitted(value,sz,weight,w,maxRows){
+ let lines=wrapWords(value,sz,weight,w);
+ while(lines.length>maxRows&&sz>14){lines=wrapWords(value,--sz,weight,w)}
+ return {lines,sz}
+}
+function paragraph(v,cx,cy,width,size,count,bold=true,align='center',gap=4,ink=B){
+ const a=fitted(v,size,bold,width,count),step=a.sz+gap;
+ a.lines.forEach((l,k)=>txt(l,cx,cy+step*(k-(a.lines.length-1)/2),a.sz,bold,align,width+0.2,ink))
+}
+function footer(a,hot=-1){
+ if(!viewOnly){
+  hotKey=hot;keys=a;
+  all('.k').forEach((b,k)=>{b.title=(k+1)+' · '+(a[k]||'暂无操作');b.setAttribute('aria-label','按键 '+(k+1)+' '+(a[k]||'暂无操作'))})
+ }
+ rule(0,253,400,253);
+ for(let k=0;k<4;k++){
+  if(k&&k!==hot&&k-1!==hot)rule(100*k,263,100*k,291);
+  if(k===hot&&a[k])box(100*k+3,257,94,39,8,B);
+  if(a[k])txt(a[k],k*100+50,275,a[k].length>4?16:19,true,'center',90,k===hot?P:B)
+ }
+}
+function mainRow(t,y,selected,redo){
+ if(selected){box(15,y-12,25,25,13,B);path('arrow',18,y-9,18,null,P,2.6)}
+ else stateMark(t,28,y);
+ paragraph(t.name,51,y-1,237,26,2,true,'left',2);
+ txt(redo?'需补做':stat[t.st],381,y-1,21,redo||selected,'right',82)
+}
+function home(s=S,active=timer,live=watch){
+ const d=getHome(s,active),{j,n,label,hint,kind,due}=d;
+ const order=s.tasks.map((t,k)=>k);
+ if(j>=0){order.splice(j,1);order.sort((a,b)=>Number(s.tasks[a].st===2)-Number(s.tasks[b].st===2));order.unshift(j)}
+ homeHeader(s,kind==='work'?Math.max(0,n-2):0,d,live);
+ if(!n){avatar(200,117,80,true);mid(d.title,191,23,true)}
+ else if(kind!=='work'){
+  mid(d.title,126,29,true);
+  mid(({sent:'还没有发星',pass:'得到 '+d.r+' 颗星',queued:'清单还没发出',ready:'记得提交哦'})[kind],189,23)
+ }else{
+  order.slice(0,2).forEach((id,k)=>mainRow(s.tasks[id],n>1?122+67*k:153,id===j,due&&id===s.back.i));
+  if(n>1)rule(20,155,380,155,true)
+ }
+ mid(hint,237,17,kind!=='work'||!!due,374);
+ footer(['今日事项','我的','愿望',label],label?3:-1)
+}
+function tasks(){
+ const n=S.tasks.length;
+ head('今日事项','list',n?'第 '+(iTask+1)+' 项 / 共 '+n+' 项':'');
+ if(!n){mid('今天还没有事项',144,23,true);footer(['首页','','','']);return}
+ const base=Math.floor(iTask/2)*2;
+ S.tasks.slice(base,base+2).forEach((t,k)=>{
+  const id=k+base,sel=id===iTask,y=61+k*95;
+  if(sel)box(11,y,378,88,12,P,B,2.5);
+  if(sel){box(22,y+10,32,27,7,B);txt(id+1,38,y+22,18,true,'center',29,P)}
+  else txt(id+1,38,y+22,19,true,'center',29);
+  const len=fitted(t.name,24,true,312,2),ty=len.lines.length===2?y+16:y+24;
+  len.lines.forEach((l,r)=>txt(l,64,ty+r*26,len.sz,true,'left',313));
+  const sy=y+65;
+  stateMark(t,37,sy);
+  txt(S.back?.i===id&&t.st!==2?'需补做':stat[t.st],63,sy-1,18,true);
+  path('clock',160,sy-10,20);txt(t.mins+' 分钟',186,sy-1,18,false);
+  path('star',280,sy-11,21);txt(t.gain+' 星',307,sy-1,18,true)
+ });
+ if(base===n-1&&n>1)mid('最后一项',201,18);
+ footer(['首页',n>1?'上一项':'',n>1?'下一项':'','看详情'],3)
+}
+function taskTitle(t,y,sz=25){paragraph(t.name,200,y,362,sz,2)}
+function retained(){return S.phase==='back'&&S.back?.i!==iTask}
+function detailScreen(t){
+ const back=S.back?.i===iTask&&t.st!==2,run=timer===iTask;
+ head('任务详情','book',back?'需补做':stat[t.st]);
+ const tall=fitted(t.name,26,true,361,2).lines.length===2;
+ taskTitle(t,tall?88:80,26);
+ const top=tall?121:104;
+ const para=fitted(t.desc,20,false,354,3);
+ const lineH=para.sz+4;const start=top+(211-top)/2-(para.lines.length-1)*lineH/2;
+ rule(22,top-1,378,top-1,true);
+ para.lines.forEach((s,k)=>txt(s,22,start+k*lineH,para.sz,false,'left',355));
+ rule(22,212,378,212,true);
+ path('clock',22,224,19);txt(t.mins+' 分钟',47,233,17,true);
+ txt('已用 '+fmt(elapsed(iTask)),193,233,17,false,'center',136);
+ path('star',287,223,20);txt(t.gain+' 星',315,233,18,true);
+ if(locked()||retained()){footer(['返回','','',retained()?'看留言':'审核进度'],3);return}
+ footer(['返回','改状态',t.st===2?'':run?'回计时':'专注',back?'看留言':'求助'],t.st!==2?2:1)
+}
+function stateScreen(t){
+ head('修改状态','edit');taskTitle(t,101,26);
+ box(111,149,178,43,11,P,B,1.7);mid('当前  '+stat[t.st],169,21,true);
+ mid('按下面的键选择状态',223,19);
+ footer(['返回','未完成','完成中','已完成'])
+}
+function focusScreen(){
+ const t=curr(),total=timeLimit(t),left=Math.ceil(Math.max(0,total-elapsed(iTask))),going=timer===iTask;
+ head(left<=0?'时间到了':going?'专注学习':'计时暂停','clock');
+ taskTitle(t,86,24);
+ mid(fmt(left),149,62,true);meter(49,193,302,total,total-left);
+ mid(!left?'做完了吗？也可以再加 5 分钟':going?'专心做这一项，做完后自己确认。':'休息一下，准备好了就继续。',228,18);
+ footer(['返回',!left?'加5分钟':going?'暂停':'继续','求助','做完了'],!going&&left?1:3)
+}
+function endScreen(t){
+ head('确认完成','check');taskTitle(t,93);
+ mid('这一项做完了吗？',159,25,true);mid('整份清单通过审核后再加星。',215,18);
+ footer(['返回','','','确认完成'],3)
+}
+function reviewScreen(){
+ const p=S.phase;
+ if(p==='pass'){
+  head('审核通过','check');avatar(200,104,76,true);mid('获得 '+reward()+' 颗星！',167,28,true);mid('现在有 '+S.stars+' 颗星可以用',217,20);
+  footer(['首页','看星星','愿望','']);return
+ }
+ if(p==='back'){
+  const id=S.back.i;head('家长留言','edit',ready()?'已补做':'待补做');
+  taskTitle(S.tasks[id],88,24);rule(21,120,378,120,true);
+  paragraph(S.back.msg,200,164,358,21,3,false);
+  mid(ready()?'再交给家长看一看。':'只需补做退回的事项。',230,17);
+  footer(['首页','今日事项','',ready()?'再提交':'去补做'],3);return
+ }
+ const offline=p==='queued';
+ head('审核进度','clock');path(offline?'wifi':'clock',176,64,48);
+ mid(offline?'等待联网':'等待家长审核',142,26,true);
+ mid(offline?'清单已保存在本机，联网后自动提交。':'家长审核通过后，会收到星星。',188,18);
+ mid('可用 '+S.stars+' 星    ·    本单奖励 '+reward()+' 星',229,18,true);
+ footer(['首页','看清单','',''])
+}
+function submitScreen(){
+ head('提交今日清单','list');mid('全部 '+done()+' 项已完成',102,27,true);
+ mid('家长审核通过后可获 '+reward()+' 颗星',158,21,true);
+ mid(S.net?'提交后，家长可以查看这份清单。':'当前离线，联网后会自动发给家长。',214,18);
+ footer(['取消','','','确认提交'],3)
+}
+
+function homeInput(k){
+ shortcut=false;
+ if(k!==3){if(!k)iTask=Math.max(0,pickNext());goto(['tasks','profile','wishes'][k]);return}
+ const h=getHome();
+ if(h.kind==='work'&&(!h.due||timer>=0)){
+  iTask=h.j;shortcut=true;
+  if(timer===iTask)goto('focus');else goto('detail');
+ }else review()
+}
+
+
+function settingRows(){return [['家庭网络',S.net?'已连接':'未连接'],['提示音量',S.volume+' / 5'],['氛围灯亮度',S.light+'%'],['自动待机',S.standby?S.standby+' 分钟':'关闭'],['AI 语音',S.ai?'开启':'关闭'],['墨水屏刷新',S.refresh?'模拟':'即时']]}
+// 伙伴在本机使用任务进度和两项显式偏好。对话和小挑战不产生星星。
+function defaultStyle(){return {brief:false,lead:false,keep:true}}
+function onRoute(){return ['route','routeHint','routeEnd','routeRest','routeNeed'].includes(page)}
+function target6(){
+ if(timer>=0)return timer;
+ if((onRoute()||['detail','tasks','focus','state','help'].includes(page))&&curr()&&curr().st!==2&&!retained())return iTask;
+ return pickNext()
+}
+function routeData(t){
+ if(S.back&&S.tasks[S.back.i]===t)return [
+  ['看留言','读一读家长的留言。',S.back.msg],
+  ['补一处','按留言把这一处补好。','找出留言提到的地方，改完再往下走。'],
+  ['再核对','对照留言再检查一次。','只核对退回的这一项，其他进度都还在。']];
+ const sets={
+  math:[
+   ['读题','找一道还没做完的题，读一遍。','翻到第 32 页。它要你算什么？先圈出来。'],
+   ['动笔','做完第 1 至 6 题。','遇到卡住的题，先写下已知的数。想想它们之间有什么关系。'],
+   ['检查','再算一遍，核对结果。','手指从第 1 题移到第 6 题，看看有没有漏题。']],
+  bag:[
+   ['看课表','找出明天的课表。','从第一节课开始，念出明天的课程。'],
+   ['装书包','把课本和文具装好。','每念到一门课，就放好对应的书和本子。'],
+   ['核对','对着课表再查一遍。','打开笔袋看一看。要用的笔和橡皮都在吗？']],
+  read:[
+   ['选书','翻到今天想读的那一页。','看看标题，猜猜这一段会发生什么。'],
+   ['阅读','读满 15 分钟。','找到最喜欢的一段，放一张书签。'],
+   ['分享','讲一段你喜欢的故事。','谁遇到了什么事？最后怎么样了？']],
+  poem:[
+   ['朗读','先读一遍《静夜思》。','读到月亮时，想象一下窗外的样子。'],
+   ['背诵','合上书，试着背一遍。','卡住了就看一眼这一句的第一个字。'],
+   ['核对','完整背一遍，再翻书核对。','先看有没有漏句，再检查每句里的字。']],
+  art:[
+   ['找材料','找出水彩笔和画纸。','把要带的材料放在桌上。'],
+   ['收拾','把笔和画纸收好。','把笔帽扣紧，画纸放平。'],
+   ['装包','确认两样都装进书包了。','指着书包里的东西，念一遍清单。']],
+  language:[
+   ['读题','翻到第 18 页，读第 2 至 5 题。','圈出每道题要你做的事。'],
+   ['动笔','完成第 2 至 5 题。','一次只看一道题，先做最有把握的。'],
+   ['检查','看看四道题都写全了吗？','从第 2 题开始，逐题对照要求。']]
+ };
+ return sets[t?.plan]||[
+   ['看要求','读一遍这项任务的要求。',t?.desc||'先看看今天的清单。'],
+   ['动手做','按要求一步一步做。','找出最容易开始的那一步。完成以后，再看下一步。'],
+   ['核对','对照要求再检查一遍。',t?.desc||'先看看今天的清单。']]
+}
+function beat(t){return Math.min(2,Math.max(0,t?.step||0))}
+function line6(t,brief=S.style.brief,hint=false){
+ const n=beat(t),d=routeData(t)[n];
+ if(hint)return d[2];
+ if(brief)return d[1];
+ if(S.back)return ['我们先看留言。','一起把它补好。','只差一次检查啦！'][n]+' '+d[1];
+ return ['第一关，出发！','第二关，来动手！','最后一关，做自己的检查员！'][n]+' '+d[1]
+}
+function ping6(t,brief=S.style.brief){
+ if(ready())return brief?'都做好了。交给家长吗？':'小禾，今天的任务都做好啦！要交给家长看看吗？';
+ if(S.back)return brief?'有一条家长留言。':'小禾，家长留了一句话。我们看看要补哪一处吧。';
+ if(!t)return '今天还没有安排。';
+ const j=beat(t);
+ return brief?'「'+t.name+'」'+(j?'接着做第 '+(j+1)+' 步。':'从第一步开始。'):'小禾，还剩 '+(S.tasks.length-done())+' 项！'+(j?'「'+t.name+'」闯到第 '+(j+1)+' 关了，要接着来吗？':'要和我一起挑战「'+t.name+'」吗？')
+}
+function canPlay6(){return !ai&&!call&&!sleep&&page!=='boot'}
+function routeGo(kind='route',index=target6()){
+ if(!canPlay6())return;
+ const t=S.tasks[index];
+ if(!t||t.st===2||locked()||S.back&&S.back.i!==index){if(locked()||ready())review();else goto('home');return}
+ if(kind==='routeRest'){
+  returnRest=timer===index;pause();effect('warm',700)
+ }
+ t.opened=true;iTask=index;shortcut=true;
+ goto(kind)
+}
+let returnRest=false;
+function childStyle(){
+ S.style.brief=!S.style.brief;effect('pet',1200)
+}
+function stageUp(){
+ const t=curr();if(!t||locked()||retained()||t.st===2)return goto('home');
+ if(beat(t)>=2){goto('routeEnd');return}
+ t.st=1;t.step=beat(t)+1;effect('pet',950);goto('route')
+}
+function routeKey(k){
+ if(page==='routeEnd'){if(k===3){shortcut=true;mark(2)}else goto('route');return}
+ if(page==='routeRest'){
+  if(k===3&&returnRest){returnRest=false;focus();return}
+  returnRest=false;goto(k===3?'route':'home');return
+ }
+ if(page==='routeNeed'){goto(k===0||S.style.lead||S.back?'route':'routeHint');return}
+ if(!k){goto(page==='routeHint'?'route':'home');return}
+ if(k===1){
+  if(page==='routeHint')routeGo('routeRest');
+  else if(beat(curr())>0){curr().step=beat(curr())-1;goto('route')}
+  else goto('routeNeed');
+  return
+ }
+ if(k===2){goto(page==='routeHint'?'routeNeed':'routeHint');return}
+ stageUp()
+}
+function drawRoute(t){
+ const brief=S.style.brief,n=beat(t),d=routeData(t)[n];
+ if(page==='routeEnd'){endScreen(t);return}
+ if(page==='routeRest'){
+  head('休息一下','moon',returnRest?'计时已暂停':'进度已保留');avatar(200,104,78);
+  mid('先放松一下肩膀吧。',166,23,true);
+  mid('准备好了再继续。',214,20);footer(['回首页','','',returnRest?'继续计时':'继续做'],3);return
+ }
+ if(page==='routeNeed'){
+  head(S.back?'家长留言':'完成要求','book');taskTitle(t,91,23);
+  paragraph(S.back?S.back.msg:t.desc,200,178,355,21,5,false);
+  footer(['返回','','',S.back?'接着做':'看提示'],3);return
+ }
+ const hint=page==='routeHint',lead=S.style.lead;
+ head(hint!==lead?'小提示':brief?'一步一步':'一起闯关',hint!==lead?'help':'flag', (n+1)+' / 3  ·  '+d[0]);
+ taskTitle(t,89,24);
+ for(let k=0;k<3;k++)box(26+117*k,125,110,8,4,k<=n?B:P,B,1.6);
+ const copy=hint?(lead?d[1]:d[2]):line6(t,brief,lead);
+ paragraph(copy,200,190,350,22,4,true);
+ const last=n===2?'做完了':brief?'下一步':'下一关';
+ footer(hint?['返回','休息',S.back?'看留言':'看要求',last]:['退出',n?'上一步':S.back?'看留言':'看要求',lead?'看步骤':'提示',last],3)
+}
+function context6(){
+ if(call)return '先和家长通话吧。';
+ if(sleep)return '伙伴正在休息，触摸顶部或按键唤醒。';
+ if(ai)return '正在互动。可以按设备下方的按键回应。';
+ if(page==='routeRest')return '先休息吧。回来时，我们从刚才那一步继续。';
+ if(S.phase==='sent')return '已经交给家长了。审核通过后才加星。';
+ if(S.phase==='queued')return '清单已保存，联网后会自动发送。';
+ if(S.phase==='pass')return '家长审核通过啦！这次获得 '+reward()+' 颗星，余额是 '+S.stars+' 颗。';
+ if(ready())return ping6(null);
+ if(page==='routeEnd')return '请自己核对要求。确认完成只会记下进度，家长审核后再加星。';
+ const t=S.tasks[target6()];
+ if(!t)return '今天还没有任务。家长可以在「家长端」安排。';
+ if(page==='routeNeed')return S.back?S.back.msg:t.desc;
+ if(page==='routeHint')return routeData(t)[beat(t)][S.style.lead?1:2];
+ if(S.back&&!onRoute())return '只补这一项就好。先看看家长留了什么话。';
+ return line6(t,S.style.brief,S.style.lead)
+}
+function memory6(){
+ const p=S.style,t=S.tasks[pickNext()];
+ const preview=t||{name:'数学第 32 页',plan:'math'};
+ const option=(id,label,checked)=>`<label class="vcheck"><input type="checkbox" id="${id}" ${checked?'checked':''}>${label}</label>`;
+ show('陪伴偏好',`<div class="note">孩子说「说简单点」后，下一次任务和提醒会改用短句。任务要求、建议时长和星星都不变。</div>
+ ${option('brief6','说简单点，少用闯关用语',p.brief)}
+ ${option('lead6','每一步先给提示，再看步骤',p.lead)}
+ ${option('keep6','在本机记住这两项偏好',p.keep)}
+ <div class="examples6"><h3>两种说法</h3><small>一起闯关</small><p>${esc(line6(preview,false))}</p><small>简短提示</small><p>${esc(line6(preview,true))}</p></div>
+ <small>关闭记忆后，偏好仅在本次打开时有效。任务进度单独保存。无需录音，模拟对话不会写入历史。</small>
+ <div class="two">${btn('forgetP','清除偏好','reset','outline')}${btn('saveP','保存偏好','check','main')}</div>`)
+}
+function buddyActions(op){
+ if(op==='memoryP'){memory6();return true}
+ if(op==='saveP'){S.style={brief:$('brief6').checked,lead:$('lead6').checked,keep:$('keep6').checked};closeBox();if(page==='routeHint')goto('route');toast('陪伴偏好已更新。')}
+ else if(op==='forgetP'){S.style={...defaultStyle(),keep:false};closeBox();if(page==='routeHint')goto('route');toast('已清除偏好，学习进度和星星保留。')}
+ else if(op==='readP'){speakText6(context6());return true}
+ else if(op==='voiceP'){tab='voice';panel();return true}
+ else if(op==='wordingP'&&canPlay6()){
+  childStyle();
+  if(page==='routeHint')goto('route');
+  toast(S.style.brief?'好，我会说短一点。':'好，我们一起闯关！')
+ }
+ else if(op==='testP'&&canPlay6()){
+  const j=target6();
+  if(j>=0&&!locked())routeGo(S.back?'routeNeed':'route',j);
+  else if(locked()||ready())review();else{tab='parent';panel();return true}
+  reveal()
+ }
+ else if(op==='hintP'&&canPlay6()){routeGo(S.style.lead?'route':'routeHint');reveal()}
+ else if(op==='restP'&&canPlay6()){routeGo('routeRest');reveal()}
+ else if(op==='remindP'&&canPlay6()){
+  if(page==='route'||page==='routeHint'||page==='routeNeed')goto('home');
+  if(invite(true))tab='voice'
+ }
+ else return false;
+ render();return true
+}
+
+function badgeHill6(){
+ return `<svg class="hill6" viewBox="0 0 172 109" aria-hidden="true">
+ <circle cx="126" cy="42" r="34" fill="#ffe39a"/><path d="M28 88Q74 26 117 68Q139 43 175 49V114H16Z" fill="#c5ddbf"/>
+ <path d="M43 103Q90 83 126 69Q144 60 174 73V115H43Z" fill="#8ebf94"/>
+ <path d="M55 105Q76 91 105 95T134 86Q132 74 111 71" fill="none" stroke="#ffffed" stroke-linecap="round" stroke-width="3" stroke-dasharray="3 6"/>
+ <path d="M110 69V18" stroke="#275c48" stroke-width="3.5" stroke-linecap="round"/>
+ <path d="M112 19Q123 13 132 19T151 20L149 42Q139 48 130 42T112 42Z" fill="#ec784e"/>
+ <path d="M125 27l5 5 9-9" fill="none" stroke="#fff8db" stroke-width="3" stroke-linecap="round"/>
+ <g transform="translate(33 40) rotate(-11 24 24) scale(.67)">${starArt}</g>
+ <path d="M142 109L155 77L168 109M159 110L171 85L184 110" fill="#548b6c"/></svg>`
+}
+function buddyPanel(){
+ const j=target6(),t=S.tasks[j],free=canPlay6(),usable=free&&!!t&&!locked(),n=beat(t);
+ const style=S.style.brief?'短句':'闯关',stages=t?routeData(t):[];
+ const ongoing=onRoute()&&free,focusBusy=timer>=0;
+ const link=usable?(ongoing&&page!=='routeRest'?'':S.back?'看家长留言':t.opened?'接着做':'一起开始'):ready()?'提交清单':locked()?'查看进度':'安排任务';
+ const text=t?t.name:ready()?'任务全部完成':locked()?phaseTitle[S.phase]:'等待新任务';
+ const preview=free&&(page==='home'||page==='touch'||['route','routeHint','routeNeed'].includes(page))&&!focusBusy&&S.v.auto&&!locked()&&S.tasks.length;
+ const panelTitle=ai?'正在对话':call?'亲子通话':sleep?'待机':page==='routeHint'?'换个角度':page==='routeRest'?'歇一歇':page==='routeNeed'?'任务要求':S.back?'一起补做':'伙伴说';
+ const actionTitle=page==='routeRest'?'先休息一下':ongoing?'换种方式':'试着对伙伴说';
+ const keysView=`<div class="remote broKeys"><div class="between"><h3>当前四键</h3>${page==='home'||!free?'<small>从左到右</small>':btn('go:home','回首页','screen','tiny')}</div>
+ <div class="keymap">${keys.map((x,k)=>`<button class="${k===hotKey?'hot':''}" data-k="${k}" ${!x?'disabled':''}><kbd>${k+1}</kbd>${x||'—'}</button>`).join('')}</div></div>`;
+ return `<div class="between buddy6"><h2>小禾的搭档</h2>${btn('memoryP','陪伴偏好','sliders','tiny')}</div>
+ <div class="routeCard6">${badgeHill6()}<small>今日事项　已完成 ${done()} / ${S.tasks.length}</small>
+ <h3>${esc(text)}</h3>
+ ${t?`<div class="marks6">${stages.map(([s],k)=>`<div class="${k===n?'there':k<n?'passed':''}"><i>${k<n?icon('check',14):k+1}</i>${s}</div>`).join('')}</div>`:''}</div>
+ <div class="quote6"><div class="between"><span>${icon('star',17,'#ffda79')} ${panelTitle}</span>${btn('readP','本机朗读','volume','tiny',!free)}</div><p aria-live="polite">${esc(context6())}</p></div>
+ ${free&&link&&!ongoing?btn('testP',link,'arrow','main block start6'):!free?btn(sleep?'sleep':call?'parents':'voiceP',sleep?'唤醒设备':call?'查看通话':'回到语音面板',sleep?'sun':'mic','soft block start6'):''}
+ ${free?`<div class="try6"><div class="between"><h3>${actionTitle}</h3>${preview?btn('remindP','试试下次提醒','clock','tiny'):'<small>当前使用'+style+'模式</small>'}</div>
+ <div class="replies6">${btn('wordingP',S.style.brief?'一起闯关':'说简单点',S.style.brief?'flag':'mic','outline')+btn('hintP','给个提示','help','outline',!usable||['routeEnd','routeRest'].includes(page))+btn('restP','我累了','moon','outline',!usable||['routeEnd','routeRest'].includes(page))}</div></div>`:''}
+ ${keysView}
+ <div class="info6">${icon('shield',16)}<span>${S.style.keep&&saveOK&&!sample?'本机偏好':'仅本次使用'}「${style} · ${S.style.lead?'先给提示':'先自己试'}」。<br>闯关只记录步骤，家长审核整份清单后才发星。</span></div>`
+}
+
+function paint(flash=false){
+ speech=[];box(0,0,400,300,0,P);let m=mode(),t=curr(),p=S.phase;
+ switch(m){
+ case 'home':home();break;
+ case 'route':case 'routeHint':case 'routeRest':case 'routeNeed':case 'routeEnd':drawRoute(t);break;
+ case 'tasks':tasks();break;
+ case 'detail':detailScreen(t);break;
+ case 'state':stateScreen(t);break;
+ case 'focus':focusScreen();break;
+ case 'focusEnd':endScreen(t);break;
+ case 'help':info('向家长求助','users','需要家长帮忙吗？',t.name,['返回',t.st!==2?'小挑战':'','','发送求助'],S.net?'可以先做其他事项':'断网中，联网后自动发送');break;
+ case 'helpSent':info('向家长求助','users',S.help?.queued?'求助待发送':'已向家长求助','你可以先做下一项，稍后再回来。',['返回','今日事项','','首页']);break;
+ case 'incomplete':info('提交今日清单','list','还有 '+(S.tasks.length-done())+' 项没做完','全部标为「已完成」后，再交给家长。',['返回','','','去查看']);break;
+ case 'submit':submitScreen();break;
+ case 'review':reviewScreen();break;
+ case 'profile':head('个人信息','users');avatar(91,127,84,true);txt('小禾',163,92,24,true);txt('可用星星   '+S.stars+' 颗',163,132,19,true);txt('今日完成   '+done()+' / '+S.tasks.length,163,169,17);mid('我是你的学习伙伴，摸摸顶部试试。',221,16);footer(['首页','星星记录','愿望','设置']);break;
+ case 'ledger':{
+ const n=S.ledger.length,r=S.ledger[n-1-iLog];head('星星记录','star',(iLog+1)+' / '+n);mid((r.n>0?'+':'')+r.n+' 星',99,28,true);lines(r.reason,149,2,18);mid('这笔之后剩下 '+r.total+' 颗星',219,16);footer(['返回',n>1?'上一笔':'',n>1?'下一笔':'','首页']);break}
+ case 'wishes':{const w=S.wishes[iWish];head('我的愿望','gift',(iWish+1)+' / '+S.wishes.length);tag(['短期','中期','长期'][iWish]+'愿望',152,83,96);mid(w.name,129,22,true);mid('需要 '+w.need+' 星   ·   可用 '+S.stars+' 星',165,16);meter(54,190,292,w.need,w.used?w.need:S.stars);mid(w.used?'家长已兑换':S.stars>=w.need?'攒够了！可以请家长兑换啦。':'还差 '+(w.need-S.stars)+' 颗星',227,16,true);footer(['首页','上一个','下一个','看星星']);break}
+ case 'settings':{
+ head('设备设置','sliders',(option+1)+' / 6');const b=option<4?0:2;settingRows().slice(b,b+4).forEach(([a,z],j)=>{let sel=b+j===option,y=79+j*47;if(sel)box(13,y-19,374,41,7,B);txt(a,28,y,18,true,'left',194,sel?P:B);txt(z,370,y,17,false,'right',156,sel?P:B)});footer(['返回','上一项','下一项',option?'切换':'网络']);break}
+ case 'network':info('网络配置','wifi',S.net?'已连接 · 家庭 Wi-Fi':'网络未连接',S.net?'可以接收计划、审核结果和来电。':'断网时仍然可以计时和记录进度。',['返回','','配网',S.net?'断开':'重连']);break;
+ case 'pair':head('模拟配网','wifi');mid('在家长端输入配对码',92,19,true);mid('3 6 8 2 1 5',143,32,true);mid('设备 → 模拟配网',200,16);mid('也可以按右键演示连接',228,15);footer(['取消','','','模拟连接']);break;
+ case 'paired':info('网络配置','wifi','连接成功','家庭 Wi-Fi · 已同步今日清单',['首页','','','设置'],'仅演示配对流程');break;
+ case 'touch':head('伙伴问候','star');avatar(200,118,96,true);mid(S.style.brief?'小禾，我在。':'小禾，击个掌！',192,22,true);mid('长按顶部，也能发起语音互动。',225,15);footer(['返回',S.style.brief?'活泼点':'简单点',pickNext()>=0?'小挑战':'','AI 语音']);break;
+ case 'ai':drawAI();break;
+ case 'ring':info('亲子语音 · 模拟','phone','妈妈来电',call.quiet?'铃声已静音':'接听后才能听到彼此。',['拒接',call.quiet?'恢复铃声':'铃声静音','','接听'],S.mute?'麦克风硬件静音':'');break;
+ case 'talk':head('与妈妈通话 · 模拟','phone');mid(fmt((now()-call.start)/1000),106,37,true);mid(S.mute?'硬件静音 · 只能听到对方':call.silent?'已静音 · 对方听不到你':'麦克风已开启',159,18,true);mid('音量  '+S.volume+' / 5'+(watch?'   ·   家长正在查看':''),209,17);footer(['音量减','音量加',call.silent?'取消静音':'静音','挂断']);break;
+ case 'sleep':head('待机','moon');avatar(200,106,66);mid(!S.plug?'省电待机 · 触摸或按键唤醒':!S.net?'离线待机':!reason('word')?'联网待机 · 可呼名唤醒':'联网待机 · 可接听来电',167,20,true);mid('任务 '+done()+' / '+S.tasks.length+'   ·   可用 '+S.stars+' 星',207,16);footer(['唤醒','唤醒','唤醒','唤醒']);break;
+ case 'boot':avatar(200,112,86,true);mid('小禾，欢迎回来！',192,24,true);mid('正在读取本机进度…',229,15);footer(['','','','']);break;
+ }
+ if(watch&&m!=='home'){box(286,5,108,41,6,B);path('eye',292,14,22,null,P);txt('家长查看',351,25,15,true,'center',72,P)}
+ // Apply a 1-bit threshold to glyphs and line art, using paper and ink as the two display colors.
+ const buf=g.getImageData(0,0,400,300),a=buf.data;for(let j=0;j<a.length;j+=4){let dark=a[j]<148;a[j]=dark?31:228;a[j+1]=dark?36:231;a[j+2]=dark?30:219}g.putImageData(buf,0,0);
+ canvas.setAttribute('aria-label',speech.join('，'));
+ if(flash==='full')lockUntil=Math.max(lockUntil,now()+460);if(flash&&S.refresh){canvas.className='';void canvas.offsetWidth;canvas.className=flash==='full'?'full':'flash'}
+ prevPaint=m;refreshAt=Math.floor(now()/1000)
+}
+
+const starArt=`<svg class="starsvg" viewBox="0 0 88 90" aria-hidden="true"><path fill="#ffda79" d="M37 21Q41 13 46 21L55 37L72 40Q81 42 75 48L62 61L64 79Q65 86 58 83L41 75L24 83Q16 87 18 78L20 61L7 48Q1 42 9 40L27 37Z"/><path stroke="#96601d" fill="none" stroke-width="3.6" stroke-linecap="round" d="M31 48v4m20-4v4M37 57q4 5 8 0"/><path d="M12 9Q13 18 21 19 13 20 12 28 11 20 3 19 11 18 12 9M63 0Q65 11 75 12 65 13 63 22 62 13 52 12 62 10 63 0" fill="#e9a63d"/></svg>`;
+const taskIcon=t=>ico(t.pic,({edit:'warm',bag:'lilac',book:''})[t.pic]||'');
+
+function parentPanel(){
+ const s=(!S.net&&offSnapshot)||S, p=s.phase,n=s.tasks.length,ok=S.net,submitted=p==='sent',passed=p==='pass';
+ const hint=(!ok?'设备离线，显示上次同步的进度。联网后会自动补传。':submitted?'请核对这 '+n+' 项内容，全部符合要求再发星。':passed?'本单已发 '+reward(s)+' 颗星，重复查看不会再次发放。':p==='back'?'已退回「'+s.tasks[s.back.i].name+'」：'+s.back.msg:!n?'先添加今天要做的事。':ready()?'任务都完成了，请孩子在首页提交。':'孩子提交后，在这里核对并发星。');
+ return `<div class="between"><h2>小禾的今日清单</h2>${badge(phaseTitle[p],submitted?'pending':passed?'good':p==='back'?'bad':'')}</div>
+ <div class="starcard"><div class="col"><small>可用星星</small><b>${s.stars}</b> 颗</div><div class="col"><small>${passed?'本单已发':'本单奖励'}</small><b>+${reward(s)}</b> 颗</div>${starArt}</div>
+ <div class="taskblock"><div class="between sectionline"><h3>今日事项 <small>　${done(s)} / ${n}</small></h3>${btn('manage','管理事项','edit','tiny',!ok||locked()||p==='back')}</div>
+ <div class="tasklist">${s.tasks.map((t,k)=>`<div class="row item">${taskIcon(t)}<div class="fill"><div class="title" title="${esc(t.desc)}">${esc(t.name)}</div><div class="score">${icon('star',14,'#ffd56c')} ${t.gain} 颗</div></div>${badge(stat[t.st],['','pending','good'][t.st])}</div>`).join('')}</div></div>
+ <div class="action">${s.help&&!s.help.queued?`<div class="between note warn"><span>小禾需要帮助 · ${esc(s.help.title)}</span>${btn('ack','知道了','','tiny',!ok)}</div>`:''}
+ <div class="subtext">${esc(hint)}</div>
+ ${submitted?`<div class="two">${btn('reject','退回补做','reset','outline',!ok)}${btn('approve','通过并发 '+reward(s)+' 星','check','main',!ok)}</div>`:passed?btn('history','查看星星流水','list','soft block'):n?btn('simulate',ready()?'模拟孩子提交清单':'模拟孩子完成并提交','check','main block',!ok||Boolean(call||ai||sleep)):btn('manage','添加事项','plus','main block',!ok)}
+ <div class="two">${btn('adjust','奖扣星星','star','outline',!ok)}${btn('redeem','兑换愿望','gift','outline',!ok)}</div></div>
+ <div class="between"><h3>语音陪伴</h3>${btn('prefsV','家长设置','sliders','tiny',!ok)}</div><div class="comms">${btn('call',call?(call.state==='ring'?'取消呼叫':'结束通话'):'语音呼叫','phone',call?'callend':'link',!ok)}${btn('watch',watch?'停止查看':'查看画面','eye',watch?'callend':'link',!ok||S.shut)}</div>
+ ${watch?'<div class="note">正在模拟家长查看。合上滑盖或断网会立即停止查看，原型不采集真实画面。</div>':''}`
+}
+function sw(action,label,detail,on,disabled=false){return `<div class="between setting"><div class="fill"><div class="title">${label}</div><small>${detail}</small></div><button class="switch" role="switch" aria-label="${label}" aria-checked="${on}" data-do="${action}" ${disabled?'disabled':''}><i></i></button></div>`}
+function devicePanel(){
+ return `<div class="between"><h2>设备控制</h2>${badge('P4 · 本地模拟','good')}</div>
+ <div>${sw('net','家庭 Wi-Fi',S.net?'已连接，会自动同步':'离线操作会保存在本机',S.net)}
+ ${sw('shutter','镜头滑盖',S.shut?'已遮挡，禁止查看':watch?'家长正在查看':'已打开，摄像头空闲',!S.shut)}
+ ${sw('mute','麦克风硬件静音','静音时禁用 AI 拾音，通话只听不说',S.mute)}
+ ${sw('toggleAi','AI 语音','长按顶部 0.6 秒，模拟对话',S.ai)}
+ ${sw('plug','外接电源',S.plug?'插电运行 · 电量 100%':'电池运行 · 示例电量 72%',S.plug)}
+ ${sw('refresh','模拟墨水屏刷新','翻页淡入，手动全刷模拟黑白反转',S.refresh)}
+ <div class="between setting"><span class="title">氛围灯亮度</span><label class="range"><input type="range" aria-label="灯光亮度" value="${S.light}" min="0" max="100" step="5"><span id="bright">${S.light}%</span></label></div></div>
+ <div class="two">${btn('pair','模拟配网','wifi','soft',!!call)}${btn('sleep',sleep?'唤醒设备':'进入待机',sleep?'sun':'moon','soft')}${btn('full','手动全刷','screen')}${btn('restart','模拟重启','reset')}</div>`
+}
+function quickPanel(){
+ const cards=[['home','screen','首页','进度与星星',''],['tasks','list','今日事项','查看详情和改状态','blue'],['focus','clock','专注学习','进入计时与求助','warm'],['review','check','提交与审核','演示待审和补做',''],['profile','users','个人信息','查看星星流水','lilac'],['wishes','gift','愿望清单','短期、中期、长期','warm'],['ai','mic','AI 语音','模拟提问与回答','lilac'],['call','phone','亲子通话','接听、静音和挂断','blue'],['sleep','moon','待机与唤醒','保留清单，关闭灯光',''],['settings','sliders','设备设置','网络、音量与待机','blue']];
+ return `<div class="between"><h2>场景</h2>${badge('随时切换')}</div><div class="two scenes">${cards.map(([v,ic,n,d,cl])=>`<button data-do="go:${v}">${ico(ic,cl)}<b>${n}</b><small>${d}</small></button>`).join('')}</div>
+ ${timer!==-1?btn('skip','快进到计时结束','clock','soft block'):''}
+ <div class="subtext">所有页面共用小禾的进度。审核、求助和通话可在家长端联动体验。</div>`
+}
+function scenario(id){
+ const s=fresh();let snapshot=null;
+ if(id==='blank')s.tasks=[];
+ if(id==='six'){
+  s.tasks[0].st=2;s.tasks[2].st=2;
+  s.tasks.push(task('语文练习册第18页第2至5题','读完题目再写答案，做完后自己检查。',15,2,1,180,'book','language'),task('背诵《静夜思》','完整背诵一遍。',8,1,0,0,'book','poem'),task('准备明天的美术用品','把水彩笔和画纸放进书包。',5,1,0,0,'bag','art'))
+ }
+ if(['ready','offline','waiting','returned','redone','approved'].includes(id)){
+  if(id==='offline')snapshot=JSON.parse(JSON.stringify(s));
+  s.tasks.forEach(t=>t.st=2);s.seq=id==='ready'?0:1;
+  if(id==='offline'){s.net=false;s.phase='queued'}
+  if(id==='waiting')s.phase='sent';
+  if(id==='returned'||id==='redone'){s.phase='back';s.tasks[0].st=id==='returned'?0:2;s.back={i:0,msg:'请检查第 3 题，竖式的个位要对齐。'}}
+  if(id==='approved'){s.phase='pass';s.stars+=reward(s);s.ledger.push({n:reward(s),reason:'今日清单审核通过',total:s.stars})}
+ }
+ return {s,snapshot}
+}
+function enterSample(id){
+ if(id&&(call||ai||watch))return toast('请先结束当前通话、查看或语音互动');if(!id){call=ai=null;watch=false}
+ stopRead();if(!sample&&id){
+  let restart=timer;pause();save();parked={s:S,snapshot:offSnapshot,restart}
+ }
+ timer=-1;lightEnd=0;ai=null;sleep=false;shortcut=false;
+ if(!id&&parked){S=parked.s;offSnapshot=parked.snapshot;timer=parked.restart;startMs=now();parked=null}
+ else if(id){let z=scenario(id);S=z.s;offSnapshot=z.snapshot}
+ sample=id;iTask=iLog=iWish=option=0;goto('home');render();reveal()
+}
+function selectTask(j){
+ if(call||ai||sleep||!S.tasks[j])return;
+ iTask=j;shortcut=false;goto('detail');render();reveal()
+}
+function studyPanel(){
+ const free=!call&&!ai&&!sleep&&mode()!=='boot', next=pickNext(), m=mode();
+ const selected=['detail','focus','focusEnd','tasks','state','help','helpSent'].includes(m)?iTask:next;
+ const titles={home:'首页',tasks:'今日事项',detail:'任务详情',state:'改状态',focus:'专注学习',focusEnd:'确认完成',submit:'提交清单',review:'审核结果',ring:'来电',talk:'通话',ai:'AI 语音',sleep:'待机',help:'求助',helpSent:'求助进度',wishes:'愿望',profile:'个人信息',ledger:'星星记录',settings:'设置'};
+ const list=S.tasks.map((t,k)=>`<button class="pick ${selected===k?'on':''}" data-do="select:${k}" ${!free?'disabled':''}>${taskIcon(t)}<span class="fill"><strong>${esc(t.name)}</strong><small>${t.mins} 分钟　·　${t.gain} 星</small></span>${badge(timer===k?'计时中':S.back?.i===k&&t.st!==2?'需补做':stat[t.st],['','pending','good'][t.st])}${icon('arrow',15)}</button>`).join('');
+ let prompt='',jump='';
+ if(!free)prompt=call?'通话或来电时可继续计时。':sleep?'按一次圆键唤醒，下一次按键才会操作。':ai?(waiting()?'本地提醒，按 3 查看任务。':'退出语音后可以继续学习。'):'正在恢复进度。';
+ else if(!S.tasks.length){prompt='今天还没有事项。';jump=btn('parents','添加事项','plus','tiny')}
+ else if(S.phase==='queued'){prompt='已保存在设备，联网后自动提交。';jump=btn('net','恢复网络','wifi','tiny')}
+ else if(S.phase==='sent'){prompt='已提交，家长通过后发 '+reward()+' 星。';jump=btn('parents','去审核','check','tiny')}
+ else if(S.phase==='pass'){prompt='奖励已到账，当前可用 '+S.stars+' 星。';jump=btn('history','看记录','star','tiny')}
+ else if(m==='focusEnd')prompt='按 4 确认完成，按 1 回到计时。';else if(m==='submit')prompt='按 4 交给家长，按 1 取消。';else if(ready()){prompt='都做完了，提交后等家长审核。';jump=btn('submitNow','去提交','check','tiny')}
+ else if(timer!==-1){prompt='时间到了也要自己确认完成。';jump=btn('skip','快进到结束','clock','tiny')}
+ else if(S.help){prompt=S.help.queued?'求助已保留，联网后再发。':'已发出求助，可先做别的事项。';jump=S.help.queued?btn('net','恢复网络','wifi','tiny'):btn('parents','看求助','users','tiny')}
+ else if(S.phase==='back'){prompt='只需补做家长退回的那一项。';jump=btn('submitNow','看留言','book','tiny')}
+ else if(m==='detail')prompt=curr()?.st===2?'按 2 可修正状态，按 1 返回。':'按 2 改状态，按 3 进入专注计时。';
+ else if(m==='focus')prompt='可以继续计时，或按「做完了」确认。';
+ else if(m==='state')prompt='已完成只记进度，家长通过整单后才发星。';
+ else if(m==='tasks')prompt='按 2 或 3 选择事项，按 4 看完整要求。';
+ else if(m==='home')prompt='点任务看详情，也可以按 4 打开下一项。';
+ else prompt='屏幕下方的文字分别对应四颗圆键。';
+ return `<div class="between"><h2>小禾的学习桌</h2>${badge('C 大字版','good')}</div>
+ <div class="studyJobs"><div class="between"><h3>今日事项　<small>${done()} / ${S.tasks.length}</small></h3>${btn('go:tasks','查看清单','list','tiny',!free)}</div>
+ <div class="jobRows">${list}</div>
+ <div class="actionTip"><span>${prompt}</span>${jump}</div></div>
+ <div class="remote"><div class="between"><h3>${titles[m]||'设备操作'} · 四键</h3>${m==='home'?'<small>从左到右</small>':btn('go:home','回首页','screen','tiny',!free)}</div>
+ <div class="keymap">${keys.map((x,k)=>`<button class="${k===hotKey?'hot':''}" data-k="${k}" ${!x?'disabled':''}><kbd>${k+1}</kbd>${x||'—'}</button>`).join('')}</div></div>
+ <div class="demoSet"><div class="between"><h3>切换示例</h3>${sample?'<small>试用时不改原进度</small>':'<small>独立试用，原进度保留</small>'}</div>
+ <div class="samples">${samples.map(([id,name])=>`<button data-do="sample:${id}" aria-pressed="${sample===id}" ${call||watch||ai?'disabled':''}>${name}</button>`).join('')}</div></div>
+ ${btn('paper','打印学习流程纸样','print','soft block printStudy')}`
+}
+function screenPrint(view,code='three',index=0,run=false){
+ const old={S,page,iTask,timer,startMs,watch,viewOnly,speech,keys,g},c=document.createElement('canvas');
+ c.width=400;c.height=300;
+ try{
+  viewOnly=true;speech=[];g=c.getContext('2d',{willReadFrequently:true});S=scenario(code).s;page=view;iTask=index;
+  watch=false;timer=run?index:-1;startMs=now();box(0,0,400,300,0,P);
+  if(view==='home')home();
+  else if(view==='tasks')tasks();
+  else if(view==='detail')detailScreen(curr());
+  else if(view==='state')stateScreen(curr());
+  else if(view==='end')endScreen(curr());
+  else if(view==='review')reviewScreen();
+  else if(view==='submit')submitScreen();
+  else if(view==='focus')focusScreen();
+  else if(view==='expired'){curr().spent=timeLimit(curr());focusScreen()}
+  const img=g.getImageData(0,0,400,300),a=img.data;
+  for(let j=0;j<a.length;j+=4)a[j]=a[j+1]=a[j+2]=a[j]<148?0:255;
+  g.putImageData(img,0,0);return c.toDataURL()
+ }finally{({S,page,iTask,timer,startMs,watch,viewOnly,speech,keys,g}=old)}
+}
+function printPack(){
+ const groups=[
+ ['找到今天要做的事','从首页找一项，打开清单，读出具体要求。',[['首页','home'],['今日事项','tasks'],['任务详情','detail']]],
+ ['试试专注计时','从详情按 3 开始，按 2 暂停或继续。时间到后按两次 4 确认完成。',[['专注中','focus','three',0,true],['已暂停','focus'],['计时结束','expired']]],
+ ['从完成到审核','请孩子指出哪一步能拿到星星，看看能否分清「已完成」和「已到账」。',[['另一种做法 · 在详情按 2 改状态','state'],['全部完成，确认提交','submit','ready'],['等待家长审核','review','waiting']]],
+ ['退回后只补一项','家长退回数学后，其他两项保留。补完再提交，审核通过后只发一次星星。',[['查看家长留言','review','returned'],['补做后重新提交前的首页','home','redone'],['审核通过','review','approved']]]
+ ];
+ const pp=groups.map(([label,subtitle,frames],i)=>`<div class="printHeader"><b>0${i+1}　${label}</b><span>${subtitle}</span></div><div class="printRow">${frames.map(([name,...args],j)=>`<div class="printCell"><div>${i*3+j+1}　${name}</div><img src="${screenPrint(...args)}" alt="${name}"></div>`).join('')}</div>`);
+ $('paper').innerHTML=[0,1].map(n=>`<div class="sheetPage"><div class="paperTop"><div><div class="over">桌面学习伙伴　 /　 C 大字版　 /　 400 × 300　 /　 V0.6</div><h1>${n?'自己提交，等家长审核':'选一项任务，开始学习'}</h1></div><div class="ruler"><div>按实际大小打印 · 校准线 50 mm</div><div class="rulerLine"></div></div></div>${pp[n*2]}${pp[n*2+1]}<div class="paperFoot"><span>${n?'观察孩子是否能找出退回项、重新提交，并分清可用星星和本单奖励。':'每幅显示区 84.8 × 63.6 mm。请孩子在平时写作业的位置试读，按键从左到右为 1 至 4。'}</span><b>${n+1}　/　2</b></div></div>`).join('')
+}
+
+
+function printNow(){
+ if($('dialog').open)closeBox();printPack();window.print()
+}
+window.addEventListener('beforeprint',printPack);
+
+
+function panel(){
+ all('[data-tab]').forEach(b=>{b.classList.toggle('active',tab===b.dataset.tab);b.setAttribute('aria-pressed',tab===b.dataset.tab)});
+ $('samplebar').hidden=!sample;
+ $('samplebar').innerHTML=sample?`<span>试用中 · ${samples.find(t=>t[0]===sample)[1]}</span><button data-do="restore">退出试用</button>`:'';
+ $('controls').innerHTML=tab==='buddy'?buddyPanel():tab==='voice'?companionPanel():tab==='layouts'?studyPanel():tab==='parent'?parentPanel():tab==='device'?devicePanel():quickPanel();
+ const scroller=$('controls').querySelector('.jobRows'),pick=scroller?.querySelector('.pick.on');
+ if(pick)scroller.scrollTop=Math.max(0,pick.getBoundingClientRect().top-scroller.getBoundingClientRect().top-65);
+}
+function indicators(){
+ $('dot').classList.toggle('off',!S.net);$('net').textContent=sleep&&!S.plug?'省电待机':!S.net?'设备离线':sleep?'联网待机':watch?'家长查看中':'设备在线';
+ $('shutter').classList.toggle('closed',S.shut);$('shutter').title=S.shut?'打开镜头滑盖':'合上镜头滑盖';$('shutter').setAttribute('aria-label',$('shutter').title);$('indicator').classList.toggle('on',watch);light()
+}
+function render(flash=true){stopRead();save();paint(flash);panel();indicators()}
+function reveal(){if(innerWidth<=935&&$('scene').getBoundingClientRect().top<0)$('scene').scrollIntoView({behavior:'smooth',block:'start'})}
+function show(title,body,ctx={}){$('dialogTitle').textContent=title;$('error').textContent='';$('sheet').innerHTML=body;dialogCtx=ctx;if(!$('dialog').open)$('dialog').showModal();$('dialog').scrollTop=0}
+function closeBox(){$('dialog').close();$('dialog').classList.remove('compare');dialogCtx=null}
+function err(v){$('error').textContent=v}
+function confirmBox(title,desc,doNext,label='确认'){show(title,`<div class="help">${esc(desc)}</div><div class="two">${btn('close','取消')}${btn('confirm',label,'','main')}</div>`,{doNext})}
+function guide(){
+ const items=[['flag','和伙伴一起试','点伙伴面板的「一起开始」，按 3 看提示，按 4 进入下一步。孩子确认整项完成后，进度才会变化。'],['star','伙伴会记住什么','试试「说简单点」再点「试试下次提醒」。可在陪伴偏好中关闭或清除记忆，原任务和星星不受影响。'],['mic','三种陪伴方式','选择语音面板。长按机身顶部、模拟呼名，或模拟任务提醒。提醒不自动拾音。插电可呼名，电池下请长按。'],['clock','专注时不打扰','专注时不会发起提醒。主动提问不暂停计时，通话优先。静音或离线可按键操作。'],['screen','C 大字版','首页和清单每屏最多两项。学习面板可直选任务，也可切换示例。退出试用后恢复原进度。'],['keyboard','四键操作','从左到右对应屏幕最下一行，可点击机身圆键或按键盘 1–4。第 4 键会随进度变化。墨水屏本身不接收点击。'],['list','完成第一项','在最初的三项示例中，按 4、2、4 把数学标成已完成。回到首页后，再按一次这组键完成整理书包。'],['star','体验家长审核','返回首页按两次 4 提交。也可用家长端「模拟孩子完成并提交」跳到待审核。只有通过后才能拿星星。'],['clock','专注与求助','在事项详情按 3 开始专注，计时中按 2 暂停或继续，按 3 求助，按 4 确认完成。学习面板可以快进。'],['finger','摸摸顶部','轻触问候，长按 0.6 秒进入 AI 对话。镜头旁的滑盖可点按开合。待机时第一次按键或触摸只唤醒。'],['download','保留画面','点击设备区右上角的下载按钮，将当前页面存成 400 × 300 黑白 PNG。'],['shield','本机演示','所有交流、配网、传感器和灯效均为模拟。用浏览器本地存储保留这一份示例清单，不按日自动重置。星星图案是中性占位形象。']];
+ show('操作指南',items.map(([ic,k,t])=>`<div class="row help">${ico(ic)}<div><b>${k}</b><small>${t}</small></div></div>`).join('')+btn('close','开始体验','','main block'))
+}
+function manage(){
+ if(locked()||!S.net||S.phase==='back')return;
+ show('管理今日事项',`<p class="subtext">保留已开始事项的要求和奖励。最多安排 8 项。</p><div>${S.tasks.map((t,k)=>`<div class="row item">${taskIcon(t)}<div class="fill"><div class="title">${esc(t.name)}</div><small>${t.mins} 分钟 · ${t.gain} 星 · ${stat[t.st]}</small></div>${t.st===0&&!t.spent?btn('edit:'+k,'编辑','','soft'):badge('已开始')}</div>`).join('')}</div>${btn('edit:-1','添加事项','plus','main block',S.tasks.length>=8)}`)
+}
+function editTask(k){
+ const t=k===-1?task('','',10,1):S.tasks[k];if(!t||t.st||t.spent)return;
+ show(k===-1?'添加事项':'编辑事项',`<label>事项名称<input id="name" maxlength="16" value="${esc(t.name)}" placeholder="例如　练字一页"></label><label>完成要求<textarea id="desc" maxlength="54" placeholder="告诉孩子怎么才算完成">${esc(t.desc)}</textarea></label><div class="two"><label>建议时长（分钟）<input id="mins" type="number" min="1" max="90" value="${t.mins}"></label><label>奖励星星<input id="gain" type="number" min="1" max="20" value="${t.gain}"></label></div><div class="two">${btn('manage','取消')}${btn('saveTask','保存事项','','main')}</div>${k<0?'':btn('deleteTask','删除这项','','danger')}`,{k})
+}
+function historyBox(){
+ show('星星流水',`<div class="note">小禾当前可用 ${S.stars} 颗星</div><div>${[...S.ledger].reverse().map(r=>`<div class="item row"><div class="fill title">${esc(r.reason)}<small>变动后 ${r.total} 星</small></div>${badge((r.n>=0?'+':'')+r.n+' 星',r.n>=0?'good':'bad')}</div>`).join('')}</div>`)
+}
+function adjustBox(){
+ show('给小禾奖扣星星',`<div class="between note">可用 ${S.stars} 星${btn('history','查看流水','','tiny')}</div><div class="two"><label>操作<select id="sign"><option value="1">奖励</option><option value="-1">扣除</option></select></label><label>星星数<input id="amount" type="number" min="1" max="99" value="1"></label></div><label>原因（必填）<textarea id="reason" maxlength="36" placeholder="例如　主动帮忙洗碗"></textarea></label>${btn('adjustCheck','下一步','','main block')}`)
+}
+function redeemBox(){
+ show('为小禾兑换愿望',`<div class="note">当前可用 ${S.stars} 颗星。确认兑换后扣除对应星星。</div><div>${S.wishes.map((w,k)=>`<div class="item row">${ico('gift',['warm','blue','lilac'][k])}<div class="fill title">${w.name}<small>${['短期','中期','长期'][k]} · ${w.need} 星</small></div>${w.used?badge('已兑换','good'):w.need>S.stars?badge('差 '+(w.need-S.stars)+' 星'):btn('exchange:'+k,'兑换','','soft')}</div>`).join('')}</div>`)
+}
+function pairBox(){
+ if(call)return;
+ openPage('pair');show('模拟设备配网',`<div class="note">屏幕上的模拟配对码为 <b>368215</b>。只用示例网络，不输入真实 Wi-Fi 密码。</div><label>设备配对码<input id="code" inputmode="numeric" maxlength="6" placeholder="输入设备显示的 6 位数字"></label><label>已发现的网络<select><option>家庭 Wi-Fi</option></select></label>${btn('bind','确认连接','wifi','main block')}`)
+}
+
+function goto(v){if(['home','tasks','wishes','ledger','review','boot'].includes(v))shortcut=false;page=v;stamp=now()}
+function openPage(v){if(call)return toast('请先结束通话');if(page==='boot')bootSerial++;sleep=false;ai=null;goto(v);render();reveal()}
+function pause(){
+ if(timer<0)return;
+ S.tasks[timer].spent=Math.min(elapsed(timer),timeLimit(S.tasks[timer]));timer=-1;stamp=now()
+}
+function focus(){
+ if(!curr()||curr().st===2||locked())return toast('请先选择一项未完成的事项');
+ if(timer!==iTask){pause();curr().st=1;if(curr().spent<timeLimit(curr())){timer=iTask;startMs=now()}}
+ goto('focus')
+}
+function mark(v){
+ if(locked()||retained()||!curr())return;
+ if(timer===iTask&&v!==1)pause();if(v===0||curr().st===2&&v!==2){curr().step=0;curr().opened=false}curr().st=v;goto(shortcut?'home':'tasks');
+ if(v===2){effect('finish');toast(ready()?'全部完成！回首页交给家长。':S.style.brief?'已记下，审核后加星。':'击个掌！已完成 '+done()+' 项，家长审核后再加星。')}
+}
+function submit(){
+ if(!ready())return;
+ pause();S.seq++;S.phase=S.net?'sent':'queued';S.back=null;goto('review');effect('sent');toast(S.net?'已提交，等待家长审核':'已保存，联网后自动提交')
+}
+function post(n,reason){if(!Number.isInteger(n)||S.stars+n<0||!S.net)return false;S.stars+=n;S.ledger.push({n,reason,total:S.stars});iLog=0;if(n>0)effect('win',3500);else lightEnd=0;return true}
+function simulate(){
+ if(!S.net||locked()||!S.tasks.length||sleep||call||ai)return;
+ pause();S.tasks.forEach(t=>t.st=2);submit();tab='parent';render();reveal()
+}
+function review(){
+ if(locked()||S.phase==='back'&&!ready())goto('review');
+ else if(ready())goto('submit');
+ else if(S.tasks.length)goto('incomplete');
+ else toast('没有事项可以提交')
+}
+function net(on){
+ if(S.net===on)return;
+ if(!on){
+  offSnapshot=JSON.parse(JSON.stringify(S));watch=false;call=null;if(!waiting())ai=null;S.net=false;effect('off');toast('设备离线，进度会保留在本机')
+ }else{
+  S.net=true;offSnapshot=null;if(lightFx==='off')lightEnd=0;let msg='网络已恢复，进度已同步';
+  if(S.phase==='queued'){S.phase='sent';msg='清单已自动补传，等待家长审核';effect('sent')}
+  if(S.help?.queued){S.help.queued=false;msg+=' · 求助已发送'}toast(msg)
+ }
+}
+function wake(){sleep=false;stamp=now();toast('已唤醒，这次按键没有执行其他操作')}
+function snooze(force=false){
+ if(call||ai||watch||page==='boot')return toast('请先结束通话、查看或语音互动');
+ if(timer>=0&&!force){confirmBox('暂停计时并待机？','当前事项将保留为完成中，唤醒后可以继续计时。',()=>{pause();snooze(true);render()},'暂停并待机');return}
+ lightEnd=0;sleep=true;goto('home')
+}
+function phone(){
+ if(call){toast(call.state==='ring'?'呼叫已取消':'通话已结束');call=null;return}
+ if(!S.net)return toast('设备离线，请先恢复 Wi-Fi');if(sleep&&!S.plug)return toast('电池省电待机，请先触摸或按键唤醒。');
+ sleep=false;ai=null;call={state:'ring',quiet:false,silent:false,start:now()};stamp=now();reveal()
+}
+// 对话、唤醒词与提醒均在浏览器中演示。只有按下“朗读”才会调用本地音色。
+function dayKey(d=new Date()){return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')}
+function vdefault(){return {name:'小伙伴',wake:true,auto:true,at:'18:30',limit:5,used:0,day:dayKey(),fired:'',later:0}}
+function budget(){return Math.max(0,S.v.limit*60-S.v.used)}
+function waiting(){return ai?.phase==='invite'}
+function reason(source='touch'){
+ if(call)return '亲子通话优先，请先挂断。';
+ if(page==='boot')return '设备正在启动。';
+ if(!S.ai)return 'AI 语音已关闭。';
+ if(S.mute)return '麦克风已静音，仍可使用按键。';
+ if(source==='word'&&!S.v.wake)return '家长已关闭呼名唤醒。';
+ if(source==='word'&&!S.plug)return '电池省电中，请触摸顶部。';
+ if(!S.net)return '当前离线，仍可查看任务和计时。';
+ if(budget()<=0)return '今天的语音时间用完了，明天再聊吧。';
+ return ''
+}
+function inviteBlock(){
+ if(!S.v.auto)return '家长已关闭主动提醒。';
+ if(call||ai||watch)return '正在互动，这次不打扰。';
+ if(timer!==-1||['focus','focusEnd'].includes(page))return '专注学习中，跳过主动提醒。';
+ if(sleep&&!S.plug)return '电池待机中，仅按键或触摸唤醒。';
+ if(!['home','touch'].includes(page))return '正在操作，请回到首页再试。';
+ if(locked())return '清单已提交，今天不用再提醒。';
+ if(!S.tasks.length)return '还没有任务，今天不用提醒。';
+ return ''
+}
+function notice(){return ping6(S.tasks[pickNext()])}
+function invite(manual=false){
+ const msg=inviteBlock();
+ if(msg){if(manual)toast(msg);return false}
+ if(sleep)sleep=false;
+ if(page==='touch')goto('home');
+ S.v.later=0;if(tab==='buddy')tab='voice';
+ ai={phase:'invite',from:'主动提醒',ans:notice(),last:now()};
+ stamp=now();if(manual)reveal();return true
+}
+function toNext(){
+ const j=pickNext();ai=null;
+ if(locked()||S.phase==='back'||ready()){review();return}
+ if(j<0){goto('tasks');return}
+ iTask=j;shortcut=true;goto(timer===j?'focus':'detail')
+}
+function accountVoice(t){
+ const v=S.v,d=dayKey();
+ if(v.day!==d){v.day=d;v.used=0;v.fired='';v.later=0}
+ if(ai&&!waiting()&&ai.tick!=null){
+  const spent=Math.max(0,Math.min(t,ai.last+45000)-ai.tick)/1000;
+  v.used=Math.min(v.limit*60,v.used+spent);ai.tick=t
+ }
+}
+function startAI(source='touch'){
+ if(source==='touch'&&sleep){wake();return}
+ if(ai&&!waiting())return;const no=reason(source);if(no){toast(no);return}
+ if(sleep)sleep=false;
+ if(page==='touch')goto('home');
+ if(tab==='buddy')tab='voice';
+ const at=now();stamp=at;
+ ai={phase:'listen',from:source==='word'?'呼名唤醒':source==='invite'?'提醒后回应':'顶部触摸',index:0,tick:at,last:at};reveal()
+}
+function voiceTarget(){
+ if(timer>=0)return timer;
+ if(onRoute())return target6();
+ if(['detail','state','focus','tasks'].includes(page)&&curr()&&curr().st!==2)return iTask;
+ return pickNext()
+}
+function questions(){
+ const n=S.tasks.length-done(),j=voiceTarget(),task=S.tasks[j],next=S.tasks[pickNext()];
+ const remaining=next?(S.style.brief?'还剩 '+n+' 项。先做「'+next.name+'」。':'小禾，还剩 '+n+' 项！下一站是「'+next.name+'」。'):!S.tasks.length?'今天还没有安排。':ready()?'今天都做完啦，记得把清单交给家长。':S.phase==='pass'?'今天的任务已经通过审核了。':S.phase==='queued'?'清单留在本机，联网后会提交。':'今天都做完了，正在等家长审核。';
+ const actions=[
+  ['今天还要做什么？',remaining,'next',ready()?'去提交':locked()?'看进度':S.phase==='back'?'看留言':timer>=0?'回计时':next?'看详情':'看清单'],
+  ['我有几颗星？','你有 '+S.stars+' 颗可用的星星。'+(S.phase==='sent'?'这次的奖励要等家长审核通过。':'可以看看离愿望还差几颗。'),'stars','看记录'],
+  ['这道题怎么做？','先读一遍题目，圈出已经知道的数字。题目想让我们求什么呢？','',''],
+  ['我有点累了。',S.style.brief?'歇一会儿吧。':'先放松一下肩膀，喝口水。等你准备好了再继续。',task?'rest6':'',task?(timer>=0?'暂停休息':'休息一下'):'',j,task]
+ ];
+ if(task&&!locked()){
+  actions.splice(1,0,timer>=0?['帮我暂停一下。','要暂停「'+task.name+'」的计时吗？','pause','确认暂停',j,task]:['开始专注吧。','要继续做「'+task.name+'」吗？我们可以一起计时。','focus','去计时',j,task],
+  ['这一项我做完了。','你做完「'+task.name+'」了吗？按确认后记下进度，家长审核后才加星。','done','确认完成',j,task])
+ }
+ if(task&&!locked())actions.push(['带我闯关吧。',line6(task,S.style.brief,S.style.lead),'route6','一起开始',j,task]);
+ actions.push(S.style.brief?['我想一起闯关。','好，接下来一起闯关！按 4 切换。','long6','一起闯关']:['说简单点。','好的。按 4 后，我会改用短句。','brief6','用短句']);
+ return actions
+}
+function ask(index){
+ if(!ai||waiting()||reason())return;
+ const items=questions(),item=items[index]||items[0];
+ ai={...ai,index:items.indexOf(item),phase:'think',item,last:now()};
+ const pending=ai;
+ setTimeout(()=>{if(pending===ai&&ai.phase==='think'&&!reason()){ai.phase='answer';ai.last=now();render()}},850)
+}
+function aiKey(k){
+ if(!ai)return;
+ accountVoice(now());stamp=now();
+ if(waiting()){
+  if(k===3){startAI('invite');return}
+  if(k===2){toNext();return}
+  S.v.later=k===1?Date.now()+600000:0;ai=null;
+  if(k===1)toast('好的，10 分钟后再提醒。');else toast('已跳过本次提醒。');
+  return
+ }
+ if(!k||reason()){ai=null;return}
+ ai.last=now();const {phase,index,item}=ai;
+ if(k===1||k===2||(phase==='think'&&k===3)){
+  ai={...ai,phase:'listen',index:k===1?(index+1)%questions().length:index,item:null};
+  if(k===2||phase==='think')toast('已打断，可以重新提问。',1300);
+  return
+ }
+ if(phase==='listen'){ask(index);return}
+ const [, ,action,,j,task]=item;
+ if(!action){ai.phase='listen';ai.item=null;return}
+ ai=null;
+ if(action==='brief6'||action==='long6'){S.style.brief=action==='brief6';toast(S.style.brief?'好，我会说短一点。':'好，一起闯关！');return}
+ if(action==='next')return toNext();
+ if(action==='stars'){iLog=0;goto('ledger');return}
+ if(locked()||S.tasks[j]!==task||task.st===2||S.phase==='back'&&S.back.i!==j){toast('任务已经更新，请重新查看。');return}
+ if(action==='pause'&&timer!==j){toast('计时已经结束。');return}
+ iTask=j;shortcut=true;
+ if(action==='route6'||action==='rest6'){tab='buddy';routeGo(action==='route6'?'route':'routeRest',j);return}
+ if(action==='focus')focus();
+ if(action==='pause'){pause();goto('focus')}
+ if(action==='done')mark(2)
+}
+function drawAI(){
+ const block=reason(),step=ai.phase;
+ if(waiting()){
+  head('学习提醒','clock','本地提醒');avatar(200,98,68,true);
+  paragraph(notice(),200,171,350,22,3,true);
+  mid(block?'可以直接用按键查看任务。':'按「聊一聊」才会开始语音。',233,17);
+  footer(['先不了','10分后',ready()?'去提交':S.phase==='back'?'看留言':'看任务',block?'':'聊一聊'],2);return
+ }
+ head(ai.from,'mic','模拟对话');
+ const item=ai.item||questions()[ai.index]||questions()[0];
+ if(step==='answer'){
+  mid(item[0],81,19);rule(26,106,374,106,true);
+  paragraph(item[1],200,176,354,22,5,true);
+  footer(['退出','换一句','打断',item[3]||'继续聊'],3)
+ }else{
+  const think=step==='think';
+  for(let j=0;j<21;j++){const h=8+Math.abs(Math.sin(j*1.55+Math.floor(now()/650)))*38*Math.sin((j+1)*Math.PI/22);box(98+10*j,99-h/2,5,h,3,B)}
+  mid(think?'让我想一想…':'我在听',149,25,true);
+  mid('「'+item[0]+'」',192,19,true);mid('演示模式 · 不采集声音',230,16);
+  footer(think?['退出','','','打断']:['退出','换一句','','说完了'],3)
+ }
+}
+function vtimer(t){
+ const v=S.v,dt=new Date(),clock=String(dt.getHours()).padStart(2,'0')+':'+String(dt.getMinutes()).padStart(2,'0');
+ accountVoice(t);
+ if(ai){
+  const idle=t-ai.last;
+  if(idle>=(waiting()?20000:45000)||(!waiting()&&budget()<=0)){
+   const limit=!waiting()&&budget()<=0;ai=null;stamp=t;render();
+   toast(limit?'今日语音时间已用完。':'已返回原来的页面。');return
+  }
+  if($('voiceTime'))$('voiceTime').textContent=fmt(Math.ceil(budget()));
+  if(t>saveVoice){save();saveVoice=t+4500}
+ }
+ const due=v.at===clock&&v.fired!==dayKey(),snoozed=v.later&&Date.now()>=v.later;
+ if(v.auto&&(due||snoozed)){
+  if(due)v.fired=dayKey();
+  if(snoozed)v.later=0;
+  if((!v.later||snoozed)&&!document.hidden&&!$('dialog').open&&invite())render();
+  else save()
+ }
+}
+let saveVoice=0,reading=null;
+function stopRead(){
+ if(reading){reading=null;window.speechSynthesis?.cancel()}
+}
+function localRead(){
+ if(!ai||(!waiting()&&ai.phase!=='answer'))return;
+ speakText6(waiting()?notice():ai.item[1])
+}
+function speakText6(words){
+ if(!S.volume)return toast('设备音量为 0。');
+ const synth=window.speechSynthesis,voice=synth?.getVoices().find(v=>v.localService&&/^zh([-_](CN|Hans))?$/i.test(v.lang));
+ if(!voice||!window.SpeechSynthesisUtterance)return toast('没有可用的本机普通话音色，请看屏幕文字。',3400);
+ stopRead();const u=new SpeechSynthesisUtterance(words);
+ u.voice=voice;u.lang=voice.lang;u.rate=.96;u.volume=S.volume/5;reading=u;
+ u.onend=()=>{if(reading===u)reading=null};u.onerror=()=>{if(reading===u){reading=null;toast('本机朗读不可用，请看屏幕文字。')}};
+ if(ai)ai.last=now();synth.speak(u)
+}
+function settingsVoice(){
+ const v=S.v;
+ const field=(id,label,checked)=>`<label class="vcheck"><input type="checkbox" id="${id}" ${checked?'checked':''}>${label}</label>`;
+ show('家长设置 · 语音陪伴',`<label>模拟唤醒词<input id="vname" value="${esc(v.name)}" maxlength="6" placeholder="小伙伴"></label>
+ <small>名称只用于界面演示，宠物形象和实机唤醒词待定。</small>
+ ${field('vwake','插电时允许呼名唤醒',v.wake)}
+ ${field('vauto','有待办事项时主动提醒',v.auto)}
+ <div class="two"><label>提醒时间<input type="time" id="vat" value="${v.at}"></label><label>每日对话上限<select id="vlimit">${[1,3,5,10,15,30].map(x=>`<option value="${x}" ${v.limit===x?'selected':''}>${x} 分钟</option>`).join('')}</select></label></div>
+ <div class="note">按本机时间每天提醒一次。专注或通话期间跳过。点击「10分后」可推迟提醒。页面需保持打开。<br>时长按模拟对话从进入到退出累计，跨日清零，仅用于体验家长限制。</div>
+ <div class="two">${btn('close','取消')}${btn('applyVoice','保存设置','check','main')}</div>`)
+}
+function voiceAction(op,arg){
+ if(op==='readV'){localRead();return true}
+ if(op==='prefsV'){settingsVoice();return true}
+ if(op==='applyVoice'){
+  const v=S.v,n=$('vname').value.trim(),time=$('vat').value;
+  if(!n||!time||!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)){err('请输入唤醒词和有效时间。');return true}
+  if(time!==v.at||v.auto!==$('vauto').checked){v.later=0;v.fired=''}
+  v.name=n;v.at=time;v.limit=Number($('vlimit').value);v.auto=$('vauto').checked;v.wake=$('vwake').checked;
+  if(ai&&((waiting()&&!v.auto)||(!waiting()&&!budget())))ai=null;
+  closeBox();toast('家长设置已保存。')
+ }
+ else if(op==='entryV'){
+  if(arg==='word')startAI('word');
+  if(arg==='top'){touch(true);return true}
+  if(arg==='invite')invite(true)
+ }
+ else if(op==='askV'){ask(Number(arg));reveal()}
+ else if(op==='endV'){ai=null;stamp=now()}
+ else return false;
+ render();return true
+}
+
+function companionPanel(){
+ const v=S.v,reasonWord=reason('word'),block=reason(),rem=inviteBlock();
+ const section=`<div class="between vtitle"><h2>语音陪伴</h2>${btn('prefsV','家长设置','sliders','tiny')}</div>`;
+ const title=call?'亲子通话优先':waiting()?'本地提醒':ai?({listen:'正在聆听',think:'正在思考',answer:'伙伴回答'})[ai.phase]:sleep?(S.plug?'插电待机':'省电待机'):timer!==-1?'专注中':S.mute?'麦克风静音':!S.net?'本地模式':!S.ai?'语音已关':!budget()?'今日已达上限':'等待唤醒';
+ const entry=(key,ic,col,name,info,tag)=>`<button class="entryV" data-do="entryV:${key}">${ico(ic,col)}<span class="fill"><b>${name}</b><small>${esc(info)}</small></span><span class="vflag">${tag}${icon('arrow',15)}</span></button>`;
+ const states=`<div class="vstate"><div class="between"><strong>${title}</strong><span>今日剩余　<b id="voiceTime">${fmt(Math.ceil(budget()))}</b></span></div><p>${esc(ai?(waiting()?'未开启拾音，可直接用按键查看任务。':ai.from+' · 点击问题模拟说话，退出后回到原页。'):call?'语音对话已退出，通话结束后可以再唤醒。':sleep?S.plug&&!reasonWord?'可以呼名，也可以按键或触摸唤醒。':'触摸或按键唤醒设备，第一次只唤醒。':block||(timer!==-1?'主动提醒已暂停。孩子仍可主动提问。':!S.plug?'电池模式关闭呼名唤醒，长按顶部仍可提问。':'选择一种方式，看看设备如何回应小禾。'))}</p></div>`;
+ let area='';
+ if(!ai){
+  area=`<div class="ventries">
+  ${entry('top','finger','','顶部触摸',sleep?'先触摸唤醒，再长按发起对话。':'轻触问候，长按 0.6 秒开始对话。',sleep?'唤醒':'模拟长按')}
+  ${entry('word','mic','blue','呼名唤醒',reasonWord||'模拟说出「'+v.name+'」。',reasonWord?'看原因':'模拟呼叫')}
+  ${entry('invite','clock','warm','主动提醒',rem||(v.later?'已推迟，点击可模拟 10 分钟后。':'每天 '+v.at+'，根据剩余任务提醒。'),rem?'看原因':v.later?'快进提醒':'模拟到点')}</div>`
+ }else if(waiting()){
+  area=`<div class="vresponse"><div class="between"><b>伙伴轻声提醒</b>${btn('readV','本机朗读','volume','tiny')}</div><p>${esc(notice())}</p>
+  <small>${esc(block||'想说话时按 4。20 秒内没有回应，会自动返回。')}</small></div>`
+ }else{
+  const qs=questions(),reply=ai.phase==='answer';
+  area=`<div><div class="between"><h3>模拟小禾说话</h3>${btn('endV','退出对话','close','tiny')}</div>
+  <div class="vqs">${qs.map(([q],i)=>`<button data-do="askV:${i}" aria-pressed="${i===ai.index}">${esc(q)}</button>`).join('')}</div></div>
+  <div class="vresponse"><div class="between"><b>${reply?'伙伴回答':ai.phase==='think'?'想一想…':'可以试试'}</b>${reply?btn('readV','本机朗读','volume','tiny'):''}</div>
+  <p>${esc(reply?ai.item[1]:ai.phase==='think'?'按 4 打断，或直接选另一个问题。':'选一句话，或按 4 说出屏幕上的问题。')}</p></div>`
+ }
+ const env=[['plug','bolt',S.plug?'插电':'电池',S.plug],['net','wifi',S.net?'联网':'离线',S.net],['mute','mic',S.mute?'已静音':'麦克风',!S.mute],['sleep','moon',sleep?'唤醒':'待机',sleep]];
+ const keysNow=`<div class="remote vremote"><div class="between"><h3>${ai?'设备四键':'当前按键'}</h3>${page==='home'||ai||sleep||call?'<small>从左到右</small>':btn('go:home','回首页','screen','tiny')}</div>
+ <div class="keymap">${keys.map((x,k)=>`<button class="${k===hotKey?'hot':''}" data-k="${k}" ${!x?'disabled':''}><kbd>${k+1}</kbd>${x||'—'}</button>`).join('')}</div></div>`;
+ const environment=`<div class="venv"><div class="between"><h3>切换设备状态</h3>${timer>=0?btn('skip','快进到时间结束','clock','tiny'):!ai&&!call&&!sleep&&!locked()&&pickNext()>=0?btn('go:focus','试试专注模式','clock','tiny'):'<small>点击切换</small>'}</div>
+ <div class="vbuttons">${env.map(([cmd,ic,name,on])=>`<button data-do="${cmd}" aria-pressed="${on}" ${cmd==='sleep'&&ai?'disabled':''}>${icon(ic,16)}${name}</button>`).join('')}</div></div>`;
+ return section+states+area+keysNow+environment+`<div class="vnote">${icon('shield',16)}<span>豆包 3.0 交互模拟 · 不录音、不联网。朗读使用本机普通话音色，需浏览器支持。</span></div>`
+}
+
+function pairOK(){net(true);goto('paired');toast('模拟配网成功')}
+function touch(long=false){accountVoice(now());
+ stamp=now();if(sleep)wake();else if(call||page==='boot')return;else if(ai){if(long&&waiting())startAI('invite');else if(long)ai=null;else return}
+ else if(long)startAI();else{effect('pet');if(page==='home'||page==='touch')goto('touch');else toast('小禾，我在呢！长按顶部可以提问')}
+ render()
+}
+function setOption(){
+ switch(option){case 0:goto('network');break;case 1:S.volume=(S.volume+1)%6;break;case 2:S.light=S.light>=100?0:Math.min(100,Math.floor(S.light/20)*20+20);break;
+ case 3:S.standby=({0:1,1:5,5:10,10:0})[S.standby];break;case 4:S.ai=!S.ai;break;case 5:S.refresh=!S.refresh}
+}
+function requestHelp(){
+ if(!curr()||locked())return;
+ S.help={queued:!S.net,title:curr().name};if(timer===iTask)pause();goto('helpSent')
+}
+const wrapIndex=(x,count)=>(x+count)%count;
+let lockUntil=0;
+function press(k){
+ if($('dialog').open||now()<lockUntil||page==='boot')return;lockUntil=now()+(S.refresh?115:55);stamp=now();
+ const b=all('.k')[k];b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),145);
+ if(!keys[k]){toast('这颗键在当前页面没有操作',1200);return}
+ const m=mode(),n=S.tasks.length;
+ switch(m){
+ case 'sleep':wake();break;
+ case 'ring':if(!k){call=null;toast('已拒接')}else if(k===1)call.quiet=!call.quiet;else if(k===3){call.state='talk';call.start=now()}break;
+ case 'talk':if(k===3){call=null;toast('通话已结束')}else if(k===2){if(S.mute)toast('需要先解除硬件静音');else call.silent=!call.silent}else S.volume=Math.max(0,Math.min(5,S.volume+(k?1:-1)));break;
+ case 'ai':aiKey(k);break;
+ case 'home':homeInput(k);break;
+ case 'route':case 'routeHint':case 'routeRest':case 'routeNeed':case 'routeEnd':routeKey(k);break;
+ case 'tasks':if(!k)goto('home');else if(k===3)goto('detail');else iTask=wrapIndex(iTask+(k===1?-1:1),n);break;
+ case 'detail':if(!k)goto(shortcut?'home':'tasks');else if(locked()||retained())goto('review');else if(k===1)goto('state');else if(k===2)focus();else if(S.back?.i===iTask&&curr().st!==2)goto('review');else goto('help');break;
+ case 'state':if(k===0)goto('detail');else mark(k-1);break;
+ case 'focus':
+  if(!k)goto('detail');else if(k===2)goto('help');else if(k===3)goto('focusEnd');else if(timer===iTask)pause();else{if(curr().spent>=timeLimit(curr()))curr().extra=(curr().extra||0)+300;focus()}break;
+ case 'focusEnd':if(k===3)mark(2);else goto('focus');break;
+ case 'help':if(k===3)requestHelp();else if(k===1){tab='buddy';routeGo()}else goto('detail');break;
+ case 'helpSent':goto(k===1?'tasks':k===0?'detail':'home');break;
+ case 'incomplete':if(k===3)iTask=Math.max(0,S.tasks.findIndex(t=>t.st!==2));goto(k===3?'tasks':'home');break;
+ case 'submit':if(k===3)submit();else goto('home');break;
+ case 'review':
+  if(S.phase==='pass'){iLog=0;goto(['home','ledger','wishes'][k]||'home')}
+  else if(S.phase==='back'&&k===3){shortcut=!ready();iTask=(ready()||S.tasks[S.back.i].st!==2)?S.back.i:S.tasks.findIndex(t=>t.st!==2);goto(ready()?'submit':'detail')}
+  else goto(k===1?'tasks':'home');break;
+ case 'profile':iLog=0;option=0;goto(['home','ledger','wishes','settings'][k]);break;
+ case 'wishes':if(!k)goto('home');else if(k===3){iLog=0;goto('ledger')}else iWish=wrapIndex(iWish+(k===1?-1:1),3);break;
+ case 'ledger':if(!k||k===3)goto(k===3?'home':'profile');else iLog=wrapIndex(iLog+(k===1?1:-1),S.ledger.length);break;
+ case 'settings':if(!k)goto('profile');else if(k===3)setOption();else option=wrapIndex(option+(k===1?-1:1),6);break;
+ case 'network':if(!k)goto('settings');else if(k===2){goto('pair');tab='device'}else net(!S.net);break;
+ case 'pair':if(k===3)pairOK();else goto('network');break;
+ case 'paired':goto(k===3?'settings':'home');break;
+ case 'touch':if(k===3)startAI();else if(k===2){tab='buddy';routeGo()}else if(k===1)childStyle();else goto('home');break
+ }
+ render()
+}
+function quick(v){
+ if(!call)shortcut=false;
+ if(v==='call'){if(!call)phone();reveal();return}
+ if(call)return toast('请先拒接或挂断来电');
+ if(v==='sleep'){if(sleep)wake();else snooze();reveal();return}
+ if(v==='ai'){tab='voice';if(!ai)startAI();return}
+ if(v==='review'){
+  if(S.phase==='queued')return toast('清单待发送，请先在设备控制中恢复 Wi-Fi');
+  if(!S.tasks.length)return toast('请先在家长端添加事项');
+  tab='parent';if(!locked()&&S.phase!=='back'){if(!S.net)return toast('设备离线，请先联网');confirmBox('体验待审核清单','将把现有任务标为已完成并模拟提交。家长审核通过前不会加星。',()=>{ai=null;sleep=false;simulate()},'模拟提交');return}
+ }
+ if(v==='focus'){
+  if(locked()||!S.tasks.some(t=>t.st!==2))return toast('没有待做的事项，可重置示例再体验');
+  ai=null;sleep=false;iTask=timer>=0?timer:S.tasks.findIndex(t=>t.st!==2);focus();reveal();return
+ }
+ if(v==='tasks')iTask=Math.max(0,pickNext());if(v==='settings')option=0;
+ ai=null;sleep=false;goto(v);reveal()
+}
+function reboot(reset=false){
+ pause();if(reset){S=fresh();offSnapshot=null;tab='buddy'}else if(!S.style.keep)S.style={...defaultStyle(),keep:false}
+ ai=call=null;watch=sleep=false;lightEnd=0;iTask=iWish=iLog=option=0;
+ const turn=++bootSerial;goto('boot');render('full');reveal();setTimeout(()=>{if(bootSerial===turn&&page==='boot'){goto('home');render();toast(reset?'示例已重置':'进度已恢复，计时已暂停')}},1100)
+}
+
+function action(cmd){accountVoice(now());
+ stamp=now();const [op,arg]=cmd.split(':'),k=Number(arg);
+ if(page==='boot'&&!['zoom','reset','confirm','close','guide'].includes(op))return;
+ if(op==='close')return closeBox();if(op==='confirm'){const fn=dialogCtx?.doNext;closeBox();if(fn)fn();return}
+ if(op==='guide')return guide();
+ if(buddyActions(op)||voiceAction(op,arg))return;
+ if(op==='select')return selectTask(k);
+ if(op==='parents'){tab='parent';panel();if(!S.tasks.length)manage();return}
+ if(op==='submitNow'){review();render();reveal();return}
+ if(op==='sample')return enterSample(arg);
+ if(op==='restore')return enterSample('');
+ if(op==='paper')return printNow();
+ if(op==='reset'&&sample)return confirmBox('重新试用本清单？','恢复本条示例的初始状态，预先保存的主清单不变。',()=>{call=ai=null;watch=false;enterSample(sample)},'重新试用');
+ if(op==='reset')return confirmBox('重置本地示例？','小禾将恢复到最初的 3 项任务和 2 颗星，当前演示进度、陪伴偏好、愿望兑换和收支记录会清空。',()=>reboot(true),'重置示例');
+ if(op==='export'){
+  const snap=document.createElement('canvas');snap.width=400;snap.height=300;const q=snap.getContext('2d'),buf=g.getImageData(0,0,400,300),a=buf.data;for(let i=0;i<a.length;i+=4){a[i]=a[i+1]=a[i+2]=a[i]<128?0:255}q.putImageData(buf,0,0);const link=document.createElement('a');link.href=snap.toDataURL('image/png');link.download='DeskP4_'+layout+'_'+mode()+'_400x300.png';document.body.appendChild(link);link.click();link.remove();return
+ }
+ if(op==='zoom'){const z=document.body.classList.toggle('zoom');$('zoom').innerHTML=icon(z?'unzoom':'zoom');$('zoom').title=z?'退出放大':'放大设备';$('zoom').setAttribute('aria-label',$('zoom').title);resize();window.scrollTo(0,0);return}
+ if(op==='simulate'){simulate();return}
+ if(op==='approve'){
+  if(S.phase!=='sent'||!S.net)return;
+  const seq=S.seq;
+  confirmBox('确认审核通过？','为小禾发放 '+reward()+' 颗星。可用余额由 '+S.stars+' 变为 '+(S.stars+reward())+' 颗，清单将锁定。',()=>{
+    if(S.phase!=='sent'||!S.net||seq!==S.seq)return;
+    if(!post(reward(),'今日清单审核通过'))return;ai=null;
+    S.phase='pass';S.help=null;goto('review');render();reveal();toast('已发 '+reward()+' 星，余额 '+S.stars+' 星')
+  },'通过并发星');return
+ }
+ if(op==='reject'){
+  if(S.phase!=='sent'||!S.net)return;
+  return show('退回一项补做',`<div class="note">只退回选中的事项，其他进度会保留，本次不发星。</div><label>需要补做的事项<select id="returned">${S.tasks.map((t,j)=>`<option value="${j}">${esc(t.name)}</option>`).join('')}</select></label><label>给小禾的留言<textarea id="message" maxlength="36" placeholder="例如　请再核对一下第 3 题。"></textarea></label>${btn('sendBack','确认退回','','main block')}`,{seq:S.seq})
+ }
+ if(op==='sendBack'){
+  if(S.phase!=='sent'||S.seq!==dialogCtx?.seq||!S.net)return;
+  const index=Number($('returned').value),msg=$('message').value.trim();if(!msg)return err('请告诉孩子哪里需要补做。');
+  ai=null;S.tasks[index].st=0;S.tasks[index].step=0;S.tasks[index].opened=false;S.back={i:index,msg};S.phase='back';lightEnd=0;iTask=index;closeBox();goto('review');render();reveal();return
+ }
+ if(op==='adjust')return adjustBox();if(op==='history')return historyBox();
+ if(op==='adjustCheck'){
+  let n=Number($('amount').value),reason=$('reason').value.trim();
+  if(!Number.isInteger(n)||n<1||n>99)return err('请填写 1 至 99 的整数。');n*=Number($('sign').value);
+  if(!reason)return err('需要填写本次奖扣的原因。');
+  if(S.stars+n<0)return err('可用星星不足，无法扣除。');
+  if(S.stars+n>999-reward()&&n>0&&S.phase!=='pass'||S.stars+n>999)return err('演示版需给任务奖励留出空间，合计最多 999 星。');
+  return confirmBox(n>0?'确认奖励小禾？':'确认扣除星星？',reason+'。小禾的余额将从 '+S.stars+' 星变为 '+(S.stars+n)+' 星。',()=>{if(post(n,reason)){ai=null;render();toast('已记录，当前 '+S.stars+' 星')}})
+ }
+ if(op==='redeem')return redeemBox();
+ if(op==='exchange'){
+  const w=S.wishes[k];if(!w||w.used||S.stars<w.need||!S.net)return;
+  return confirmBox('确认兑换愿望？','兑换「'+w.name+'」需要 '+w.need+' 星，余额将从 '+S.stars+' 变为 '+(S.stars-w.need)+' 星。',()=>{
+    if(w.used||!post(-w.need,'兑换 · '+w.name))return;ai=null;
+    w.used=true;effect('redeem',1800);iWish=k;goto('wishes');render();reveal();toast('愿望已兑换')
+  },'确认兑换')
+ }
+ if(op==='manage'){if(ai){ai=null;render()}return manage()}
+ if(op==='edit')return editTask(k);
+ if(op==='saveTask'||op==='deleteTask'){
+  const j=dialogCtx.k,old=S.tasks[j];if(locked()||S.phase!=='edit'||!S.net||(j!==-1&&(!old||old.st||old.spent)))return;
+  if(op==='deleteTask'){
+   if(j<0)return;
+   return confirmBox('移除这项任务？',old.name,()=>{if(timer===j)pause();else if(timer>j)timer--;S.tasks.splice(j,1);iTask=0;goto('home');render();manage()},'确认移除')
+  }
+  const name=$('name').value.trim(),desc=$('desc').value.trim().replace(/\s+/g,' '),m=Number($('mins').value),r=Number($('gain').value);
+  if(!name||!desc)return err('请填写事项名称和完成要求。');
+  if(!Number.isInteger(m)||m<1||m>90||!Number.isInteger(r)||r<1||r>20)return err('时长需为 1–90 分钟，奖励需为 1–20 的整数。');
+  const t=task(name,desc,m,r,0,0,old?.pic||'edit');
+  if(j<0&&S.tasks.length<8)S.tasks.push(t);else if(j>=0)S.tasks[j]=t;
+  goto('home');render();manage();return
+ }
+ if(op==='ack'){S.help=null;toast('已查看孩子的求助')}
+ if(op==='net')net(!S.net);
+ if(op==='shutter'){S.shut=!S.shut;if(S.shut)watch=false;toast(S.shut?'镜头已遮挡，画面已关闭':'滑盖已打开，摄像头保持关闭')}
+ if(op==='watch'){
+  if(!S.net||S.shut)return;if(sleep&&!S.plug&&!watch)return toast('请先唤醒设备。');
+  if(!watch)return confirmBox('模拟家长查看','设备会显示查看提示并点亮镜头指示灯。此处只模拟连接状态，不采集图像和声音。',()=>{sleep=false;watch=true;stamp=now();toast('家长正在查看 · 不传声音');render();reveal()},'开始模拟');
+  watch=false;toast('模拟查看已结束')
+ }
+ if(op==='mute'){S.mute=!S.mute;if(S.mute&&!waiting())ai=null;toast(S.mute?'麦克风硬件静音已开启':'已解除硬件静音')}
+ if(op==='toggleAi'){S.ai=!S.ai;if(!S.ai)ai=null}
+ if(op==='plug')S.plug=!S.plug;
+ if(op==='refresh')S.refresh=!S.refresh;
+ if(op==='full'){if(!S.refresh)return toast('请先开启模拟墨水屏刷新');render('full');toast('模拟全屏刷新',1100);return}
+ if(op==='call')phone();
+ if(op==='sleep'){if(sleep)wake();else snooze();reveal()}
+ if(op==='restart'){reboot();return}
+ if(op==='pair')return pairBox();
+ if(op==='bind'){if($('code').value.trim()!=='368215')return err('配对码不正确，请核对设备上的 6 位数字。');closeBox();pairOK();reveal()}
+ if(op==='go')quick(arg);
+ if(op==='skip'&&timer>=0){ai=null;const j=timer;S.tasks[j].spent=timeLimit(S.tasks[j]);timer=-1;iTask=j;goto('focus');toast('计时结束，仍需孩子确认完成');reveal()}
+ render()
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.hasAttribute('data-k')){press(Number(b.dataset.k));return}
+ if(b.dataset.tab){tab=b.dataset.tab;panel();stamp=now();return}
+ if(b.dataset.do)action(b.dataset.do)
+});
+$('controls').addEventListener('input',e=>{if(e.target.type==='range'){S.light=Number(e.target.value);$('bright').textContent=S.light+'%';light();if(page==='settings')paint();save()}});
+let touchTimer,held=false;
+$('touch').addEventListener('pointerdown',e=>{if(e.button!==0)return;held=false;$('touch').setPointerCapture(e.pointerId);$('touch').classList.add('pressed');touchTimer=setTimeout(()=>{held=true;touch(true)},600)});
+function release(){clearTimeout(touchTimer);$('touch').classList.remove('pressed')}
+$('touch').onpointercancel=release;$('touch').onpointerup=release;$('touch').oncontextmenu=e=>e.preventDefault();
+$('touch').onclick=e=>{if(e.detail===0||!held)touch();held=false};
+document.addEventListener('keydown',e=>{
+ if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||$('dialog').open||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+ if('1234'.includes(e.key)&&e.key.length===1){e.preventDefault();press(Number(e.key)-1)}
+ else if(e.key==='Escape'&&document.body.classList.contains('zoom'))action('zoom')
+});
+$('dialog').addEventListener('close',()=>{if(!$('dialog').open)$('dialog').classList.remove('compare');stamp=now()});
+let nextSave=now()+5000;
+setInterval(()=>{
+ const t=now();vtimer(t);
+ if(lightEnd>0&&t>=lightEnd){lightEnd=0;light()}
+ if(timer>=0&&elapsed(timer)>=timeLimit(S.tasks[timer])){
+  const j=timer;pause();if(!call&&!ai&&page!=='submit'&&page!=='state'&&page!=='help'&&page!=='focusEnd'&&page!=='routeEnd'&&page!=='detail'){iTask=j;goto('focus')}
+  toast('「'+S.tasks[j].name+'」时间到，请手动确认进度');render();
+ }
+ if(timer!==-1&&t>nextSave){save();nextSave=t+5000}
+ if(call?.state==='ring'&&t-call.start>=30000){call=null;stamp=t;toast('未接来电 · 妈妈');render()}
+ if(!sleep&&!watch&&!ai&&!call&&timer<0&&S.standby&&t-stamp>=S.standby*60000&&!$('dialog').open){snooze();render()}
+ if(Math.floor(t/1000)!==refreshAt&&['talk','focus','detail','ai'].includes(mode()))paint()
+},220);
+window.addEventListener('pagehide',()=>{accountVoice(now());stopRead();ai=null;save()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopRead();if(document.hidden&&ai){accountVoice(now());ai=null;render(false)}});
+window.speechSynthesis?.getVoices();accountVoice(now());
+render(false);resize();
+if(recall!==null)toast('已恢复上次进度，计时暂停');
+if(!saveOK)toast('浏览器限制本地保存，进度仅在本次打开时有效。',5000);
+</script></body></html>

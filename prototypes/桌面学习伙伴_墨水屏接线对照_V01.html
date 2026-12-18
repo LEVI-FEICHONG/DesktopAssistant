@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>墨水屏接线对照 · DeskP4 V0.1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f0;color:#15303a;font:15px/1.6 "Microsoft YaHei",sans-serif}
+main{max-width:940px;padding:22px;margin:auto}header{display:flex;align-items:center;justify-content:space-between;gap:8px}h1{font-size:25px;letter-spacing:1px;margin:0}header span{font:bold 13px monospace;color:#257468}
+aside{border-left:4px solid #c67a24;background:#fff2d8;color:#733f13;padding:10px 14px;margin:14px 0 18px;font-size:14px}
+section{display:grid;grid-template-columns:1.23fr 1fr;gap:18px;align-items:start}article{background:white;border:1px solid #dce3e1;border-radius:15px;padding:20px}h2{font-size:17px;margin:0}p{font-size:14px;color:#4b6367;margin:6px 0 12px}
+#socket{display:grid;grid-template-columns:repeat(8,1fr);border:4px solid #e2dac6;border-bottom-width:9px;border-radius:5px;gap:2px;background:#e2dac6}
+button{font:inherit;cursor:pointer;color:inherit;border:none;padding:0;background:transparent}button:focus-visible,a:focus-visible{outline:3px solid #e68b00;outline-offset:2px}
+#socket button{background:#f9f8f2;font:bold 13px/1.6 monospace;padding:6px 0}#socket button:before{content:"";display:block;margin:0 auto 3px;width:6px;height:12px;background:#9b7c40;border:1px solid #6e582e}
+#socket button[aria-pressed=true]{background:#ffda74;color:#132930}
+#focus{background:#133848;color:white;border-radius:9px;margin:16px 0 10px;padding:14px 16px}strong{display:block;color:#ffda74;font-size:21px}#info{font-size:14px}
+#list>*{display:grid;grid-template-columns:1fr 1.1fr 1.22fr;width:100%;align-items:center;text-align:left;padding:6px 10px;border-bottom:1px solid #e2e9e8;font-size:14px}
+#list>div{font-size:12px;color:#566f75}#list button[aria-pressed=true]{background:#ffefbe;color:#613e05;font-weight:bold}b{font-family:monospace}button:hover{filter:brightness(.94)}.tip{margin:16px 0 0;font-size:13px}
+#board{background:#133848;color:#dfeae9;border-radius:15px;padding:17px}#board p{color:#c0d6db;margin-bottom:8px;font-size:13px}.rows>*{display:grid;grid-template-columns:32px 1fr 1fr;gap:6px;align-items:center;text-align:center;min-height:26px}
+.rows>div:first-child{font-size:12px;color:#c0d6db}.rows em{font:12px monospace;color:#bfd1d4}.rows button,.rows span{border:1px solid transparent;font:13px/22px monospace;border-radius:5px}
+.rows span{color:#aec2c9}.rows span.red{color:#ffbfaa}
+.rows button{background:#255763;color:#fff;border-color:#528189;font-weight:bold}.rows button[aria-pressed=true]{background:#ffda74;color:#122d39;border-color:#ffda74}
+.edge{border-top:1px dashed #7197a1;padding-top:8px;margin-top:10px;font-size:12px;text-align:right;color:#bcd4d7}
+footer{color:#53686a;font-size:12px;margin-top:14px}a{color:#14695e}noscript{display:block;color:#932b13}
+@media(max-width:735px){main{padding:12px}h1{font-size:20px}header span{font-size:11px}section{display:block}article,#board{padding:13px}#board{margin-top:12px}#socket button{font-size:11px}.rows>*{min-height:31px}.rows button,.rows span{line-height:27px}#list>*{padding:7px 6px}#focus{padding:10px 12px}strong{font-size:18px}}
+@media print{*{print-color-adjust:exact}main{padding:0}section{display:grid;grid-template-columns:1.18fr 1fr}#board{margin:0}.rows>*{min-height:27px}}
+</style>
+<main>
+<header><h1>墨水屏接线对照</h1><span>DeskP4 / V0.1</span></header>
+<aside><b>接线前先断开所有电源。</b> 首次读芯片版本只接 USB TO UART。确认 4.2 英寸黑白 V2 屏型后再按本图接屏，避开 5V 和 DISPLAY 排线座。</aside>
+<noscript>请使用浏览器打开本文件并允许本地脚本显示针脚。</noscript>
+<section>
+<article>
+<h2>图 1 　屏背下方白色插座</h2>
+<p>保持原照片方向，焊孔在上、白座在下。点选白座上的信号或表格中的一行，主板上对应的针脚会变成黄色。</p>
+<div id="socket"></div>
+<div id="focus" aria-live="polite"><strong id="signal"></strong><div id="info"></div></div>
+<div id="list"><div><span>白座从左数</span><span>主板接点</span><span>位置</span></div></div>
+<p class="tip">上方焊孔顺序与白座相反。按屏背丝印逐条核线，勿从线束另一端猜左右或依赖线色。此表适用于四线 SPI（BS=0），不改焊，保留屏体排线。GPIO32、33 与 I3C 共用，J9 留空。</p>
+</article>
+<div id="board">
+<h2>图 4 　主板右侧 P6 排针</h2>
+<p>元件面朝上，DISPLAY 在上方，网口在右下方。<br>从上往下数行，行号与 GPIO 编号分开看。</p>
+<div class="rows" id="rows"><div><i>行</i><div>左 · 内列靠芯片</div><div>右 · 外列靠板边</div></div></div>
+<div class="edge">下端　↓　靠近网口</div></div>
+</section>
+<footer>本图按到货照片方向标注，位置示意不按实物比例。仅供离线核线，未连接设备。参考 <a href="https://docs.waveshare.net/ESP32-P4-WIFI6-DEV-KIT/" target="_blank" rel="noopener">微雪主板引脚图</a> · <a href="https://docs.waveshare.net/4.2inch_e-Paper_Module/" target="_blank" rel="noopener">屏幕文档</a> · DeskP4 V0.1 的 main/pins.h</footer>
+</main>
+<script>
+const layout='3V3 5V|SDA 5V|SCL GND|23 TXD|GND RXD|21 22|20 GND|6 5|3V3 4|3 GND|2 1|0 36|GND 32|24 25|33 GND|26 54|48 GND|53 46|47 27|GND 45'.split('|').map(s=>s.split(' '));
+const wires=[['BUSY',15,0,'屏幕忙状态，主板读取'],['RST',13,1,'屏幕复位，避开主板 RST 按键'],['DC',4,0,'选择数据或命令'],['CS',6,1,'片选，与 DIN 同行'],['CLK',7,0,'SPI 时钟'],['DIN',6,0,'主板 MOSI，与 CS 同行'],['GND',5,0,'共地，本图选第 5 行内列'],['VCC',1,0,'用 3.3 V，右邻为 5V，勿接错']];
+const byId=id=>document.getElementById(id);
+const pos=i=>'第 '+wires[i][1]+' 行 · '+(wires[i][2]?'外列':'内列');
+const pin=i=>{const [,r,c]=wires[i],key=layout[r-1][c];return /^\d+$/.test(key)?'GPIO'+key:key};
+function add(parent,index,html){const b=document.createElement('button');b.dataset.wire=index;b.innerHTML=html;b.setAttribute('aria-label',wires[index][0]+' 接 '+pin(index)+'，'+pos(index));b.onclick=()=>choose(index);parent.append(b)}
+function choose(i){for(const b of document.querySelectorAll('[data-wire]'))b.setAttribute('aria-pressed',String(+b.dataset.wire===i));byId('signal').textContent=wires[i][0]+' → '+pin(i)+'　'+pos(i);byId('info').textContent=wires[i][3]}
+wires.forEach(([name],i)=>{add(byId('socket'),i,name);add(byId('list'),i,'<b>'+(i+1)+'　'+name+'</b><span>'+pin(i)+'</span><span>'+pos(i)+'</span>')});
+layout.forEach((pair,r)=>{const row=document.createElement('div');row.innerHTML='<em>'+String(r+1).padStart(2,'0')+'</em>';pair.forEach((key,c)=>{let i=wires.findIndex(w=>w[1]===r+1&&w[2]===c);if(i>=0)add(row,i,key+' · '+wires[i][0]);else{const s=document.createElement('span');s.textContent=key;if(key==='5V')s.className='red';row.append(s)}});byId('rows').append(row)});choose(7);
+</script></html>

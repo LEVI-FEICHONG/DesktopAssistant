@@ -1,0 +1,11 @@
+Host verification / 2026-12-17 / DeskP4 0.1
+g++ (Debian 14.2.0-19) 14.2.0
+v24.24.0
+Python 3.12.16
+PASS 984 reachable states, 7872 transitions, persistence, debounce, stale decisions, one-time stars
+248 frames, 1314 unique lines, 436505 bytes
+PASS UART dispatch, write count, recovery, NVS error, manual refresh cooldown, failure latch
+EPD mock: two full frames, exact bytes, reset, sleep, BUSY failures, SPI failures and cleanup passed.
+PASS 984 reachable states, 7872 transitions, persistence, debounce, stale decisions, one-time stars
+PASS Browser logic (DOM stubs): 248 screen layouts, shortcut, return, approve, key injection, serial feedback, lockout. All pixels match C++ frames.
+ESP-IDF cross-build, browser/USB, physical board, power and display: NOT RUN

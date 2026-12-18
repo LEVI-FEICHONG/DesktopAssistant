@@ -1,0 +1,170 @@
+{
+  "A01": {
+    "tris": 37032,
+    "unique_edges": 55548,
+    "bad_edges": 0,
+    "winding_issues": 0,
+    "degenerate": 0,
+    "vol_mm3": 55856.718
+  },
+  "K01": {
+    "tris": 8156,
+    "unique_edges": 12234,
+    "bad_edges": 0,
+    "winding_issues": 0,
+    "degenerate": 0,
+    "vol_mm3": 530.891
+  },
+  "K02": {
+    "tris": 8156,
+    "unique_edges": 12234,
+    "bad_edges": 0,
+    "winding_issues": 0,
+    "degenerate": 0,
+    "vol_mm3": 530.891
+  },
+  "K03": {
+    "tris": 8156,
+    "unique_edges": 12234,
+    "bad_edges": 0,
+    "winding_issues": 0,
+    "degenerate": 0,
+    "vol_mm3": 530.891
+  },
+  "K04": {
+    "tris": 8156,
+    "unique_edges": 12234,
+    "bad_edges": 0,
+    "winding_issues": 0,
+    "degenerate": 0,
+    "vol_mm3": 530.891
+  },
+  "K05": {
+    "tris": 2104,
+    "unique_edges": 3156,
+    "bad_edges": 0,
+    "winding_issues": 0,
+    "degenerate": 0,
+    "vol_mm3": 3601.86
+  },
+  "T01": {
+    "tris": 976,
+    "unique_edges": 1464,
+    "bad_edges": 0,
+    "winding_issues": 0,
+    "degenerate": 0,
+    "vol_mm3": 247.672
+  },
+  "T02": {
+    "tris": 976,
+    "unique_edges": 1464,
+    "bad_edges": 0,
+    "winding_issues": 0,
+    "degenerate": 0,
+    "vol_mm3": 247.672
+  },
+  "T03": {
+    "tris": 976,
+    "unique_edges": 1464,
+    "bad_edges": 0,
+    "winding_issues": 0,
+    "degenerate": 0,
+    "vol_mm3": 247.672
+  },
+  "T04": {
+    "tris": 976,
+    "unique_edges": 1464,
+    "bad_edges": 0,
+    "winding_issues": 0,
+    "degenerate": 0,
+    "vol_mm3": 247.672
+  },
+  "S01": {
+    "tris": 6572,
+    "unique_edges": 9858,
+    "bad_edges": 0,
+    "winding_issues": 0,
+    "degenerate": 0,
+    "vol_mm3": 1092.229
+  },
+  "S02": {
+    "tris": 976,
+    "unique_edges": 1464,
+    "bad_edges": 0,
+    "winding_issues": 0,
+    "degenerate": 0,
+    "vol_mm3": 1781.575
+  },
+  "S03": {
+    "tris": 976,
+    "unique_edges": 1464,
+    "bad_edges": 0,
+    "winding_issues": 0,
+    "degenerate": 0,
+    "vol_mm3": 2094.103
+  },
+  "A02": {
+    "tris": 52236,
+    "unique_edges": 78354,
+    "bad_edges": 0,
+    "winding_issues": 0,
+    "degenerate": 0,
+    "vol_mm3": 129367.26
+  },
+  "B01": {
+    "tris": 5448,
+    "unique_edges": 8172,
+    "bad_edges": 0,
+    "winding_issues": 0,
+    "degenerate": 0,
+    "vol_mm3": 85990.924
+  },
+  "B02": {
+    "tris": 6764,
+    "unique_edges": 10146,
+    "bad_edges": 0,
+    "winding_issues": 0,
+    "degenerate": 0,
+    "vol_mm3": 21320.915
+  },
+  "F01": {
+    "tris": 9740,
+    "unique_edges": 14610,
+    "bad_edges": 0,
+    "winding_issues": 0,
+    "degenerate": 0,
+    "vol_mm3": 27690.002
+  },
+  "F02": {
+    "tris": 504,
+    "unique_edges": 756,
+    "bad_edges": 0,
+    "winding_issues": 0,
+    "degenerate": 0,
+    "vol_mm3": 1701.878
+  },
+  "F03": {
+    "tris": 988,
+    "unique_edges": 1482,
+    "bad_edges": 0,
+    "winding_issues": 0,
+    "degenerate": 0,
+    "vol_mm3": 1885.627
+  },
+  "F04": {
+    "tris": 1472,
+    "unique_edges": 2208,
+    "bad_edges": 0,
+    "winding_issues": 0,
+    "degenerate": 0,
+    "vol_mm3": 2161.252
+  },
+  "F05": {
+    "tris": 2928,
+    "unique_edges": 4392,
+    "bad_edges": 0,
+    "winding_issues": 0,
+    "degenerate": 0,
+    "vol_mm3": 3939.646
+  }
+}

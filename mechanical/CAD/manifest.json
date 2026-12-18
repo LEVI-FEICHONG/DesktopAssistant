@@ -1,0 +1,536 @@
+{
+  "palette": {
+    "body": "#F2E7D5",
+    "key": "#E5D5BC",
+    "graphite": "#464845",
+    "milk": "#FFE9B0",
+    "pcb": "#257268",
+    "paper": "#DADFD4",
+    "port": "#36484C",
+    "metal": "#ACB7B6",
+    "led": "#9F412F",
+    "battery": "#A0B8B6",
+    "touch": "#C65742",
+    "emit": "#FFD684"
+  },
+  "parts": {
+    "A01_Face": {
+      "role": "body",
+      "print_dims": [
+        146.0,
+        140.0,
+        14.0
+      ],
+      "cc": 55.863,
+      "trial": false
+    },
+    "K01_Button": {
+      "role": "key",
+      "print_dims": [
+        13.6,
+        13.6,
+        5.7
+      ],
+      "cc": 0.531,
+      "trial": false
+    },
+    "K02_Button": {
+      "role": "key",
+      "print_dims": [
+        13.6,
+        13.6,
+        5.7
+      ],
+      "cc": 0.531,
+      "trial": false
+    },
+    "K03_Button": {
+      "role": "key",
+      "print_dims": [
+        13.6,
+        13.6,
+        5.7
+      ],
+      "cc": 0.531,
+      "trial": false
+    },
+    "K04_Button": {
+      "role": "key",
+      "print_dims": [
+        13.6,
+        13.6,
+        5.7
+      ],
+      "cc": 0.531,
+      "trial": false
+    },
+    "K05_Keyplate": {
+      "role": "body",
+      "print_dims": [
+        102.0,
+        16.0,
+        2.4
+      ],
+      "cc": 3.602,
+      "trial": false
+    },
+    "T01_Keeper": {
+      "role": "body",
+      "print_dims": [
+        14.0,
+        8.0,
+        2.4
+      ],
+      "cc": 0.248,
+      "trial": false
+    },
+    "T02_Keeper": {
+      "role": "body",
+      "print_dims": [
+        14.0,
+        8.0,
+        2.4
+      ],
+      "cc": 0.248,
+      "trial": false
+    },
+    "T03_Keeper": {
+      "role": "body",
+      "print_dims": [
+        14.0,
+        8.0,
+        2.4
+      ],
+      "cc": 0.248,
+      "trial": false
+    },
+    "T04_Keeper": {
+      "role": "body",
+      "print_dims": [
+        14.0,
+        8.0,
+        2.4
+      ],
+      "cc": 0.248,
+      "trial": false
+    },
+    "S01_Shutter": {
+      "role": "graphite",
+      "print_dims": [
+        27.9,
+        20.5,
+        7.15
+      ],
+      "cc": 1.092,
+      "trial": false
+    },
+    "S02_TrackLid": {
+      "role": "graphite",
+      "print_dims": [
+        54.5,
+        26.0,
+        1.6
+      ],
+      "cc": 1.781,
+      "trial": false
+    },
+    "S03_CameraShim": {
+      "role": "graphite",
+      "print_dims": [
+        24.6,
+        23.6,
+        7.6
+      ],
+      "cc": 2.093,
+      "trial": false
+    },
+    "A02_Rear": {
+      "role": "body",
+      "print_dims": [
+        146.0,
+        140.0,
+        51.0
+      ],
+      "cc": 129.383,
+      "trial": false
+    },
+    "B01_Saddle": {
+      "role": "body",
+      "print_dims": [
+        138.0,
+        84.0,
+        17.936
+      ],
+      "cc": 85.991,
+      "trial": false
+    },
+    "B02_Diffuser": {
+      "role": "milk",
+      "print_dims": [
+        134.0,
+        81.0,
+        10.0
+      ],
+      "cc": 21.323,
+      "trial": false
+    },
+    "F01_Gauge": {
+      "role": "body",
+      "print_dims": [
+        124.0,
+        135.0,
+        10.3
+      ],
+      "cc": 27.69,
+      "trial": true
+    },
+    "F02_Light10": {
+      "role": "milk",
+      "print_dims": [
+        54.0,
+        19.0,
+        10.0
+      ],
+      "cc": 1.702,
+      "trial": true
+    },
+    "F03_Light12": {
+      "role": "milk",
+      "print_dims": [
+        54.0,
+        19.0,
+        10.0
+      ],
+      "cc": 1.886,
+      "trial": true
+    },
+    "F04_Light15": {
+      "role": "milk",
+      "print_dims": [
+        54.0,
+        19.0,
+        10.0
+      ],
+      "cc": 2.161,
+      "trial": true
+    },
+    "F05_P4Gauge": {
+      "role": "body",
+      "print_dims": [
+        56.0,
+        85.0,
+        2.0
+      ],
+      "cc": 3.94,
+      "trial": true
+    },
+    "R01_ScreenPCB": {
+      "role": "pcb",
+      "dim": [
+        103.001,
+        17.887,
+        77.118
+      ]
+    },
+    "R02_Glass": {
+      "role": "paper",
+      "dim": [
+        91.001,
+        17.917,
+        75.724
+      ]
+    },
+    "R03_ScreenHeader": {
+      "role": "port",
+      "dim": [
+        24.0,
+        12.174,
+        8.939
+      ]
+    },
+    "R04_Lens": {
+      "role": "port",
+      "dim": [
+        13.004,
+        11.706,
+        14.633
+      ]
+    },
+    "R05_Camera": {
+      "role": "pcb",
+      "dim": [
+        25.001,
+        6.947,
+        23.892
+      ]
+    },
+    "R06_Indicator": {
+      "role": "led",
+      "dim": [
+        3.001,
+        6.494,
+        4.183
+      ]
+    },
+    "R10_Switch": {
+      "role": "port",
+      "dim": [
+        6.0,
+        6.857,
+        6.597
+      ]
+    },
+    "R11_Switch": {
+      "role": "port",
+      "dim": [
+        6.0,
+        6.857,
+        6.597
+      ]
+    },
+    "R12_Switch": {
+      "role": "port",
+      "dim": [
+        6.0,
+        6.857,
+        6.597
+      ]
+    },
+    "R13_Switch": {
+      "role": "port",
+      "dim": [
+        6.0,
+        6.857,
+        6.597
+      ]
+    },
+    "R20_P4": {
+      "role": "pcb",
+      "dim": [
+        56.002,
+        19.239,
+        83.477
+      ]
+    },
+    "R21_Headers": {
+      "role": "port",
+      "dim": [
+        5.2,
+        22.3,
+        52.185
+      ]
+    },
+    "R22_RJ45": {
+      "role": "metal",
+      "dim": [
+        16.001,
+        20.225,
+        24.846
+      ]
+    },
+    "R23_USB": {
+      "role": "metal",
+      "dim": [
+        16.001,
+        18.623,
+        21.704
+      ]
+    },
+    "R24_USB_C": {
+      "role": "metal",
+      "dim": [
+        8.001,
+        6.259,
+        10.11
+      ]
+    },
+    "R25_USB_C": {
+      "role": "metal",
+      "dim": [
+        8.001,
+        6.259,
+        10.11
+      ]
+    },
+    "R26_P4Chip": {
+      "role": "port",
+      "dim": [
+        20.001,
+        8.072,
+        20.395
+      ]
+    },
+    "R30_CellDummy": {
+      "role": "battery",
+      "dim": [
+        60.002,
+        27.517,
+        89.907
+      ]
+    },
+    "R31_Charger": {
+      "role": "pcb",
+      "dim": [
+        24.4,
+        5.1,
+        16.962
+      ]
+    },
+    "R32_Input": {
+      "role": "metal",
+      "dim": [
+        8.4,
+        5.713,
+        10.181
+      ]
+    },
+    "R33_Speaker": {
+      "role": "port",
+      "dim": [
+        11.003,
+        32.263,
+        43.046
+      ]
+    },
+    "R34_Touch": {
+      "role": "touch",
+      "dim": [
+        22.001,
+        16.275,
+        6.262
+      ]
+    },
+    "R40_Strip": {
+      "role": "pcb",
+      "dim": [
+        100.0,
+        10.0,
+        0.35
+      ]
+    },
+    "R41_Strip": {
+      "role": "pcb",
+      "dim": [
+        10.0,
+        50.0,
+        0.35
+      ]
+    },
+    "R42_Strip": {
+      "role": "pcb",
+      "dim": [
+        10.0,
+        50.0,
+        0.35
+      ]
+    },
+    "R500_LED": {
+      "role": "emit",
+      "dim": [
+        5.0,
+        5.0,
+        1.8
+      ]
+    },
+    "R501_LED": {
+      "role": "emit",
+      "dim": [
+        5.0,
+        5.0,
+        1.8
+      ]
+    },
+    "R502_LED": {
+      "role": "emit",
+      "dim": [
+        5.0,
+        5.0,
+        1.8
+      ]
+    },
+    "R503_LED": {
+      "role": "emit",
+      "dim": [
+        5.0,
+        5.0,
+        1.8
+      ]
+    },
+    "R504_LED": {
+      "role": "emit",
+      "dim": [
+        5.0,
+        5.0,
+        1.8
+      ]
+    },
+    "R505_LED": {
+      "role": "emit",
+      "dim": [
+        5.0,
+        5.0,
+        1.8
+      ]
+    },
+    "R506_LED": {
+      "role": "emit",
+      "dim": [
+        5.0,
+        5.0,
+        1.8
+      ]
+    },
+    "R507_LED": {
+      "role": "emit",
+      "dim": [
+        5.0,
+        5.0,
+        1.8
+      ]
+    },
+    "R508_LED": {
+      "role": "emit",
+      "dim": [
+        5.0,
+        5.0,
+        1.8
+      ]
+    },
+    "R509_LED": {
+      "role": "emit",
+      "dim": [
+        5.0,
+        5.0,
+        1.8
+      ]
+    },
+    "R510_LED": {
+      "role": "emit",
+      "dim": [
+        5.0,
+        5.0,
+        1.8
+      ]
+    },
+    "R511_LED": {
+      "role": "emit",
+      "dim": [
+        5.0,
+        5.0,
+        1.8
+      ]
+    }
+  },
+  "angle": 12.0,
+  "lift": 28.0,
+  "screen": [
+    0.0,
+    70.0,
+    3.84
+  ],
+  "body": [
+    146.0,
+    140.0,
+    65.0
+  ]
+}

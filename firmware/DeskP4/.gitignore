@@ -1,0 +1,7 @@
+build*/
+sdkconfig
+sdkconfig.pre3
+sdkconfig.r30
+sdkconfig.r31
+sdkconfig*.old
+__pycache__

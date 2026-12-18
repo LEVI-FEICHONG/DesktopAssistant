@@ -1,0 +1,63 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>桌面学习伙伴 · 首台样机联调</title><style>@@CSS@@</style></head>
+<body>
+<header><div class="wrap">
+<div class="brand"><svg width="43" height="43" viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="46" rx="15" fill="#165749"/><path fill="#fff9e9" d="M7 15L15 21Q26 10 37 23Q28 36 15 25L7 31Z"/><circle cx="29" cy="21" r="2" fill="#165749"/><circle cx="36" cy="12" r="3" fill="#f8b258"/></svg><div>桌面学习伙伴<small>首台样机联调 · 0.1</small></div></div>
+<nav><button data-tab="demo" class="active">四键体验</button><button data-tab="guide">接线与上电</button><button data-tab="logs">联调记录</button></nav>
+<div class="conn"><span id="mode">离线演示</span><button id="connect">连接开发板</button></div></div></header>
+<main class="wrap">
+<div id="alert" role="alert" hidden></div>
+<section id="demo">
+<div class="top"><div><h1>小禾的学习桌</h1><p id="lead">用下方四个圆键操作，也可按键盘数字 1–4。右侧模拟家长审核。</p></div><button id="reset" class="plain">重新体验 ↺</button></div>
+<div class="grid">
+<div class="desk">
+<div class="deskhead"><b id="page">首页</b><span>400 × 300　·　黑白墨水屏</span></div>
+<div class="device">
+<div class="lens"><i></i></div><div class="screen"><canvas width="400" height="300" aria-label="墨水屏预览"></canvas></div>
+<div class="keys"><button data-k="1"></button><button data-k="2"></button><button data-k="3"></button><button data-k="4"></button></div>
+</div>
+<div class="footlamp"></div>
+<div id="hint" aria-live="polite"></div>
+</div>
+<div class="review card">
+<div class="line"><h2>家长审核</h2><span class="tag" id="phase">尚未提交</span></div>
+<p class="small">本地模拟 · 小禾的今日清单</p>
+<div id="items"></div>
+<div class="balance"><div><small>当前可用</small><strong><em>★</em> <span id="stars">2</span> 颗星</strong></div><div><small id="rewardtitle">整单通过后</small><strong id="reward">+4 颗星</strong></div></div>
+<p id="instruction"></p>
+<div id="reviewbtns"><button class="primary" id="pass" disabled>审核通过，发 4 颗星</button><button id="fast">直接体验审核</button>
+<details id="backPanel" hidden><summary>退回一项补做</summary><div id="backs"></div></details></div>
+</div></div>
+<div class="lab card"><div class="line"><h3>开发板联调</h3><span class="small" id="chip">ESP32-P4 · 32054</span></div>
+<p id="boardnote">暂时没有硬件也能体验。接板后使用串口同步，电脑预览随操作变化，实体墨水屏仅手动刷新。</p>
+<div class="toolbar"><button id="guideBtn">查看接线与烧录</button><button class="board" id="keys" disabled>启用实体四键</button><button class="board" id="paper" disabled>刷写当前画面到 V2 屏</button></div>
+<div id="recent" aria-live="polite"></div></div>
+</section>
+<section id="guide" hidden>
+<div class="top"><div><h1>先通电，再逐组接线</h1><p>仅适用微雪 ESP32-P4-WIFI6-DEV-KIT 32054 和 13353 黑白 V2 模块。每次改线先断电。</p></div><button class="plain" id="print">打印接线页</button></div>
+<div class="notice"><b>首轮只用一根 USB 数据线供电。</b> 用板上 UART Type-C 口，保持 J9 空闲。锂电池、CK42、灯带、摄像头、触摸及音频暂不接入。RTC BAT 不能接整机电池。</div>
+<div class="card pins"><h2>40 针排针定位</h2><p>元件面朝上，网口在右，P6 横在上方。左起数列，外排靠板边。方块中的数字是 GPIO，非物理针号。点击已用针脚可查看用途。</p>
+<div class="legend"><span>电源与地</span><span>四键</span><span>墨水屏</span><span>其余留空</span></div>
+<div class="scroll"><div id="headerpins"></div></div><div id="pininfo">先核对左上角的两个 5V 和左下角 3V3。板型或丝印不符时暂停接线。</div>
+<div class="tables"><table><caption>四键 · 从左至右</caption><thead><tr><th>按键</th><th>信号</th><th>位置</th></tr></thead><tbody id="keytable"></tbody></table>
+<table><caption>墨水屏 · 依据模块丝印</caption><thead><tr><th>丝印</th><th>信号</th><th>位置</th></tr></thead><tbody id="papertable"></tbody></table></div>
+<p>每颗轻触开关分别接一个输入和 GND，使用内部上拉。用万用表找出按下才导通的两脚。四键和屏幕可共用地。请勿把 5V 接到任何信号脚。</p>
+</div>
+<div class="card steps"><h2>首轮验收清单</h2><p>勾选结果只保存在本机。更详细的操作和异常处理见压缩包中的 README.md。</p>
+<label><input type="checkbox"><span><b>01　核对到货型号</b>开发板丝印与上图一致，屏幕为 4.2 英寸、400 × 300、背标 V2、带驱动板和 8 线接口。先不接外设。</span></label>
+<label><input type="checkbox"><span><b>02　裸板识别与构建</b>在 Windows 的 ESP-IDF v5.5.4 PowerShell 进入 DeskP4 目录。COM6 换成实际 UART 端口。先读取芯片修订号。</span></label>
+<pre>python -m esptool --chip esp32p4 --port COM6 flash_id</pre>
+<p>v0.x / v1.x 选 pre3，v3.0 选 r30，v3.1 及同系列后续 v3.x 选 r31。其他结果先核实，禁止强刷。下面仅以 v3.1 为例。</p>
+<pre>.&#92;build.ps1 -Revision r31
+.&#92;build.ps1 -Revision r31 -Flash -Port COM6</pre>
+<p>烧录会覆盖当前固件。如需保留原厂程序，请先备份。无需擦除整片闪存。关闭其他串口监视器，在桌面版 Edge 或 Chrome 中打开本页，点击「连接开发板」。</p>
+<label><input type="checkbox"><span><b>03　只连开发板</b>出现「已连接」后，点击网页四键，操作应有开发板回执。点击「个人信息」再返回，确认显示 2 星。此时不用接墨水屏。</span></label>
+<label><input type="checkbox"><span><b>04　再接四个按键</b>断电接线，重新上电连接后点击「启用实体四键」。依次短按、长按、同时按，观察联调记录。长按一次只触发一次，松开后才接受下次按键。</span></label>
+<label><input type="checkbox"><span><b>05　核对屏幕再刷一次</b>断电接线，屏幕 VCC 接 3V3。接好后连接开发板，点击「刷写当前画面到 V2 屏」。检查四周、方向、字形和底部四键标签，成功后面板休眠。两次全刷至少间隔 180 秒，重启后仍应人工遵守间隔。</span></label>
+<label><input type="checkbox"><span><b>06　审核和重启</b>逐项标记已完成，回首页提交。家长先退回一项，补做重交再通过。确认星数从 2 到 6，真实开发板断电重启后仍为 6 星。离线演示不能验证硬件掉电。</span></label>
+<div class="sources"><a href="https://docs.waveshare.com/ESP32-P4-WIFI6-DEV-KIT" target="_blank" rel="noreferrer">开发板引脚图 ↗</a><a href="https://docs.waveshare.com/ESP32-P4-WIFI6-DEV-KIT/ESP-IDF" target="_blank" rel="noreferrer">编译与芯片版本 ↗</a><a href="https://docs.waveshare.net/4.2inch_e-Paper_Module/" target="_blank" rel="noreferrer">墨水屏说明 ↗</a></div></div>
+</section>
+<section id="logs" hidden><div class="top"><div><h1>联调记录</h1><p>本次打开以来的操作与串口回执。最多 400 条，关闭页面后清空。</p></div><div class="toolbar"><button id="clear">清空记录</button><button class="primary" id="download">导出记录</button></div></div><div class="card"><pre id="eventlog"></pre></div></section>
+</main>
+<footer class="wrap">样机 01　 ·　 固定演示数据　 ·　 无联网、无摄像、无录音</footer>
+<script>(()=>{const graph=@@GRAPH@@,strips=atob('@@STRIPS@@'),frames=@@FRAMES@@;
+@@JS@@})();</script></body></html>
