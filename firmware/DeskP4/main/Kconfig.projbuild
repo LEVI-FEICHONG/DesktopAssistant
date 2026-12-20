@@ -1,0 +1,3 @@
+config DESK_H02
+    bool "DeskP4 H02 landscape SPI panel instead of e-paper"
+    default n

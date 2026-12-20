@@ -23,6 +23,12 @@ secrets.*
 /local/
 /captures/
 /backups/
+/TEST/DeskP4_WiFi_TEST.zip
+/TEST/WiFi_Data/
+/TEST/WiFi_Web/firmware/build/
+/TEST/WiFi_Web/firmware/sdkconfig
+/TEST/WiFi_Web/firmware/sdkconfig.old
+/TEST/WiFi_Web/firmware/managed_components/
 # 结构源文件可重新生成的导出物
 /mechanical/3MF/
 /mechanical/STL/

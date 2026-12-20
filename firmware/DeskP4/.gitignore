@@ -3,5 +3,7 @@ sdkconfig
 sdkconfig.pre3
 sdkconfig.r30
 sdkconfig.r31
+sdkconfig.*-16mb
+sdkconfig.*-h02
 sdkconfig*.old
 __pycache__

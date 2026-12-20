@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="application-name" content="DeskP4-Audio">
+<title>音频调试台 · 桌面助手</title>
+<link rel="icon" href="data:,">
+<style>
+:root{font:15px/1.55 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;color:#152e2a;background:#f3f6f4;--green:#06745b;--line:#dce5e0;--gray:#60756f;--mint:#78e4bd;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}body,h1,h2,p{margin:0}button,select,input{font:inherit;color:inherit}button,select{border:1px solid #cfdbd5;border-radius:10px;background:white;cursor:pointer;min-height:42px;padding:8px 16px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,box-shadow .15s}button:hover:enabled{background:#eef6f2;box-shadow:0 2px 5px #0b3d2b12}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #21af9870;outline-offset:3px}button:disabled,select:disabled{cursor:not-allowed;opacity:.56}button.primary{background:var(--green);color:white;border-color:var(--green)}button.primary:hover:enabled{background:#005e49}button.sq{width:42px;padding:0}svg{fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.8;width:20px;height:20px;flex-shrink:0}[hidden]{display:none!important}
+.wrap{width:min(1060px,93%);margin:auto}.row{display:flex;gap:12px;align-items:center}.between{justify-content:space-between}.sub{color:var(--gray);font-size:13px}header{background:white;border-bottom:1px solid var(--line)}header>.row{height:70px}.brand{font-weight:700;font-size:18px;letter-spacing:.5px}.logo{border-radius:11px;background:#07654e;width:36px;height:36px;color:#fff;display:grid;place-items:center}.logo svg{width:25px;height:25px;stroke-width:2.2}.divider{height:18px;width:1px;background:var(--line);margin:0 4px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#99aaa5}.live{background:#10aa76;box-shadow:0 0 0 4px #e4f8f0}.intro{margin:31px 0 21px}h1{font-size:30px;letter-spacing:-.7px;line-height:1.35;margin-bottom:6px}h2{font-size:17px;line-height:1.45}.model{font:13px var(--mono);letter-spacing:.35px;color:#55726b;border:1px solid #d3dfd9;padding:9px 13px;border-radius:8px}.card{border-radius:19px;background:#fff;border:1px solid var(--line);box-shadow:0 4px 12px rgba(21,49,40,.025);padding:24px}.connect{padding:18px 23px;gap:17px}.device{flex:1;gap:15px}.device b{font-size:16px}.device p{margin-top:3px;overflow-wrap:anywhere}.tile{width:44px;height:44px;display:grid;place-items:center;background:#ebf5f0;color:#0c705a;border-radius:13px;flex-shrink:0}.tile svg{width:24px;height:24px}.actions{gap:8px}#ports{min-width:126px}#connect{min-width:127px}#connect.end{background:white;border-color:#dba99d;color:#a23828}.grid{display:grid;grid-template-columns:minmax(0,1.96fr) minmax(290px,1fr);gap:18px;margin-top:18px}.tag{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:#536b63;background:#eff3f1;border-radius:30px;padding:5px 12px;font-weight:600}.tag[data-s=ready],.tag[data-s=playing]{background:#def7ec;color:var(--green)}.tag[data-s=recording]{color:#b52d2b;background:#ffede9}.tag[data-s=recording] .dot{background:#e84644}.tag[data-s=playing] .dot,.tag[data-s=ready] .dot{background:#0bbc7e}.heading{gap:9px}.heading svg{color:var(--green)}
+.screen{margin:19px 0 17px;padding:20px 23px 15px;background:radial-gradient(ellipse at 15% 0%,#1c403b,transparent 75%),#102d2a;color:#fff;border-radius:14px;font-family:var(--mono)}.timer{font-size:36px;line-height:1.25;letter-spacing:-1px;font-weight:600;font-variant-numeric:tabular-nums}.timer small{color:#a6c6bf;font-size:15px;font-weight:400;letter-spacing:0}.spec{color:#9dc0b8;font-size:12px}canvas{display:block;width:100%;height:100px;margin:10px 0 4px}.ticks{display:flex;justify-content:space-between;font:11px var(--mono);color:#9dbdb4}.controls{display:grid;grid-template-columns:1.3fr 1fr 1fr 44px;gap:10px}.controls button{padding:10px 6px;min-height:46px}.record{background:#fff0ef;color:#c63331;border-color:#f8c8c5}.record:hover:enabled{background:#ffe5df}.record svg{fill:currentColor;stroke:none}.hint{margin-top:15px;min-height:21px}
+.volume{display:flex;flex-direction:column}.percent{font:600 54px/1.2 var(--mono);letter-spacing:-2px;margin-top:15px}.percent small{font-size:23px;font-weight:400;color:var(--gray);margin-left:4px}#db{font:14px var(--mono);color:#44695d}.scale{margin-top:9px;display:flex;justify-content:space-between;color:#697e76;font-size:12px}.mute{min-height:32px;font-size:13px;padding:5px 11px}.mute svg{width:16px;height:16px}#slider{appearance:none;width:100%;height:8px;cursor:pointer;background:linear-gradient(to right,var(--green) 0 var(--fill,64%),#dce7e1 var(--fill,64%) 100%);border-radius:5px;margin:24px 0 3px}#slider:disabled{opacity:.6;cursor:default}#slider::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border-radius:50%;border:3px solid #06745b;background:white;box-shadow:0 1px 6px #0b4b3836}.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:17px 0 20px}.presets button{padding:7px;min-height:38px;font-size:13px}.presets .active{color:#02674c;background:#e4f6ee;border-color:#7dc5ab}.note{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);line-height:1.75}.foot{margin:18px 3px 32px;font-size:13px;align-items:flex-start;color:#61756f;gap:9px}.foot svg{width:17px;height:17px;margin-top:2px}#warning{padding:13px 16px;border-radius:10px;margin:12px 0;background:#fff0df;color:#943f15;font-size:14px}dialog{border:0;border-radius:20px;width:min(440px,92%);padding:26px;color:inherit;box-shadow:0 12px 75px #081f1f45}dialog::backdrop{background:#0e232572}dialog h2{font-size:20px}dialog p{margin:14px 0 24px;color:#506660;white-space:pre-line}dialog .row{justify-content:flex-end}
+@media(max-width:890px){.grid{grid-template-columns:1fr}.connect{flex-direction:column;align-items:stretch}.actions #ports{flex:1}.card{padding:19px}.intro{margin:22px 0 16px}.volume .percent{font-size:40px;margin-top:5px}.presets{margin-bottom:13px}.screen{padding:17px 19px}.wrap{max-width:680px}}
+@media(max-width:540px){header>.row{height:60px}.subbrand,.divider,.model{display:none}h1{font-size:25px}.card{padding:15px}.screen{padding:14px}.timer{font-size:27px}.timer small{font-size:12px}.spec{font-size:10px}.controls{gap:6px;grid-template-columns:1.45fr 1fr 1fr 38px}.controls button{gap:4px;font-size:13px;padding:8px 3px}.controls svg{width:16px}.actions button,#ports{font-size:14px;padding:6px 9px;min-width:0}#connect{min-width:105px}.brand{font-size:16px}.device .tile{display:none}.grid{gap:13px;margin-top:13px}canvas{height:79px}.hint{font-size:12px}.screen{margin:14px 0}}
+</style></head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="bars" viewBox="0 0 24 24"><path d="M3 10v4m4-9v14m5-16v18m5-14v10m4-7v4"/></symbol>
+<symbol id="usb" viewBox="0 0 24 24"><path d="M9 2v5m6-5v5M6 7h12v4a6 6 0 0 1-12 0V7Zm6 10v5"/></symbol>
+<symbol id="refresh" viewBox="0 0 24 24"><path d="M20 10a8 8 0 0 0-14-3L4 9m0-5v5h5m-5 5a8 8 0 0 0 14 3l2-2m0 5v-5h-5"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1m-7 8v4m-4 0h8"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15m-9 5v5m4-5v5"/></symbol>
+<symbol id="protect" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 12l3 3 5-6"/></symbol>
+</defs></svg>
+<header><div class="wrap row between"><div class="row"><span class="logo"><svg><use href="#bars"/></svg></span><span class="brand">桌面助手</span><span class="divider"></span><span class="subbrand sub">硬件调试</span></div><div class="row sub"><i class="dot" id="service"></i><span id="net">正在连接本机服务</span></div></div></header>
+<main class="wrap">
+<div class="row between intro"><div><h1>音频调试台</h1><p class="sub">用板载麦克风录音，在随板喇叭上试听和调节音量。</p></div><span class="model">ESP32-P4 &nbsp; / &nbsp; ES8311</span></div>
+<div id="warning" role="alert" hidden></div>
+<section class="card row between connect">
+<div class="row device"><span class="tile"><svg><use href="#usb"/></svg></span><div><b id="device">连接开发板</b><p class="sub" id="detail" role="status">请选择 USB TO UART 对应的串口。</p></div></div>
+<div class="row actions"><select id="ports" aria-label="串口"></select><button id="refreshPorts" class="sq" aria-label="刷新串口" title="刷新串口"><svg><use href="#refresh"/></svg></button>
+<button id="connect" class="primary" disabled>连接主板</button></div>
+</section>
+<div class="grid">
+<section class="card">
+<div class="row between"><h2 class="row heading"><svg><use href="#mic"/></svg>录音与回放</h2><span class="tag" id="phase"><i class="dot"></i><span id="status">未连接</span></span></div>
+<div class="screen"><div class="row between"><div class="timer"><span id="clock">00:00.0</span><small> / <span id="total">00:08.0</span></small></div><span class="spec">16 kHz · 16 bit</span></div>
+<canvas id="wave" aria-label="每 100 毫秒的录音峰值和回放进度"></canvas>
+<div class="ticks"><span>0s</span><span>1s</span><span>2s</span><span>3s</span><span>4s</span><span>5s</span><span>6s</span><span>7s</span><span>8s</span></div></div>
+<div class="controls">
+<button class="record" id="record" disabled><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/></svg><span id="recordLabel">开始录音</span></button>
+<button class="primary" id="play" disabled><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8z"/></svg>回放</button>
+<button id="stop" disabled><svg viewBox="0 0 24 24"><rect fill="currentColor" x="6" y="6" width="12" height="12" rx="1.5"/></svg>停止</button>
+<button id="clear" title="清空录音" aria-label="清空录音" disabled><svg><use href="#trash"/></svg></button></div>
+<p class="sub hint" id="hint">连接后手动开始，单段最长 8 秒。</p></section>
+<section class="card volume"><div class="row between"><h2 class="row heading"><svg><use href="#sound"/></svg>喇叭音量</h2><button id="mute" class="mute" disabled>静音</button></div>
+<div class="row between"><div class="percent"><span id="val">64</span><small>%</small></div><span id="db">−18 dB</span></div>
+<input id="slider" aria-label="喇叭音量" type="range" min="0" max="100" value="64" step="1" disabled>
+<div class="scale"><span>静音</span><span>100%</span></div>
+<div class="presets"><button data-v="64" disabled>原音量</button><button data-v="76" disabled>+6 dB</button><button data-v="88" disabled>+12 dB</button></div>
+<p class="sub note">播放时可以直接拖动滑块。建议从原音量开始，保持喇叭远离耳朵。音量只影响回放。</p>
+</section></div>
+<div class="row foot"><svg><use href="#protect"/></svg><span>录音仅保留在主板内存中。结束调试会清空录音并恢复原程序，校验通过前请勿拔线。</span></div>
+</main>
+<dialog id="dialog"><h2 id="question"></h2><p id="desc"></p><div class="row"><button id="cancel">取消</button><button class="primary" id="confirm">确认</button></div></dialog>
+<script nonce="__SESSION__">
+'use strict';
+const $=id=>document.getElementById(id), headers={'X-Desk':'__SESSION__','Content-Type':'application/json'};
+const presets=[...document.querySelectorAll('[data-v]')];
+const fmt=n=>'00:'+String(Math.floor(n/1000)).padStart(2,'0')+'.'+Math.floor(n%1000/100);
+let state={},revision=0,pending=false,connected=false,lastVolume=64,desired=null,volumeBusy=false,volumeUntil=0,notice='',confirmAction;
+function draw(){
+ const cv=$('wave'),r=cv.getBoundingClientRect(),scale=devicePixelRatio||1,w=r.width,h=r.height;
+ if(!w||!h)return;
+ cv.width=w*scale;cv.height=h*scale;
+ const c=cv.getContext('2d');c.scale(scale,scale);
+ c.strokeStyle='#ffffff16';c.lineWidth=1;c.setLineDash([3,5]);
+ for(let i=0;i<=8;i++){c.beginPath();c.moveTo(i*w/8,1);c.lineTo(i*w/8,h);c.stroke()}
+ c.setLineDash([]);const bars=state.levels||[],x=w*(state.position||0)/8000;
+ c.lineWidth=Math.min(4,w/130);c.lineCap='round';
+ for(let i=0;i<80;i++){
+   const px=(i+.5)*w/80,y=i<bars.length?Math.max(1,Math.min(.46,Math.log10(1+bars[i]/14)/5)*h):.5;
+   c.strokeStyle=i>=bars.length?'#57827b':state.mode==='playing'&&px>x?'#477870':'#79edc4';
+   c.beginPath();c.moveTo(px,h/2-y);c.lineTo(px,h/2+y);c.stroke();
+ }
+ if(['recording','playing'].includes(state.mode)){c.fillStyle=state.mode==='recording'?'#fb8981':'#fff';c.fillRect(x,0,2,h)}
+}
+new ResizeObserver(draw).observe($('wave'));
+function displayVolume(n){
+ $('slider').value=n;$('val').textContent=n;
+ $('slider').style.setProperty('--fill',n+'%');
+ $('db').textContent=n?((n-100)/2)+' dB':'已静音';
+ $('mute').textContent=n?'静音':'取消静音';$('mute').setAttribute('aria-pressed',String(n===0));
+ presets.forEach(b=>b.classList.toggle('active',+b.dataset.v===n));
+ if(n)lastVolume=n;
+}
+function render(){
+ const s=state,m=s.mode,active=['ready','playing','recording'].includes(m),working=['working','restoring'].includes(m);
+ const lock=!connected||pending||!!s.pending,ready=m==='ready',recovery=m==='recovery';
+ $('service').classList.toggle('live',connected);$('net').textContent=connected?'本机服务在线':'服务未连接';
+ $('warning').textContent=(!connected?'本机服务未连接。请检查启动窗口，若主板正在调试请保持供电。':notice||s.error||'');
+ $('warning').hidden=!$('warning').textContent;
+ const ports=s.ports||[],sel=$('ports');
+ if(sel.dataset.list!==ports.join(',')){
+   const previous=sel.value;sel.replaceChildren(...(ports.length?ports:['未检测到串口']).map(v=>new Option(v,v)));
+   sel.dataset.list=ports.join(',');if(ports.includes(previous))sel.value=previous;
+ }
+ if((active||working)&&s.port)sel.value=s.port;
+ sel.disabled=$('refreshPorts').disabled=lock||active||working;
+ $('device').textContent=active?'主板已连接':({working:'正在连接主板',restoring:'正在恢复原程序',done:'原程序已恢复',recovery:'有待恢复的原程序'})[m]||'连接开发板';
+ $('detail').textContent=active?('ES8311 · '+s.port+' · 麦克风增益 '+s.pga_db+' dB　闲置 '+Math.ceil(s.remaining/60)+' 分钟后自动恢复'):
+   recovery?'请接回原主板，选择对应串口恢复。':s.detail||'选择 USB TO UART 串口。连接前会备份原程序。';
+ $('connect').textContent=active?'结束并恢复':working?'处理中…':recovery?'恢复原程序':'连接主板';
+ $('connect').classList.toggle('end',active);
+ $('connect').disabled=!connected||pending||working||(!active&&!ports.length);
+ $('phase').dataset.s=m;
+ $('status').textContent=({recording:'录音中',playing:'回放中',ready:s.length?'录音就绪':'待录音',working:'连接中',restoring:'恢复中'})[m]||'未连接';
+ $('record').disabled=!ready||s.pga_db!==24||lock;$('recordLabel').textContent=s.length?'重新录音':'开始录音';
+ $('play').disabled=$('clear').disabled=lock||!ready||!s.length;
+ $('stop').disabled=lock||!['recording','playing'].includes(m);
+ $('slider').disabled=$('mute').disabled=presets[0].disabled=presets[1].disabled=presets[2].disabled=!connected||(!ready&&m!=='playing')||!!s.pending;
+ if(desired===null&&!volumeBusy&&performance.now()>volumeUntil)displayVolume(s.volume??64);
+ $('clock').textContent=fmt(ready?s.length:s.position||0);
+ $('total').textContent=fmt(m==='playing'?s.length:8000);
+ $('hint').textContent=({recording:'正在使用主板麦克风，点击停止即可保留这段录音。',playing:'正在通过随板喇叭回放，可以直接调整音量。',ready:s.length?'可以反复回放。重新录音会替换当前片段。':'点击开始录音，随时可停止，最长 8 秒。',working:'备份和临时写入约需 1 分钟，请保持连接。',restoring:'请等待主板恢复并完成校验。'})[m]||'连接后手动开始，单段最长 8 秒。';
+ draw();
+}
+async function request(body){
+ const rev=++revision;
+ const response=await fetch(body?'/action':'/state',{method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined,cache:'no-store',signal:AbortSignal.timeout(6000)});
+ const data=await response.json();
+ if(response.status===403)throw Error('会话已更新，请刷新网页。');
+ if(!response.ok)throw Error(data.error||'操作失败，请刷新重试。');
+ if(rev===revision){state=data;connected=true;render()}
+}
+async function poll(){
+ if(!pending&&!volumeBusy){
+   try{await request()}catch(e){connected=false;render()}
+ }
+ setTimeout(poll,['recording','playing'].includes(state.mode)||state.pending?110:state.mode==='ready'?550:1100)
+}
+async function act(op,extra={}){
+ if(pending)return;
+ pending=true;notice='';render();
+ try{await request({op,...extra})}catch(e){notice=e.message}
+ finally{pending=false;render()}
+}
+function ask(title,text,button,fn){
+ confirmAction=fn;$('question').textContent=title;$('desc').textContent=text;$('confirm').textContent=button;$('dialog').showModal();
+}
+$('cancel').onclick=()=>$('dialog').close();
+$('confirm').onclick=()=>{$('dialog').close();confirmAction()};
+$('connect').onclick=()=>{
+ const port=$('ports').value,opts={port,confirmed:true};
+ if(state.mode==='recovery')return ask('恢复原程序','请确认 '+port+' 接的是原主板。程序会核对备份与主板，写回原应用并校验。','开始恢复',()=>act('restore',opts));
+ if(['ready','playing','recording'].includes(state.mode))return ask('结束音频调试','将停止录放音并清空主板中的录音，随后写回和校验原程序。请保持供电。','结束并恢复',()=>act('finish'));
+ ask('连接 '+port+' 并进入调试','会先备份并校验 1 MiB 原应用，再临时写入音频测试固件。请保持 USB 连接，勿关闭本机服务。\n\n连接不会录音。请使用随板喇叭并拔下耳机。网页离线 45 秒或闲置 10 分钟会自动恢复原程序。','备份并连接',()=>act('connect',opts))
+};
+$('refreshPorts').onclick=()=>act('refresh');
+$('record').onclick=()=>state.length?ask('替换这段录音？','当前录音将从主板内存中清空，随后立即开始新的录音。','重新录音',()=>act('record')):act('record');
+$('play').onclick=()=>act('play');$('stop').onclick=()=>act('stop');
+$('clear').onclick=()=>ask('清空录音？','清空后将无法恢复这段声音。','清空',()=>act('clear'));
+async function setVolume(n){
+ desired=n;displayVolume(n);
+ if(volumeBusy)return;
+ volumeBusy=true;notice='';
+ try{
+   while(desired!==null){
+     const v=desired;desired=null;
+     await request({op:'volume',value:v});
+     await new Promise(resolve=>setTimeout(resolve,70))
+   }
+ }catch(e){desired=null;notice=e.message}
+ finally{volumeUntil=performance.now()+550;volumeBusy=false;render()}
+}
+$('slider').oninput=e=>setVolume(+e.target.value);
+$('mute').onclick=()=>setVolume(+$('slider').value?0:lastVolume);
+presets.forEach(b=>b.onclick=()=>setVolume(+b.dataset.v));
+poll();
+</script>
+</body></html>

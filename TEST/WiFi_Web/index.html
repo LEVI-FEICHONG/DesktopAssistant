@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>无线联网测试 · 桌面助手</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;color:#172e2b;background:#f3f6f4;--ink:#172e2b;--muted:#607570;--line:#dce5e1;--mint:#0b7962}button,select{cursor:pointer;font:inherit;color:inherit}button{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;border:1px solid var(--line);background:white;border-radius:10px;min-height:38px;padding:6px 14px;transition:.15s}button:not(:disabled):hover{background:#eef8f4;border-color:#58ac97}button:focus-visible,select:focus-visible{outline:3px solid #65ccb8;outline-offset:3px}button:disabled{opacity:.49;cursor:default}button svg,.i{width:18px;height:18px;vertical-align:middle;flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}[hidden]{display:none!important}header{background:white;border-bottom:1px solid var(--line)}header>.wrap,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.wrap{width:min(1120px,calc(100% - 80px));margin:auto}header>.wrap{height:73px}.brand,.actions,.inline{display:flex;gap:10px;align-items:center}.brand{font-size:17px;font-weight:700}.logo{background:#096e5d;color:white;display:grid;place-items:center;width:36px;height:36px;border-radius:11px}.logo svg{width:24px;height:24px}.slash{font-weight:400;color:#bcc9c5;margin:0 4px}.subbrand{color:#647773;font-size:14px;font-weight:500}.service{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-right:10px}.dot{display:inline-block;background:#76908a;border-radius:50%;width:8px;height:8px}.good .dot,.dot.good{background:#0bb88a;box-shadow:0 0 0 4px #15ab8220}.intro{margin:29px 0 20px}h1,h2,p{margin:0}h1{font-size:28px;letter-spacing:.02em}h2{font-size:17px;letter-spacing:.02em}.muted,.intro p,small{font-size:13px;color:var(--muted)}.intro p{margin-top:3px;font-size:14px}.mono{font:13px/1.5 Consolas,monospace;letter-spacing:.025em}.grid{display:grid;grid-template-columns:1.19fr 1fr;gap:20px;align-items:stretch}.card{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 4px 14px #1f4d3905;min-width:0;overflow:hidden}.pad{padding:21px 24px}.stage{margin:0 1px;flex:1;min-height:320px;display:grid;place-items:center;position:relative;background-color:#e5eee9;background-image:radial-gradient(#b8cdc4 0.75px,transparent .9px);background-size:14px 14px}.view{display:flex;flex-direction:column}.board{position:relative;width:min(80%,394px);padding:15px 27px 15px 18px;background:linear-gradient(115deg,#304842,#18342f 52%,#142e28);border:1px solid #061813;box-shadow:inset 0 0 0 2px #ffffff17,0 5px #0c211e,0 15px 25px #112d2940;border-radius:13px;margin:26px 0 31px}.pin{position:absolute;right:6px;top:26%;width:13px;height:48%;background:repeating-linear-gradient(0deg,#0b1b16 0% 2%,#c99a52 2% 9%,#ffe2ab 9% 10%,#0b1b16 10% 12.5%);box-shadow:0 0 0 2px #12211d;border-radius:1px}.screw{position:absolute;width:8px;height:8px;background:#0e211b;border:2px solid #ceae78;box-shadow:0 0 0 1px #0e211b;border-radius:50%}.a{left:5px;top:5px}.b{left:5px;bottom:5px}.c{right:5px;top:5px}.d{right:5px;bottom:5px}.screen{position:relative;aspect-ratio:4/3;box-shadow:0 0 0 6px #091614,0 0 0 7px #435952;overflow:hidden;border-radius:2px}.screen img{display:block;width:100%;height:100%;image-rendering:pixelated}.label{color:var(--muted);font-size:12px;letter-spacing:.01em}.bar{padding:18px 22px}.tag{font-size:12px;display:inline-flex;align-items:center;gap:7px;border-radius:7px;background:#edf2f0;color:#526863;padding:5px 9px;font-weight:600}.tag.live{background:#dff7ec;color:#036d52}.tag.bad{background:#fff0e3;color:#a05419}.basis{padding:15px 22px}.basis p{margin-top:2px}.ctrl{display:flex;flex-direction:column;gap:15px}.ctrl>section{display:flex;flex-direction:column;gap:8px}.ctrl h2{font-size:17px}.form{display:flex;gap:8px}select{background:white;border:1px solid #bfcfc9;outline:none;border-radius:9px;padding:9px 11px;flex:1;min-width:0;font-weight:600}select:disabled{background:#f3f6f4;opacity:.75}.form>button{height:42px}.steps{display:flex;list-style:none;margin:2px 0 0;padding:0;justify-content:space-between;gap:2px}.steps li{color:#657873;font-size:12px;flex:1;position:relative;display:flex;align-items:center;flex-direction:column;gap:6px}.steps li:before{content:attr(data-n);display:grid;place-items:center;box-sizing:border-box;font:600 13px/1 "Segoe UI",sans-serif;border-radius:50%;width:28px;height:28px;border:1px solid #dae4df;background:#f5f8f6;z-index:1}.steps li:not(:last-child):after{position:absolute;content:"";top:13px;left:50%;width:105%;height:2px;background:#dde8e3}.steps .past:after{background:#92cfb8!important}.steps .past:before{content:"✓";background:#e3f6ef;color:var(--mint);border-color:#b5e6d4}.steps .now{color:#096a55;font-weight:600}.steps .now:before{background:var(--mint);color:white;border-color:var(--mint);box-shadow:0 0 0 4px #dcf3e9}.steps .err:before{content:"!";background:#a54918;color:white}.detail{padding:13px 14px;min-height:84px;border-radius:11px;background:#f3f7f5}.detail b{font-size:14px}.detail p{margin-top:3px;color:#516962;font-size:13px}.detail.warn{background:#fff4e6;color:#99452a}.detail.warn p{color:#90411a}.bottom{margin-top:auto}.primary{color:white;background:#08775f;border-color:#08775f;font-size:15px;min-height:46px;width:100%}.primary:hover:not(:disabled){color:white;background:#005f4b;border-color:#005f4b}.primary:disabled{background:#648b80}.tip{font-size:12px;color:var(--muted);text-align:center}.livebox .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.tiles button{padding:7px 6px;gap:6px;font-size:13px}.tiles button i{border-radius:4px;display:inline-block;border:1px solid #06181320;width:15px;height:15px}.tiles .selected,.answers .selected,button.on{color:#086956;background:#e1f6ee;border-color:#0e9777}.strong{color:#086956}.logbox,.result{margin:18px 0}.answers{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.advice{padding-top:12px;color:#5b635e}.logbox h2{font-size:16px}.small{min-height:30px;font-size:13px;padding:4px 9px}.text{background:none;border:none;color:#166b5b;padding:5px 7px;min-height:30px;font-size:13px}.logs{border-top:1px solid var(--line);padding:10px 22px 14px;max-height:172px;overflow:auto}.logs p{display:flex;gap:20px;padding:4px 0;font-size:13px;word-break:break-word}.logs time{color:#67807a;flex:none}.foot{display:flex;gap:10px;align-items:center;justify-content:center;color:#667e76;font-size:12px;margin:20px auto 32px}dialog{border:0;border-radius:17px;box-shadow:0 16px 70px #0002;max-width:min(440px,94vw);width:100%;padding:24px;color:var(--ink)}dialog::backdrop{background:#122c2880}dialog p{margin:12px 0 18px}dialog .primary{width:auto;min-height:39px;font-size:14px}dialog .actions{justify-content:flex-end}table{border-collapse:collapse;width:100%;margin:15px 0}td,th{text-align:left;padding:6px;border-bottom:1px solid var(--line)}#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);padding:10px 15px;color:white;background:#1a332d;border-radius:9px;z-index:5}.spin{animation:spin 1.25s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}.conn{background:#ffe8cf;padding:10px 18px;color:#8f3c00;border-radius:11px;margin-bottom:14px}#pill{white-space:nowrap}.waiting{position:relative;overflow:hidden}.waiting:after{position:absolute;bottom:0;left:0;width:42%;height:2px;background:#26b88f;content:"";animation:move 2s infinite alternate ease-in-out}@keyframes move{to{left:58%}}
+@media(max-width:920px){.wrap{width:calc(100% - 36px)}.grid{grid-template-columns:1fr 1fr;gap:12px}.pad,.bar,.basis{padding:16px}.service{margin-right:0}.board{width:88%}.stage{min-height:270px}.ctrl{gap:13px}.form button{font-size:13px}.subbrand,.slash{display:none}}
+@media(max-width:740px){.wrap{max-width:550px;width:calc(100% - 24px)}header>.wrap{height:60px}.intro{margin:18px 0 13px}h1{font-size:23px}.intro p{font-size:13px}.grid{grid-template-columns:1fr}.stage{min-height:auto}.board{width:min(85%,342px);margin:22px 0 26px}.actions{gap:4px}.service{font-size:12px}.service .dot{display:none}.brand{font-size:15px;gap:6px}.logo{width:29px;height:29px}.actions button{font-size:12px;padding:5px 8px}.service{margin-right:3px}.actions button svg{display:none}.intro .mono{display:none}.logs p{gap:10px}.logbox .muted{display:none}.answers{gap:6px}.answers button{padding:6px 9px}.card{border-radius:13px}.basis,.bar{padding:12px 15px}.foot{font-size:11px}.ctrl{gap:12px}.row{gap:6px}h2{font-size:16px}}
+input{font:inherit;border-radius:9px;border:1px solid #bfcfc9;min-height:42px;padding:9px 11px;width:100%;outline-color:#08775f}#form{display:grid;grid-template-columns:1fr 1fr;gap:10px}#form label{font-size:13px;min-width:0}#form input{margin-top:5px}.checks{display:flex;flex-direction:column;gap:15px}.checks>div:not(.row){border-radius:12px;background:#edf5ef;padding:15px 18px}.checks .banner{display:flex;gap:12px;align-items:center}.antenna{display:grid;place-items:center;padding:8px;border-radius:11px;color:#08775f;background:#d5eddf}.antenna svg{width:26px;height:26px}.checks ol{list-style:none;margin:0;padding:0}.checks li{display:flex;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.checks li:last-child{border:0}.checks li span:last-child{margin-left:auto}.checks li i{color:#83988e;font-size:13px;font-style:normal}.checks li.active i,.checks li.active b{color:#08775f}.checks li.active span{background:#e1f4eb;color:#06604e}#summary{display:block;font-size:15px;line-height:1.6}#report{font-weight:600;color:#0d765e}.checks p{font-size:13px;color:#516861}.tag{white-space:nowrap}.checks li b{font-weight:600}.checks .banner.warning{background:#fff1e3}#form+small{font-size:12px}@media(max-width:740px){.checks{order:2}.checks li{padding:8px 0}}@media(max-width:420px){#form{grid-template-columns:1fr}.checks b{font-size:13px}}
+.outpath{padding:11px 22px;display:flex;gap:14px;align-items:center;background:#f7faf8;border-top:1px solid var(--line);font-size:13px;color:var(--muted);flex-wrap:wrap}.outpath code{font-family:Consolas,monospace;color:#264d44;overflow-wrap:anywhere;user-select:all;min-width:0}#report{overflow-wrap:anywhere}#report.failed{color:#914818}.bar{flex-wrap:wrap}.bar .actions{margin-left:auto}
+@media(max-width:740px){.outpath{padding:10px 15px;gap:4px}.bar .actions button{min-height:36px}.bar .actions{flex-wrap:wrap}.bar h2{white-space:nowrap}}
+</style></head><body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M9 21h6m-3 0v-3M6 12h3l2-4 2 6 2-4h3"/></symbol>
+<symbol id="usb" viewBox="0 0 24 24"><path d="M4 3v5m5-5v5M2 8h9v3a4.5 4.5 0 0 1-4.5 4.5V17a4 4 0 0 0 8 0v-6a3 3 0 0 1 6 0v5m-2 0h4v5h-4z"/></symbol>
+<symbol id="ref" viewBox="0 0 24 24"><path d="M20 10a8.5 8.5 0 1 0-1 7M20 4v6h-6"/></symbol>
+<symbol id="folderIcon" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8z"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3 5v6c0 5 5 9 9 11 4-2 9-6 9-11V5zM8 12l3 3 5-6"/></symbol>
+</defs></svg>
+<header><div class="wrap"><div class="brand"><span class="logo"><svg class="i"><use href="#monitor"/></svg></span>桌面助手<span class="slash">/</span><span class="subbrand">硬件调试</span></div>
+<div class="actions"><div class="service" id="service"><i class="dot"></i><span id="online">检查本机服务</span></div><button id="wires"><svg><use href="#usb"/></svg>接线表</button></div></div></header>
+<main class="wrap">
+<div class="intro row"><div><h1>Wi-Fi 联网测试</h1><p>微雪 ESP32-P4 · 板载 ESP32-C6 · 2.4 GHz</p></div><div class="mono muted">H02 &nbsp; / &nbsp; 320 × 240</div></div>
+<div id="loss" class="conn" role="alert" hidden></div>
+<div class="grid">
+<section class="card pad checks">
+<div class="row"><h2>网络检测</h2><span class="tag live">H02 屏幕已目视确认</span></div>
+<div class="banner" id="banner"><span class="antenna"><svg viewBox="0 0 24 24" class="i"><path d="M2 9 Q12 0 22 9M5 12 Q12 5 19 12M8.5 15.5 Q12 12 15.5 15.5"/><circle cx="12" cy="19" r="1"/></svg></span><div><b id="summary">等待主板连接</b><p id="info">测试结果来自主板的串口回执。</p></div></div>
+<ol id="checks"></ol><p id="report">测试结束后自动保存报告。</p>
+</section>
+<div class="card pad ctrl">
+<div class="row"><h2>主板与热点</h2><span class="tag" id="pill">待连接</span></div>
+<section id="portSection"><label class="muted" for="ports">串口 · USB TO UART</label><div class="form"><select id="ports" aria-label="主板串口"></select><button id="refresh"><svg><use href="#ref"/></svg>刷新</button></div></section>
+<ol class="steps" id="steps"><li data-n="1">主板</li><li data-n="2">编译</li><li data-n="3">备份</li><li data-n="4">烧录</li><li data-n="5">联网</li><li data-n="6">恢复</li></ol>
+<div id="detail" class="detail" role="status"><b id="status">等待启动</b><p id="msg">正在检查本机服务。</p></div>
+<div id="form" hidden><label>热点名称<input id="ssid" autocomplete="off" maxlength="32" placeholder="输入 2.4 GHz 热点名称" spellcheck="false"></label><label>热点密码<input type="password" autocomplete="new-password" id="pw" maxlength="63" placeholder="仅供本次连接"></label></div>
+<small id="help">建议使用手机临时 WPA2 热点。准备完成后再输入热点信息。</small>
+<section class="bottom"><button class="primary" id="go" disabled>检查并准备</button><div class="tip" id="tip">检查阶段不改写原程序。</div></section>
+</div></div>
+<div class="card logbox"><div class="row bar"><div class="inline"><h2>操作记录</h2><span id="record" class="muted"></span></div><div class="actions"><button id="folder" disabled><svg><use href="#folderIcon"/></svg>打开目录</button><button id="export" disabled><svg><use href="#down"/></svg>保存记录</button></div></div>
+<div class="outpath"><span>本机输出目录</span><code id="outpath">正在读取目录…</code></div><div id="logs" class="logs"></div></div>
+<div class="foot"><svg class="i"><use href="#shield"/></svg>本机串口测试 · 不在日志中记录热点名称和密码</div>
+</main>
+<dialog id="wiring"><h2>H02 接线表</h2><p>请先断电，完全拔掉墨水屏和原灵鱼 S3 的接线。P4 的 J9 保持空闲。</p><table><thead><tr><th>屏幕引脚</th><th>微雪 P4</th></tr></thead><tbody><tr><td>VCC、BLK</td><td>3V3</td></tr><tr><td>GND</td><td>GND</td></tr><tr><td>SCL</td><td>GPIO20</td></tr><tr><td>SDA</td><td>GPIO21</td></tr><tr><td>CS</td><td>GPIO22</td></tr><tr><td>DC</td><td>GPIO23</td></tr><tr><td>RES</td><td>GPIO32</td></tr></tbody></table><p>仅适用于 KAC-N200-2432KHWIG20-A8 模块。不要接 5V。接线后用 USB TO UART 连接电脑。</p><div class="actions"><button id="closewire">关闭</button></div></dialog>
+<dialog id="confirm"><h2 id="ask"></h2><p id="askText"></p><div class="actions"><button id="cancel">取消</button><button id="ok" class="primary">确认</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script nonce="__SESSION__">
+const key=document.currentScript.nonce,$=id=>document.getElementById(id);
+const tests=['扫描附近热点','首次获取 IP','主动断开连接','自动重连并获取 IP','DNS 域名解析','外网 TCP 443'];
+tests.forEach((item,i)=>{const l=document.createElement('li');l.innerHTML='<i class="mono">0'+(i+1)+'</i><b>'+item+'</b><span class="tag">待测试</span>';$('checks').append(l)});
+let state=null,waiting=false,requesting=false,lastLogs='',lastPorts='',selected='',askOp='',timer,connected=false;
+const set=(id,v)=>{$(id).textContent=v};
+function toast(t){set('toast',t);$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,4500)}
+function icon(id){return '<svg class="i '+(id==='ref'?'spin':'')+'"><use href="#'+id+'"/></svg>'}
+function statusText(s){if(s.mode==='work')return ['读取主板信息','准备测试程序','校验原应用','临时烧录','正在测试网络','恢复并校验'][s.stage]||'正在准备';return ({idle:'准备检查主板',ready:'已完成备份校验',live:'请观察实体屏',error:'操作未完成',done:'恢复完成',recovery:'需要恢复原程序'})[s.mode]}
+function refresh(s){
+ state=s;const live=s.mode==='live',busy=s.busy||waiting,ready=s.mode==='ready',recovery=s.mode==='recovery';
+ const options=s.ports.join(',');if(options!==lastPorts||!$('ports').options.length){lastPorts=options;const list=$('ports');list.replaceChildren();if(!options)list.add(new Option('未发现串口',''));for(const port of s.ports)list.add(new Option(port,port));list.value=s.ports.includes(selected)?selected:s.ports.includes('COM7')?'COM7':s.ports[0]||'';selected=list.value}
+ if((s.mode==='work'||live||ready)&&s.port&&s.ports.includes(s.port))$('ports').value=selected=s.port;
+ $('ports').disabled=busy||live||ready||!options;$('refresh').disabled=busy||live||ready;
+ $('form').hidden=!ready;
+ if(!ready){$('ssid').value='';$('pw').value=''}
+ set('help',ready?'请用 2.4 GHz 临时 WPA2 热点。密码仅经本机服务和 USB 串口发送。':s.restored?'原打卡程序已恢复并核对。本次临时联网已结束。':recovery?'保留原板和备份文件，恢复完成前请勿重新烧录。':s.busy?'请保持 USB 连接，等待主板回执。':'先检查主板、编译并备份。建议准备好手机的 2.4 GHz WPA2 临时热点。');
+ set('pill',({idle:'待检查',ready:'待烧录',live:s.port+' · 测试中',error:'已停止',work:'处理中',recovery:'待恢复',done:'已恢复'})[s.mode]);$('pill').className='tag '+(s.mode==='error'||recovery?'bad':s.mode==='idle'?'':'live');
+ [...$('steps').children].forEach((el,i)=>{
+  let style=i<s.stage||ready&&i===2?'past':i===s.stage?(s.mode==='error'||recovery?'err':'now'):'';
+  if(i<5&&!s.backup&&(s.stage>=5||recovery))style='';
+  if(i===s.failedStage)style='err';
+  if(s.failedStage>=0&&i>s.failedStage&&i<5)style='';
+  if(i===5&&s.restored)style='past';
+  el.className=style;
+ });
+ const bad=s.env||s.error;const noport=!options&&!live&&!busy;
+ set('status',s.env?'检查运行环境':noport&&!bad?'等待 USB 串口':statusText(s));
+ set('msg',s.env||(s.error?(recovery?s.detail+' ':'')+s.error:noport?'连接 USB TO UART 后点击“刷新”。请先关闭占用串口的其他程序。':s.mode==='idle'?'请确认已移除墨水屏和原 S3 接线，关闭占用端口的程序。':s.detail));
+ $('detail').className='detail'+(bad||recovery?' warn':'')+(s.busy?' waiting':'');
+ const goText=busy?'处理中…':live?'结束并恢复原程序':ready?'开始联网测试':recovery?'恢复原程序':s.mode==='done'?'重新检查并准备':'检查并准备';
+ $('go').innerHTML=icon(busy?'ref':live||recovery?'shield':ready?'play':'usb')+goText;
+ $('go').disabled=busy||!connected||!!s.env||(!selected&&!live);
+ set('tip',busy?'请保持 USB 连接和启动窗口开启。':ready?'测试结束后自动尝试恢复原打卡程序。':recovery?'请接回备份时的同一块主板。':s.restored?'点击下方「打开目录」查看本轮报告。':'确认烧录前不会写入主板。');
+ const isTesting=s.mode==='work'&&s.stage===4;
+ const pending=s.checks.indexOf('待测试');
+ set('summary',s.verdict||(isTesting?'主板正在测试网络':s.mode==='work'?'正在准备主板':s.mode==='ready'?'准备就绪，等待输入热点':s.mode==='error'?'未完成测试':s.mode==='recovery'?'原程序待恢复':s.restored?'已恢复原程序，本轮未测试网络':'等待连接主板'));
+ set('info',s.restored?'原程序已恢复，打卡状态已核对。':isTesting?'主板将主动断开一次，随后自动重连。':'测试结果来自主板的串口回执。');
+ $('banner').classList.toggle('warning',s.mode==='error'||s.mode==='recovery'||s.verdict.includes('未'));
+ [...$('checks').children].forEach((el,i)=>{const t=s.checks[i],checking=isTesting&&pending===i;
+ const bad=['未连通','失败','未读到数量'].includes(t);
+ el.classList.toggle('active',checking);el.lastChild.textContent=checking?'检测中':t;
+ el.lastChild.className='tag '+(bad?'bad':['待测试','已跳过'].includes(t)?'':'live')});
+ set('outpath',s.folder);
+ $('folder').disabled=!connected||waiting;
+ $('export').disabled=!connected||busy;
+ set('report',s.saved||'测试结束后自动保存报告，无需截图。');
+ $('report').classList.toggle('failed',s.saved.includes('失败')||s.saved.includes('未更新'));
+ const l=JSON.stringify(s.logs);
+ if(l!==lastLogs){lastLogs=l;const box=$('logs');box.replaceChildren();for(const [t,line] of s.logs){const p=document.createElement('p'),time=document.createElement('time');time.className='mono';time.textContent=t;p.append(time,document.createTextNode(line));box.append(p)}box.scrollTop=box.scrollHeight;set('record',s.logs.length+' 条')}
+}
+function lost(msg){connected=false;$('loss').hidden=false;set('loss',msg);set('online','服务未连接');$('service').classList.remove('good');for(let el of document.querySelectorAll('#go,#refresh,#folder,#export,#ok'))el.disabled=true}
+async function poll(){
+ if(requesting||waiting||location.protocol==='file:')return;
+ requesting=true;
+ try{const r=await fetch('/state',{headers:{'X-Desk':key},cache:'no-store',signal:AbortSignal.timeout(5000)});if(!r.ok)throw Error();const s=await r.json();connected=true;$('loss').hidden=true;$('service').classList.add('good');set('online','本机服务在线');$('ok').disabled=false;refresh(s)}
+ catch(e){lost('本机服务连接中断。请保持 USB 连接，检查启动窗口。若进程已结束，请重新运行 Start.cmd 并查看恢复提示。')}finally{requesting=false}
+}
+async function send(op,extra={}){
+ if(waiting||!connected)return;waiting=true;refresh(state);
+ try{const r=await fetch('/action',{method:'POST',headers:{'Content-Type':'application/json','X-Desk':key},body:JSON.stringify({op,port:selected,...extra}),signal:AbortSignal.timeout(7500)});const a=await r.json();if(!r.ok)toast(a.error||'请求未完成，请刷新页面')}
+ catch(e){toast('请求状态未知，请保留 USB 连接并等待页面同步。')}
+ finally{waiting=false;await poll()}
+}
+$('ports').onchange=()=>{selected=$('ports').value;refresh(state)};$('refresh').onclick=()=>send('refresh');
+$('wires').onclick=()=>$('wiring').showModal();$('closewire').onclick=()=>$('wiring').close();
+$('go').onclick=()=>{
+ const start=state.mode==='ready';if(!start&&state.mode!=='recovery')return send('prepare');
+ if(start){
+  const n=new TextEncoder().encode($('ssid').value).length,p=$('pw').value;
+  if(n<1||n>32){toast('热点名长度应为 1 到 32 个 UTF-8 字节。');$('ssid').focus();return}
+  if(!/^[ -~]{8,63}$/.test(p)){toast('热点密码应为 8 到 63 个可打印 ASCII 字符。');$('pw').focus();return}
+ }
+ askOp=start?'start':'restore';
+ set('ask',start?'确认在 '+selected+' 临时烧录？':'确认恢复 '+selected+' 的原程序？');
+ set('askText',start?'已核对备份。主板会临时连接指定热点，主动断开并重连，尝试访问 www.espressif.com 的 TCP 443 端口。结束后自动尝试恢复。测试期间请保留 USB 连接和启动窗口。':'确认已接回原板。程序将核对设备和备份，再恢复应用。');
+ set('ok',start?'烧录并联网':'恢复原程序');$('confirm').showModal()};
+$('ok').onclick=()=>{$('confirm').close();const input=askOp==='start'?{ssid:$('ssid').value,password:$('pw').value}:{};$('pw').value='';send(askOp,{confirm:true,...input})};
+$('cancel').onclick=()=>$('confirm').close();
+$('export').onclick=()=>send('save');
+$('folder').onclick=()=>send('folder');
+if(location.protocol==='file:'){lost('请先解压整个文件夹并双击 Start.cmd。浏览器会自动打开可操作的本机网页。');set('msg','直接打开 HTML 无法访问编译与串口服务。');set('status','需要本机启动程序')}else{poll();setInterval(poll,850)}
+</script>
+</body></html>
