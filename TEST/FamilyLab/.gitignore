@@ -1,0 +1,4 @@
+/data/
+/tests/output/
+__pycache__/
+*.sqlite3*
