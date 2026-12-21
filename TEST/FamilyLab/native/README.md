@@ -43,6 +43,18 @@
 
 脚本只构建，不操作串口、不擦除或烧录。默认 DSI 禁用，构建出的诊断固件启动时只提示禁用，不应作为应用烧入。当前云端未安装 ESP-IDF/目标工具链，未完成目标编译；第一次本机编译需要验证依赖解析及 BSP/工具链兼容性，以实际输出为准。生成的 `dependencies.lock` 应在首次成功编译后提交，编译前不填写伪造锁文件。
 
+### V2.1 双配置编译验收（建议先执行）
+
+在 ESP-IDF v5.5.7 PowerShell 中进入此目录：
+
+```powershell
+python tools/verify_build.py
+```
+
+脚本独立构建 `diagnostic`（DSI 禁用）及 `landscape`（DSI 启用，90°、五点触摸验证启用），不会改写原 `sdkconfig`，不会连接串口或烧录。仅编译正式横屏分支也可以使用 `python tools/verify_build.py --profile landscape`。每次输出至 `build/verify/run-*/`，包含 `report.json` 与各配置的 `compile.log`、`sdkconfig` 和构建产物。仅当指定配置检查、编译、产物及依赖锁验证全部成功时才返回 0；查看日志中首个错误定位问题。
+
+如果存在 `main/local_config.h`，固件可能含私有 WiFi 与设备访问码，禁止分享固件、构建目录及私有配置。CI 使用无私有配置的仓库代码。编译通过不代表排线、显示、触摸、WiFi 或电源实际可用。
+
 确认正式屏实物、官方排线及供电后，在断电状态连接；先备份现有固件及数据，再配置：
 
 ```powershell

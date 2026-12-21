@@ -1,0 +1,45 @@
+name: DesktopAssistant ESP32-P4 compile
+
+on:
+  push:
+    branches: [prototype/native-build]
+    paths:
+      - 'TEST/FamilyLab/native/**'
+      - '.github/workflows/desk-native-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desk-native-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile diagnostic and landscape profiles with ESP-IDF v5.5.7
+        shell: bash
+        run: |
+          test ! -e TEST/FamilyLab/native/main/local_config.h
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/project" \
+            -w /project/TEST/FamilyLab/native \
+            espressif/idf:v5.5.7 python tools/verify_build.py
+      - name: Collect build verification logs (no credentials or firmware binaries)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: esp32p4-compile-evidence
+          path: |
+            TEST/FamilyLab/native/build/verify/*/report.json
+            TEST/FamilyLab/native/build/verify/*/*/compile.log
+            TEST/FamilyLab/native/build/verify/*/*/sdkconfig
+            TEST/FamilyLab/native/dependencies.lock
+          if-no-files-found: warn
+          retention-days: 7
