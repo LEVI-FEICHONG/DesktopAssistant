@@ -166,6 +166,22 @@ class Store:
         subs = [dict(r, snapshot=json.loads(r["snapshot"])) for r in db.execute("SELECT version,snapshot,decision,reason,created FROM submissions WHERE child=? AND day=? ORDER BY version DESC", (c, day))]
         return {**result, "child": profile, "daily": daily, "tasks": tasks, "wishes": wishes, "ledger": ledger, "submissions": subs}
 
+    def native_model(self, db, role, bound):
+        # Native device payload: bounded lists, never send family accounts or submission history.
+        require(role == "device", "仅限绑定设备", 403)
+        day = today()
+        profile = self.profile(db, bound)
+        daily = dict(self.day(db, bound, day))
+        tasks = self.task_rows(db, bound, day)
+        wishes = [dict(r) for r in db.execute(
+            "SELECT id,title,tier,cost,redeemed FROM wishes WHERE child=? ORDER BY redeemed, rowid LIMIT 24", (bound,))]
+        wish_total = db.execute("SELECT count(*) FROM wishes WHERE child=?", (bound,)).fetchone()[0]
+        ledger = [dict(r) for r in db.execute(
+            "SELECT type,amount,reason,created,ref FROM ledger WHERE child=? ORDER BY rowid DESC LIMIT 12", (bound,))]
+        return {"schema": 1, "role": role, "day": day, "child": profile,
+                "daily": daily, "tasks": tasks, "wishes": wishes, "wishTotal": wish_total,
+                "ledger": ledger, "serverTime": now()}
+
     def mutate(self, token, body):
         require(isinstance(body, dict), "请求格式无效")
         op = body.get("op")
@@ -334,12 +350,14 @@ class Handler(BaseHTTPRequestHandler):
             p = url.path
             if p == "/api/health":
                 return self.response(200, {"ok": True, "service": "DeskFamilyLab"})
-            if p in {"/api/state", "/api/pair"}:
+            if p in {"/api/state", "/api/pair", "/api/device/state"}:
                 q = parse_qs(url.query)
                 with self.server.store.tx() as db:
                     role, bound = self.server.store.actor(db, self.token())
                     c = q.get("child", [None])[0]
-                    if p == "/api/pair":
+                    if p == "/api/device/state":
+                        result = self.server.store.native_model(db, role, bound)
+                    elif p == "/api/pair":
                         require(role == "parent", "无此权限", 403)
                         r = db.execute("SELECT device_code FROM children WHERE id=?", (c,)).fetchone()
                         require(r, "孩子不存在", 404)

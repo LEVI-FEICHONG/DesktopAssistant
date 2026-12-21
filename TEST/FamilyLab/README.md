@@ -87,3 +87,7 @@ python tests/browser_smoke.py
 - web/ — 设备端/家长端与公共 API 客户端
 - tests/ — 服务和真实浏览器测试
 
+
+## V2 原生设备端开发
+
+继续使用本目录的服务和家长端。新增 [native 原生固件工程](native/README.md)，以及仅设备可访问的 `GET /api/device/state`。原有 V1 两端入口及业务逻辑保持兼容。详见 native/TEST_RESULT.md；尚未完成 ESP-IDF 实际目标编译和正式面板上机调试。

@@ -1,0 +1,28 @@
+menu "DesktopAssistant Native"
+    config DESK_ENABLE_DSI
+        bool "Enable verified 4.3-DSI-TOUCH-A connection"
+        default n
+        help
+            Only enable after verifying exact panel, FPC orientation and separate supply
+            against board and panel documents. Never enable with H02 or an EPD attached.
+    config DESK_TOUCH_CHECK
+        bool "Require five-point touch verification on each boot"
+        depends on DESK_ENABLE_DSI
+        default y
+    config DESK_ROTATE_270
+        bool "Use 270 degree landscape instead of 90 degree"
+        depends on DESK_ENABLE_DSI
+        default n
+    config DESK_TOUCH_SWAP
+        bool "Swap raw touch axes before adapter rotation (test only)"
+        depends on DESK_ENABLE_DSI
+        default n
+    config DESK_TOUCH_MIRROR_X
+        bool "Mirror raw touch X (test only)"
+        depends on DESK_ENABLE_DSI
+        default n
+    config DESK_TOUCH_MIRROR_Y
+        bool "Mirror raw touch Y (test only)"
+        depends on DESK_ENABLE_DSI
+        default n
+endmenu
